@@ -1,0 +1,162 @@
+/* Wordlight cinema custom colors */
+.wl-cinema-colors {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 11px;
+  margin-top: 8px;
+  border-radius: 10px;
+  background: var(--wl-subtle, #f4f4f6);
+  border: 1px solid var(--wl-border, #e4e4e7);
+}
+.wl-cc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--wl-sub, #52525b);
+}
+.wordlight-ui .wl-cc-reset {
+  font-size: 10px;
+  font-weight: 550;
+  color: var(--wl-accent, #18181b);
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #e6efe1;
+}
+.wordlight-ui .wl-cc-reset:hover {
+  background: #d7e7d0;
+}
+.wl-cc-combos {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+}
+.wordlight-ui .wl-cc-combo {
+  height: 28px;
+  border-radius: 7px;
+  border: 1px solid #d5ded0;
+  background: linear-gradient(135deg, #27322d, #161d1a);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  transition: transform 0.12s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+.wordlight-ui .wl-cc-combo:hover {
+  transform: translateY(-1px);
+  border-color: #8eb083;
+}
+.wordlight-ui .wl-cc-combo.is-active {
+  border-color: #2b5740;
+  box-shadow: 0 0 0 2px rgba(43, 87, 64, 0.28);
+}
+.wl-cc-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.wl-cc-row > span {
+  font-size: 10.5px;
+  color: #67796e;
+  white-space: nowrap;
+}
+.wl-cc-swatches {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.wordlight-ui .wl-cc-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(25, 41, 35, 0.22);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.wordlight-ui .wl-cc-dot:hover {
+  transform: scale(1.1);
+}
+.wordlight-ui .wl-cc-dot.is-active {
+  border-color: #2b5740;
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 3.5px #2b5740;
+}
+.wl-cc-picker {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1.5px solid #c5d1be;
+  background: conic-gradient(#ef4444, #f59e0b, #eab308, #22c55e, #3b82f6, #a855f7, #ef4444);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.wl-cc-picker input[type='color'] {
+  position: absolute;
+  inset: -6px;
+  width: 32px;
+  height: 32px;
+  opacity: 0;
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+}
+.wordlight-ui[data-theme='dark'] .wl-cinema-colors {
+  background: #14211b;
+  border-color: #23362b;
+}
+.wordlight-ui[data-theme='dark'] .wl-cc-head {
+  color: #a7b9ac;
+}
+.wordlight-ui[data-theme='dark'] .wl-cc-reset {
+  background: #1f3427;
+  color: #cce294;
+}
+.wordlight-ui[data-theme='dark'] .wl-cc-combo {
+  border-color: #2a3e32;
+}
+.wordlight-ui[data-theme='dark'] .wl-cc-combo.is-active {
+  border-color: #d9ef97;
+  box-shadow: 0 0 0 2px rgba(217, 239, 151, 0.25);
+}
+.wordlight-ui[data-theme='dark'] .wl-cc-row > span {
+  color: #93a79a;
+}
+.wordlight-ui[data-theme='dark'] .wl-cc-dot {
+  border-color: rgba(255, 255, 255, 0.28);
+}
+.wordlight-ui[data-theme='dark'] .wl-cc-dot.is-active {
+  border-color: #d9ef97;
+  box-shadow: 0 0 0 2px #14211b, 0 0 0 3.5px #d9ef97;
+}
+.wl-cc-width-row {
+  gap: 8px;
+  padding-top: 2px;
+}
+.wl-cc-range {
+  flex: 1;
+  min-width: 0;
+  height: 4px;
+  margin: 0;
+  accent-color: #2b5740;
+  cursor: pointer;
+}
+.wl-cc-width-val {
+  min-width: 34px;
+  text-align: right;
+  font-size: 10.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: #465b50;
+}
+.wordlight-ui[data-theme='dark'] .wl-cc-range {
+  accent-color: #cce294;
+}
+.wordlight-ui[data-theme='dark'] .wl-cc-width-val {
+  color: #b4c6b9;
+}
+/* Wordlight cinema custom colors end */

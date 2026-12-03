@@ -1,0 +1,59 @@
+{
+  "manifest_version": 3,
+  "name": "Wordlight · 语光",
+  "description": "让每一句英文都成为你的语言。双语字幕、悬停查词、句末暂停和本地生词本。",
+  "version": "0.3.0",
+  "minimum_chrome_version": "120",
+  "permissions": ["storage", "unlimitedStorage"],
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "https://api.deepseek.com/*",
+    "https://dict.youdao.com/*",
+    "https://translate.googleapis.com/*",
+    "https://voice.cn-beijing.volces.com/*"
+  ],
+  "optional_host_permissions": ["https://*/*", "http://localhost/*", "http://127.0.0.1/*"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Wordlight · 语光",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png",
+      "48": "icons/48.png",
+      "128": "icons/128.png"
+    }
+  },
+  "options_page": "app.html",
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["bridge.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["dictionary/*.json", "dictionary/meta.json", "icons/128.png", "fonts.css", "fonts/*"],
+      "matches": ["https://www.youtube.com/*"]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'"
+  }
+}

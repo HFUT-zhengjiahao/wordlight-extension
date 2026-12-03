@@ -1,0 +1,211 @@
+/* Wordlight subtitle presets & accent pills */
+.wl-accent-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.wordlight-ui .wl-accent-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 999px;
+  border: 1px solid #d9e1d4;
+  background: #f3f6ef;
+  color: #4b5d53;
+  font-size: 11px;
+  font-weight: 550;
+  line-height: 1;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+.wordlight-ui .wl-accent-btn:hover {
+  background: #e3ede0;
+  border-color: #2b5740;
+  color: #2b5740;
+}
+.wordlight-ui[data-theme='dark'] .wl-accent-btn {
+  border-color: #24362c;
+  background: #14201a;
+  color: #a6b7a9;
+}
+.wordlight-ui[data-theme='dark'] .wl-accent-btn:hover {
+  background: #1e3124;
+  border-color: #cce294;
+  color: #cce294;
+}
+
+/* 3-preset caption picker row in appearance popover */
+.caption-style-picker {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 7px;
+}
+.caption-style-picker > div {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3px;
+  padding: 3px;
+}
+.caption-style-picker button {
+  padding: 5px 6px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Preset 1: glass — one unified frosted card, bilingual lines split by a hairline */
+.caption-stage[data-background='glass'] .caption-content {
+  padding: calc(var(--caption-padding, 4px) + 7px) calc(var(--caption-padding, 4px) + 20px);
+  border-radius: calc(var(--caption-radius, 9px) + 7px);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0) 46%),
+    var(--caption-bg, rgba(14, 17, 22, 0.78));
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 12px 36px rgba(0, 0, 0, 0.4),
+    0 2px 6px rgba(0, 0, 0, 0.26);
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
+  backdrop-filter: blur(20px) saturate(165%);
+  gap: 0;
+}
+.caption-stage[data-background='glass'] .caption-line {
+  width: auto;
+  align-self: stretch;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.38);
+}
+.caption-stage[data-background='glass'] .translated-line {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  color: rgba(226, 232, 244, 0.86);
+}
+.caption-stage[data-background='glass'] .translated-line.muted {
+  color: rgba(203, 213, 225, 0.66);
+}
+.caption-stage[data-background='glass'] .caption-line .word-token {
+  border-radius: 5px;
+  text-decoration: none;
+}
+
+/* Preset 2: cinema — borderless film typography with crisp outside-only stroke */
+.caption-stage[data-background='cinema'] .caption-line {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  color: var(--cinema-text, #ffffff);
+  -webkit-text-stroke: var(--cinema-outline-width, 3.2px) var(--cinema-outline, #000000);
+  paint-order: stroke fill;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.42);
+}
+.caption-stage[data-background='cinema'] .translated-line {
+  color: var(--cinema-text, #f2f4ea);
+  -webkit-text-stroke: calc(var(--cinema-outline-width, 3.2px) * 0.78) var(--cinema-outline, #000000);
+  paint-order: stroke fill;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.42);
+}
+.caption-stage[data-background='cinema'] .caption-line .word-token {
+  -webkit-text-stroke: inherit;
+  paint-order: inherit;
+  text-shadow: inherit !important;
+  text-decoration: none;
+}
+.caption-stage[data-background='cinema'] .caption-line .word-token.saved {
+  background: color-mix(in srgb, var(--highlight-saved) 20%, #00000066) !important;
+}
+
+/* Preset 3: scrim — full-width cinematic bottom veil, no boxes, soft horizontal fade */
+.caption-stage[data-background='scrim'] .caption-anchor {
+  isolation: isolate;
+}
+.caption-stage[data-background='scrim'] .caption-anchor::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -84px;
+  bottom: -18px;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    rgba(3, 5, 9, calc(var(--scrim-opacity, 0.78) * 0.92)) 0%,
+    rgba(3, 5, 9, calc(var(--scrim-opacity, 0.78) * 0.74)) 34%,
+    rgba(3, 5, 9, calc(var(--scrim-opacity, 0.78) * 0.34)) 68%,
+    rgba(3, 5, 9, 0) 100%
+  );
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 16%, #000 84%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 16%, #000 84%, transparent 100%);
+}
+.caption-stage[data-background='scrim'] .caption-content {
+  position: relative;
+  isolation: isolate;
+  gap: 4px;
+  padding: 2px 6px;
+}
+/* tight halo right behind the words, on top of the wide veil, for bright scenes */
+.caption-stage[data-background='scrim'] .caption-content::before {
+  content: '';
+  position: absolute;
+  inset: -16px -44px;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 50% 50% at 50% 50%,
+    rgba(3, 5, 9, calc(var(--scrim-opacity, 0.78) * 0.5)) 0%,
+    rgba(3, 5, 9, calc(var(--scrim-opacity, 0.78) * 0.2)) 58%,
+    rgba(3, 5, 9, 0) 100%
+  );
+}
+.caption-stage[data-background='scrim'] .caption-line {
+  width: fit-content;
+  padding: 0 4px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.caption-stage[data-background='scrim'] .original-line {
+  color: #ffffff;
+  letter-spacing: 0.01em;
+  line-height: 1.32;
+  text-shadow:
+    0 1px 1px rgba(0, 0, 0, 0.7),
+    0 2px 8px rgba(0, 0, 0, 0.55);
+}
+.caption-stage[data-background='scrim'] .translated-line {
+  color: #f3e3b3;
+  letter-spacing: 0.02em;
+  line-height: 1.36;
+  text-shadow:
+    0 1px 1px rgba(0, 0, 0, 0.7),
+    0 2px 7px rgba(0, 0, 0, 0.5);
+}
+.caption-stage[data-background='scrim'] .translated-line.muted {
+  color: rgba(243, 227, 179, 0.66);
+}
+.caption-stage[data-background='scrim'] .caption-line .word-token {
+  text-decoration: none;
+  border-radius: 5px;
+  transition: background-color 0.12s ease, color 0.12s ease, box-shadow 0.12s ease;
+}
+.caption-stage[data-background='scrim'] .caption-line .word-token.saved {
+  color: var(--highlight-saved) !important;
+  background: color-mix(in srgb, var(--highlight-saved) 24%, rgba(8, 10, 14, 0.56)) !important;
+}
+/* Wordlight subtitle presets & accent pills end */

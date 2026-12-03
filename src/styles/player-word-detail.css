@@ -1,0 +1,922 @@
+/* Wordlight expanded lookup */
+.word-detail-scroll.wl-learning-detail {
+  --wl-ed-canvas: #fff5e6;
+  --wl-ed-card: #ffffff;
+  --wl-ed-card-head: #ffe66d;
+  --wl-ed-well: #fff9ef;
+  --wl-ed-well-hover: #fff0cc;
+  --wl-ed-border: #000000;
+  --wl-ed-rule: rgba(0, 0, 0, 0.16);
+  --wl-ed-ink: #000000;
+  --wl-ed-body: #2c2c34;
+  --wl-ed-muted: #555560;
+  --wl-ed-faint: #6c6c78;
+  --wl-ed-accent: #ff6b6b;
+  --wl-ed-accent-soft: #ffe66d;
+  --wl-ed-mark-bg: #ffe66d;
+  --wl-ed-mark-ink: #000000;
+  --wl-ed-phrase: #ff6b6b;
+  --wl-ed-shadow: 3px 3px 0 0 #000000;
+  background-color: var(--wl-ed-canvas);
+  background-image: radial-gradient(rgba(0, 0, 0, 0.085) 1px, transparent 1px);
+  background-size: 16px 16px;
+  color: var(--wl-ed-ink);
+  padding: 12px 12px 24px;
+  display: block;
+  overflow-wrap: anywhere;
+  -webkit-font-smoothing: antialiased;
+}
+.wl-learning-detail > * + * {
+  margin-top: 11px;
+}
+.wordlight-ui[data-theme='dark'] .wl-learning-detail {
+  --wl-ed-canvas: #13131a;
+  --wl-ed-card: #1d1d26;
+  --wl-ed-card-head: #282419;
+  --wl-ed-well: #252531;
+  --wl-ed-well-hover: #302f40;
+  --wl-ed-border: #f5efe4;
+  --wl-ed-rule: rgba(245, 239, 228, 0.16);
+  --wl-ed-ink: #fff8ee;
+  --wl-ed-body: #d4cfc4;
+  --wl-ed-muted: #9e998e;
+  --wl-ed-faint: #8b867b;
+  --wl-ed-accent: #ff6b6b;
+  --wl-ed-accent-soft: #3a2429;
+  --wl-ed-mark-bg: #ffe66d;
+  --wl-ed-mark-ink: #000000;
+  --wl-ed-phrase: #ff6b6b;
+  --wl-ed-shadow: 3px 3px 0 0 #000000;
+  background-image: radial-gradient(rgba(255, 230, 109, 0.09) 1px, transparent 1px);
+}
+.wl-learning-detail > .empty-state {
+  flex: 1;
+}
+
+/* Unified Compact Hero + Inline Pronunciation + Merged Offline Dict Card */
+.wl-hero-card {
+  display: grid;
+  gap: 7px;
+  padding: 12px 13px 11px;
+  background: var(--wl-ed-card);
+  border: 2px solid var(--wl-ed-border);
+  border-radius: 10px;
+  box-shadow: var(--wl-ed-shadow);
+}
+.wl-hero-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.wl-hero-lead {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  min-width: 0;
+  flex: 1;
+}
+.wordlight-ui .wl-learning-detail .wl-hero-word {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  font-family: 'Archivo Black', 'Avenir Next', 'PingFang SC', 'Hiragino Sans GB', system-ui, sans-serif;
+  font-size: 24px;
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--wl-ed-ink);
+  text-shadow: none;
+}
+.wordlight-ui .wl-learning-detail .wl-hero-word.is-phrase {
+  font-size: 19px;
+  line-height: 1.24;
+}
+.wl-learning-detail .wl-hero-word::before {
+  display: none;
+}
+.wordlight-ui .wl-learning-detail .save-word {
+  flex-shrink: 0;
+  min-height: 26px;
+  margin-top: 1px;
+  padding: 2px 11px !important;
+  border: 2px solid var(--wl-ed-border) !important;
+  border-radius: 7px;
+  background: var(--wl-ed-mark-bg) !important;
+  color: var(--wl-ed-mark-ink) !important;
+  font-size: 11px !important;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  box-shadow: 2px 2px 0 0 var(--wl-shadow-ink, #000000);
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease,
+    background-color 0.14s ease;
+}
+.wordlight-ui .wl-learning-detail .save-word:hover {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 0 var(--wl-shadow-ink, #000000);
+  background: var(--wl-teal, #4ecdc4) !important;
+  color: #000000 !important;
+}
+.wordlight-ui .wl-learning-detail .save-word.saved {
+  background: var(--wl-mint, #a8e6cf) !important;
+  border-color: var(--wl-ed-border) !important;
+  color: #000000 !important;
+}
+.wordlight-ui .wl-learning-detail .pronunciation {
+  color: var(--wl-ed-muted);
+  min-height: 22px;
+  font-size: 12px;
+  gap: 5px;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  font-weight: 600;
+}
+.wl-hero-subbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5px 8px;
+}
+.wl-hero-tags {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.wl-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 7px;
+  border: 1.5px solid var(--wl-ed-border);
+  background: var(--wl-ed-well);
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--wl-ed-ink);
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.wl-tag-ky {
+  border-color: var(--wl-ed-border);
+  background: var(--wl-ed-mark-bg);
+  color: var(--wl-ed-mark-ink);
+  font-weight: 800;
+}
+.wl-tag-rank {
+  border-color: transparent;
+  background: transparent;
+  padding: 0 2px;
+  color: var(--wl-ed-muted);
+  font-weight: 700;
+}
+.wl-hero-lemma-inline {
+  font-size: 11px;
+  color: var(--wl-ed-muted);
+  padding-left: 3px;
+}
+.wl-hero-lemma-inline strong {
+  color: var(--wl-ed-ink);
+  font-weight: 800;
+}
+.wl-hero-dict {
+  display: grid;
+  gap: 6px;
+  padding-top: 8px;
+  margin-top: 2px;
+  border-top: 2px solid var(--wl-ed-rule);
+}
+.wl-dict-inline-meta {
+  display: flex;
+  justify-content: flex-end;
+}
+.wl-dict-ai-wrap {
+  display: grid;
+  gap: 4px;
+}
+.wl-ai-def-tag {
+  display: none;
+}
+.wl-dict-empty {
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+
+/* Memphis Module Cards — bold color-blocked headers & crisp outlines */
+.wl-section {
+  background: var(--wl-ed-card);
+  border: 2px solid var(--wl-ed-border);
+  border-radius: 10px;
+  box-shadow: var(--wl-ed-shadow);
+  overflow: hidden;
+}
+.wl-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 13px 7px;
+  background: var(--wl-ed-card-head);
+  color: var(--wl-band-ink, var(--wl-ed-ink));
+  border-bottom: 2px solid var(--wl-ed-border);
+}
+.wl-title-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.wl-mod-icon {
+  color: var(--wl-band-ink, var(--wl-ed-ink));
+  flex-shrink: 0;
+}
+.wl-section-title {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 850;
+  letter-spacing: 0.02em;
+  color: var(--wl-band-ink, var(--wl-ed-ink));
+}
+.wl-section-meta {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--wl-band-ink, var(--wl-ed-ink));
+  opacity: 0.78;
+  letter-spacing: 0.02em;
+  transition: opacity 0.15s ease;
+}
+a.wl-section-meta:hover {
+  opacity: 1;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.wl-section-body {
+  display: grid;
+  gap: 10px;
+  padding: 11px 13px 13px;
+}
+.wl-section[data-testid='word-definitions'] .wl-section-body {
+  gap: 10px;
+}
+.wl-subblock {
+  display: grid;
+  gap: 8px;
+}
+.wl-has-divider {
+  padding-top: 12px;
+  border-top: 2px dashed var(--wl-ed-rule);
+}
+.wl-sub-label {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--wl-ed-muted);
+}
+.wl-muted {
+  color: var(--wl-ed-muted);
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+.wl-head-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.wl-learning-detail .wl-mini-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 8px;
+  border: 1.5px solid transparent;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 750;
+  color: var(--wl-band-ink, var(--wl-ed-ink));
+  background: rgba(255, 255, 255, 0.42);
+  transition:
+    background-color 0.14s ease,
+    border-color 0.14s ease,
+    transform 0.12s ease;
+}
+.wordlight-ui[data-theme='dark'] .wl-learning-detail .wl-mini-btn {
+  background: rgba(255, 255, 255, 0.08);
+}
+.wl-learning-detail .wl-mini-btn:hover {
+  background: var(--wl-ed-card);
+  border-color: var(--wl-ed-border);
+  color: var(--wl-ed-ink);
+}
+.wl-learning-detail .wl-mini-btn[data-copied='1'] {
+  background: var(--wl-mint, #a8e6cf);
+  border-color: var(--wl-ed-border);
+  color: #000000;
+}
+.wl-learning-detail .wl-replay::before {
+  content: '';
+  display: inline-block;
+  border-block: 3.5px solid transparent;
+  border-left: 5.5px solid currentColor;
+  margin-right: 1px;
+}
+.wl-audio-svg {
+  flex-shrink: 0;
+  opacity: 0.9;
+}
+
+/* Module 1: Compact Merged Definitions */
+.wl-dict-block {
+  display: grid;
+  gap: 4px;
+}
+.wl-def-list,
+.wl-en-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+.wl-def-list > li {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 6px;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+.wl-def-pos {
+  font-style: italic;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--wl-ed-accent);
+}
+.wl-def-text {
+  color: var(--wl-ed-ink);
+  font-weight: 500;
+}
+.wl-def-text:only-child {
+  grid-column: 1 / -1;
+}
+.wl-related-forms {
+  display: grid;
+  gap: 5px;
+  padding-top: 6px;
+  border-top: 1.5px dashed var(--wl-ed-rule);
+}
+.wl-dictionary-forms {
+  display: grid;
+  gap: 5px;
+}
+.wl-rel-row {
+  display: grid;
+  gap: 2px;
+}
+.wl-rel-line {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--wl-ed-body);
+}
+.wl-rel-word {
+  font-weight: 800;
+  font-size: 12.5px;
+  color: var(--wl-ed-ink);
+  margin-right: 5px;
+}
+.wl-rel-phonetic {
+  font-size: 11px;
+  color: var(--wl-ed-muted);
+  margin-right: 6px;
+}
+.wl-rel-line .wl-match-pill {
+  vertical-align: 1px;
+  margin-right: 6px;
+}
+.wl-rel-defs {
+  color: var(--wl-ed-body);
+}
+.wl-rel-sep {
+  color: var(--wl-ed-faint);
+}
+.wl-dict-headword {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  font-size: 12.5px;
+}
+.wl-dict-headword strong {
+  font-weight: 800;
+  color: var(--wl-ed-ink);
+}
+.wl-match-pill,
+.wl-sense-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 19px;
+  padding: 0 7px;
+  border-radius: 5px;
+  border: 1.5px solid var(--wl-ed-border);
+  background: var(--wl-mint, #a8e6cf);
+  color: #000000;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+.wl-subtle-fold {
+  margin-top: 2px;
+}
+.wl-subtle-fold > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--wl-ed-ink);
+  cursor: pointer;
+  list-style: none;
+  padding: 3px 0;
+  transition: color 0.15s ease;
+}
+.wl-subtle-fold > summary::-webkit-details-marker {
+  display: none;
+}
+.wl-subtle-fold > summary::after {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-right: 1.8px solid currentColor;
+  border-bottom: 1.8px solid currentColor;
+  transform: rotate(-45deg) translateY(-1px);
+  transition: transform 0.16s ease;
+}
+.wl-subtle-fold[open] > summary::after {
+  transform: rotate(45deg) translateY(-1px);
+}
+.wl-subtle-fold > summary:hover {
+  color: var(--wl-ed-accent);
+}
+.wl-fold-body {
+  padding-top: 8px;
+}
+.wl-en-list {
+  padding-top: 8px;
+  gap: 6px;
+}
+.wl-en-list > li {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 6px;
+  font-size: 12.5px;
+  line-height: 1.62;
+  color: var(--wl-ed-body);
+}
+.wl-en-list > li > span:only-child {
+  grid-column: 1 / -1;
+}
+
+/* Module 2: Complete Sentence & Context Analysis */
+.wl-sentence-card {
+  display: grid;
+  gap: 5px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--wl-ed-well);
+  border: 1.5px solid var(--wl-ed-border);
+  box-shadow: 2px 2px 0 0 var(--wl-shadow-ink, #000000);
+}
+.wl-merged-note {
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--wl-ed-accent);
+  letter-spacing: 0.02em;
+}
+.wl-sentence-en {
+  font-size: 13.5px;
+  line-height: 1.58;
+  color: var(--wl-ed-ink);
+  font-weight: 550;
+}
+.wl-sentence-zh {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--wl-ed-muted);
+}
+.wl-phrase-span {
+  border-bottom: 2px solid var(--wl-ed-phrase);
+  padding-bottom: 1px;
+}
+.wl-learning-detail mark {
+  padding: 0 4px;
+  margin: 0 -1px;
+  border-radius: 4px;
+  border: 1px solid var(--wl-ed-border);
+  background: var(--wl-ed-mark-bg);
+  color: var(--wl-ed-mark-ink);
+  font-weight: 800;
+}
+.wl-context-analysis {
+  display: grid;
+  gap: 8px;
+  padding-top: 2px;
+}
+.wl-focal-meaning {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 5px 8px;
+}
+.wl-focal-kicker {
+  font-size: 11px;
+  font-weight: 750;
+  color: var(--wl-ed-muted);
+  letter-spacing: 0.03em;
+}
+.wl-focal-text {
+  font-size: 15.5px;
+  font-weight: 800;
+  line-height: 1.32;
+  color: var(--wl-ed-ink);
+}
+.wl-pos-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 5px;
+  background: var(--wl-teal, #4ecdc4);
+  border: 1.5px solid var(--wl-ed-border);
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #000000;
+}
+.wl-phrase-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 5px 8px;
+}
+.wl-phrase-chip {
+  font-size: 12.5px;
+  font-weight: 750;
+  color: var(--wl-ed-accent);
+}
+.wl-analysis-block {
+  display: grid;
+  gap: 3px;
+}
+.wl-analysis-block p {
+  font-size: 12.5px;
+  line-height: 1.58;
+  color: var(--wl-ed-body);
+}
+.wl-loading-block {
+  display: grid;
+  gap: 8px;
+  padding: 2px 0;
+}
+.wl-skel {
+  height: 10px;
+  border-radius: 5px;
+  background: linear-gradient(
+    90deg,
+    var(--wl-ed-well),
+    var(--wl-ed-rule),
+    var(--wl-ed-well)
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.8s infinite;
+}
+.wl-skel-lg {
+  width: 55%;
+  height: 15px;
+}
+.wl-skel-sm {
+  width: 72%;
+}
+.wl-ai-notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 13px;
+  border-radius: 8px;
+  background: var(--wl-ed-well);
+  border: 1.5px solid var(--wl-ed-border);
+}
+.wl-learning-detail .wl-ghost-btn {
+  flex-shrink: 0;
+  height: 28px;
+  padding: 0 11px;
+  border: 2px solid var(--wl-ed-border);
+  border-radius: 7px;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--wl-ed-ink);
+  background: var(--wl-ed-card);
+  box-shadow: 2px 2px 0 0 var(--wl-shadow-ink, #000000);
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease,
+    background-color 0.14s ease;
+}
+.wl-learning-detail .wl-ghost-btn:hover {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 0 var(--wl-shadow-ink, #000000);
+  background: var(--wl-ed-mark-bg);
+  color: var(--wl-ed-mark-ink);
+}
+
+/* Module 3: Unified Numbered Sense Examples */
+.wl-numbered-examples {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 13px;
+}
+.wl-example-item {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+}
+.wl-example-item + .wl-example-item {
+  padding-top: 13px;
+  border-top: 1.5px dashed var(--wl-ed-rule);
+}
+.wl-example-num {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  border-radius: 6px;
+  border: 1.5px solid var(--wl-ed-border);
+  background: var(--wl-ed-well);
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--wl-ed-ink);
+  font-variant-numeric: tabular-nums;
+}
+.wl-example-num.is-current {
+  border-color: var(--wl-ed-border);
+  background: var(--wl-teal, #4ecdc4);
+  color: #000000;
+  font-weight: 900;
+  box-shadow: 1.5px 1.5px 0 0 var(--wl-shadow-ink, #000000);
+}
+.wl-example-content {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+.wl-example-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 7px;
+}
+.wl-example-sense {
+  font-size: 13px;
+  font-weight: 750;
+  color: var(--wl-ed-ink);
+}
+.wl-learning-detail .wl-icon-speak {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: 1.5px solid transparent;
+  border-radius: 6px;
+  color: var(--wl-ed-muted);
+  transition:
+    background-color 0.14s ease,
+    border-color 0.14s ease,
+    color 0.14s ease;
+}
+.wl-learning-detail .wl-icon-speak:hover {
+  background: var(--wl-ed-mark-bg);
+  border-color: var(--wl-ed-border);
+  color: var(--wl-ed-mark-ink);
+}
+.wl-example-en {
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--wl-ed-ink);
+}
+.wl-example-zh {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--wl-ed-muted);
+}
+
+/* Module 4: Word Forms & Collocations */
+.wl-forms-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.wl-learning-detail .wl-form-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 7px;
+  border: 1.5px solid var(--wl-ed-border);
+  background: var(--wl-ed-well);
+  box-shadow: 2px 2px 0 0 var(--wl-shadow-ink, #000000);
+  text-align: left;
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease,
+    background-color 0.14s ease;
+}
+.wl-learning-detail .wl-form-chip:hover {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 0 var(--wl-shadow-ink, #000000);
+  background: var(--wl-ed-mark-bg);
+  color: var(--wl-ed-mark-ink);
+}
+.wl-learning-detail .wl-form-chip:hover .wl-form-word,
+.wl-learning-detail .wl-form-chip:hover .wl-form-label,
+.wl-learning-detail .wl-form-chip:hover .wl-form-note {
+  color: var(--wl-ed-mark-ink);
+}
+.wl-form-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--wl-ed-muted);
+  white-space: nowrap;
+}
+.wl-form-word {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--wl-ed-ink);
+}
+.wl-form-note {
+  font-size: 11px;
+  color: var(--wl-ed-muted);
+}
+.wl-colloc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 9px;
+}
+.wl-colloc-item {
+  display: grid;
+  gap: 2px;
+}
+.wl-colloc-item + .wl-colloc-item {
+  padding-top: 9px;
+  border-top: 1.5px dashed var(--wl-ed-rule);
+}
+.wl-learning-detail .wl-colloc-phrase {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  font-size: 13.5px;
+  font-weight: 750;
+  color: var(--wl-ed-ink);
+  line-height: 1.5;
+  transition: color 0.15s ease;
+}
+.wl-learning-detail .wl-colloc-phrase .wl-audio-svg {
+  color: var(--wl-ed-muted);
+  opacity: 0;
+  transition: opacity 0.15s ease, color 0.15s ease;
+}
+.wl-learning-detail .wl-colloc-phrase:hover,
+.wl-learning-detail .wl-colloc-phrase:focus-visible {
+  color: var(--wl-ed-accent);
+}
+.wl-learning-detail .wl-colloc-phrase:hover .wl-audio-svg,
+.wl-learning-detail .wl-colloc-phrase:focus-visible .wl-audio-svg {
+  opacity: 1;
+  color: var(--wl-ed-accent);
+}
+.wl-colloc-meaning {
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--wl-ed-muted);
+}
+
+/* Module 5: Writing Showcase & Exam Study Notes */
+.wl-writing-card {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  gap: 8px;
+  padding: 13px 14px 13px 18px;
+  border-radius: 8px;
+  background: var(--wl-ed-well);
+  border: 1.5px solid var(--wl-ed-border);
+  box-shadow: 2px 2px 0 0 var(--wl-shadow-ink, #000000);
+}
+.wl-writing-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 5px;
+  background: var(--wl-ed-accent);
+  border-right: 1.5px solid var(--wl-ed-border);
+}
+.wl-writing-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.wl-writing-en {
+  font-size: 13.5px;
+  line-height: 1.72;
+  color: var(--wl-ed-ink);
+  font-weight: 550;
+}
+.wl-writing-zh {
+  font-size: 12.5px;
+  line-height: 1.62;
+  color: var(--wl-ed-body);
+}
+.wl-writing-note {
+  padding-top: 6px;
+  border-top: 1.5px dashed var(--wl-ed-rule);
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--wl-ed-muted);
+}
+.wl-exam-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 9px;
+}
+.wl-exam-list > li {
+  position: relative;
+  padding-inline-start: 16px;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--wl-ed-body);
+}
+.wl-exam-list > li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0.65em;
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--wl-ed-accent);
+  border: 1px solid var(--wl-ed-border);
+}
+
+/* Footer Action */
+.wl-detail-footer {
+  margin-top: 3px;
+}
+.wl-learning-detail .wl-known-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 2px solid var(--wl-ed-border);
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--wl-ed-ink);
+  background: var(--wl-ed-card);
+  box-shadow: var(--wl-ed-shadow);
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease,
+    background-color 0.14s ease;
+}
+.wl-learning-detail .wl-known-btn:hover {
+  transform: translate(1.5px, 1.5px);
+  box-shadow: 1.5px 1.5px 0 0 var(--wl-shadow-ink, #000000);
+  background: var(--wl-ed-mark-bg);
+  color: var(--wl-ed-mark-ink);
+}
+.wl-learning-detail .wl-known-btn.is-known {
+  background: var(--wl-mint, #a8e6cf);
+  border-color: var(--wl-ed-border);
+  color: #000000;
+}
+/* Wordlight expanded lookup end */

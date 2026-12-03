@@ -1,0 +1,54 @@
+[
+  {
+    "file": "content.js",
+    "analyze": "r0",
+    "caller": "_i",
+    "errorClass": "qe",
+    "broker": "d0",
+    "modelHash": "i0",
+    "textHash": "Oc",
+    "pool": "Xi",
+    "detail": "I0"
+  },
+  {
+    "file": "demo.js",
+    "analyze": "d0",
+    "caller": "_i",
+    "errorClass": "Ue",
+    "broker": "c0",
+    "modelHash": "f0",
+    "textHash": "Uc",
+    "pool": "Xi",
+    "detail": "D0"
+  },
+  {
+    "file": "background.js",
+    "analyze": "j",
+    "caller": "x",
+    "errorClass": "g",
+    "broker": "L",
+    "modelHash": "I",
+    "textHash": "R",
+    "pool": "T"
+  },
+  {
+    "file": "app.js",
+    "analyze": "Ax",
+    "caller": "_d",
+    "errorClass": "De",
+    "broker": "Dx",
+    "modelHash": "Mx",
+    "textHash": "fs",
+    "pool": "Fd"
+  },
+  {
+    "file": "popup.js",
+    "analyze": "rh",
+    "caller": "ld",
+    "errorClass": "Se",
+    "broker": "ih",
+    "modelHash": "nh",
+    "textHash": "hn",
+    "pool": "ud"
+  }
+]

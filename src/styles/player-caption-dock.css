@@ -1,0 +1,165 @@
+/* Wordlight hover-only side caption dock */
+.caption-content {
+  position: relative;
+  max-width: min(calc(100% - 76px), 1140px);
+}
+/* Only the English line, floating hover card, and side toolbar capture pointer events.
+   The Chinese line stays click-through and unselectable so it never blocks scrubbing the progress bar underneath. */
+.caption-stage .caption-content {
+  pointer-events: none;
+}
+.caption-stage .caption-line.original-line {
+  pointer-events: auto;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.caption-stage .caption-line.translated-line {
+  pointer-events: none !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+.caption-toolbar {
+  position: absolute;
+  left: calc(100% + 10px);
+  top: 50%;
+  transform: translateY(-50%) translateX(-6px) scale(0.94);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 26px;
+  padding: 4px 0;
+  background: rgba(15, 20, 18, 0.72);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 4;
+  transition:
+    opacity 0.16s ease,
+    transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.16s ease,
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+.caption-toolbar::before {
+  content: '';
+  position: absolute;
+  left: -40px;
+  top: -24px;
+  bottom: -10px;
+  width: 42px;
+}
+.caption-content:hover .caption-toolbar,
+.caption-toolbar:hover,
+.caption-toolbar:has(:focus-visible),
+.caption-toolbar:has(.subtitle-drag-handle:active) {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(-50%) translateX(0) scale(1);
+}
+.caption-toolbar:has(.subtitle-drag-handle:active) {
+  background: rgba(20, 34, 26, 0.9);
+  border-color: rgba(217, 239, 151, 0.55);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.38);
+}
+.wordlight-ui .caption-stage .caption-toolbar .subtitle-drag-handle {
+  position: static;
+  width: 20px;
+  height: 22px;
+  padding: 0;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  color: rgba(242, 246, 238, 0.78) !important;
+  cursor: grab !important;
+  opacity: 1 !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background-color 0.14s ease,
+    color 0.14s ease;
+}
+.wordlight-ui .caption-stage .caption-toolbar .subtitle-drag-handle:hover {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #ffffff !important;
+}
+.wordlight-ui .caption-stage .caption-toolbar .subtitle-drag-handle:active {
+  background: rgba(217, 239, 151, 0.22) !important;
+  color: #d9ef97 !important;
+  cursor: grabbing !important;
+}
+.caption-toolbar-sep {
+  width: 12px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.15);
+  margin: 1px 0;
+  pointer-events: none;
+}
+.wordlight-ui .caption-stage .caption-toolbar .caption-hide-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  color: rgba(242, 246, 238, 0.64) !important;
+  opacity: 1 !important;
+  transition:
+    background-color 0.14s ease,
+    color 0.14s ease;
+}
+.wordlight-ui .caption-stage .caption-toolbar .caption-hide-button:hover {
+  background: rgba(255, 255, 255, 0.14) !important;
+  color: #ffffff !important;
+}
+/* Quick caption visibility control: one click in the header or beside the caption. */
+.caption-toggle.is-off {
+  color: #a28b58;
+}
+.caption-toggle.is-off:hover {
+  background: #f3ecdc !important;
+  color: #876d37;
+}
+.caption-cc {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 14px;
+  padding: 0 3px;
+  border: 1.4px solid currentColor;
+  border-radius: 3px;
+  position: relative;
+  font-size: 8px;
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: 0.25px;
+}
+.caption-toggle.is-off .caption-cc::after {
+  content: '';
+  position: absolute;
+  left: -3px;
+  right: -3px;
+  top: 50%;
+  height: 1.6px;
+  border-radius: 2px;
+  background: currentColor;
+  transform: rotate(-28deg);
+  transform-origin: center;
+}
+.wordlight-ui[data-theme='dark'] .caption-toggle.is-off {
+  color: #c7af80;
+}
+.wordlight-ui[data-theme='dark'] .caption-toggle.is-off:hover {
+  background: #2a2417 !important;
+  color: #e0c891;
+}
+/* Wordlight hover-only side caption dock end */

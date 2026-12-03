@@ -1,0 +1,2147 @@
+/* Wordlight 5-theme options engine */
+/* ===== Wordlight 5 Themes: Cobalt (Default) + Vibrant (#06) + Skeuo (#13) + Inclusive (#17) + Hero (#20) ===== */
+/* 1. Cobalt (Default): Memphis Soda Cobalt */
+:root,
+html[data-palette=cobalt] {
+  --app-bg: #f0f7ff;
+  --app-surface: #ffffff;
+  --app-band: #7dd3fc;
+  --app-band-ink: #000000;
+  --app-subtle: #e5f2ff;
+  --app-hover: #d3e9ff;
+  --app-border: #000000;
+  --app-border-strong: #000000;
+  --app-hairline: rgba(0, 0, 0, 0.15);
+  --app-shadow: #000000;
+  --app-ink: #000000;
+  --app-sub: #1e293b;
+  --app-muted: #475569;
+  --app-accent: #2563eb;
+  --app-accent-ink: #ffffff;
+  --app-accent-soft: #fef08a;
+  --app-teal: #99f6e4;
+  --app-mint: #bae6fd;
+  --app-plum: #c4b5fd;
+  --app-dot: rgba(37, 99, 235, 0.09);
+  --app-squiggle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20'%3E%3Cpath d='M0 10 Q 25 1 50 10 T 100 10' fill='none' stroke='%232563EB' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+html[data-theme=dark],
+html[data-theme=dark][data-palette=cobalt] {
+  --app-bg: #0d121f;
+  --app-surface: #151c2c;
+  --app-band: #13283d;
+  --app-band-ink: #7dd3fc;
+  --app-subtle: #1d273d;
+  --app-hover: #253352;
+  --app-border: #dbeafe;
+  --app-border-strong: #7dd3fc;
+  --app-hairline: rgba(219, 234, 254, 0.16);
+  --app-shadow: #000000;
+  --app-ink: #f8fbff;
+  --app-sub: #cbd5e1;
+  --app-muted: #94a3b8;
+  --app-accent: #3b82f6;
+  --app-accent-ink: #ffffff;
+  --app-accent-soft: #fef08a;
+  --app-teal: #99f6e4;
+  --app-mint: #bae6fd;
+  --app-plum: #c4b5fd;
+  --app-dot: rgba(125, 211, 252, 0.1);
+}
+
+/* 2. Vibrant (#06 Vibrant & Block-based) */
+html[data-palette=vibrant] {
+  --app-bg: #f2f4f8;
+  --app-surface: #ffffff;
+  --app-band: #39ff14;
+  --app-band-ink: #000000;
+  --app-subtle: #ebeff7;
+  --app-hover: #e1f9d6;
+  --app-border: #111118;
+  --app-border-strong: #111118;
+  --app-hairline: rgba(17, 17, 24, 0.14);
+  --app-shadow: rgba(17, 17, 24, 0.16);
+  --app-ink: #09090f;
+  --app-sub: #272736;
+  --app-muted: #555568;
+  --app-accent: #bf00ff;
+  --app-accent-ink: #ffffff;
+  --app-accent-soft: #ccff00;
+  --app-teal: #00ffff;
+  --app-mint: #c6ff9e;
+  --app-plum: #ff99d6;
+  --app-dot: transparent;
+  --app-squiggle: none;
+}
+html[data-theme=dark][data-palette=vibrant] {
+  --app-bg: #040407;
+  --app-surface: #12121b;
+  --app-band: #0b0b12;
+  --app-band-ink: #39ff14;
+  --app-subtle: #1a1a28;
+  --app-hover: #232336;
+  --app-border: rgba(255, 255, 255, 0.2);
+  --app-border-strong: #39ff14;
+  --app-hairline: rgba(255, 255, 255, 0.12);
+  --app-shadow: rgba(0, 0, 0, 0.65);
+  --app-ink: #ffffff;
+  --app-sub: #d4d4e4;
+  --app-muted: #9393ad;
+  --app-accent: #39ff14;
+  --app-accent-ink: #000000;
+  --app-accent-soft: #ccff00;
+  --app-teal: #00ffff;
+  --app-mint: #c6ff9e;
+  --app-plum: #ff77c8;
+  --app-dot: transparent;
+  --app-squiggle: none;
+}
+
+/* 3. Skeuo (#13 Skeuomorphism) */
+html[data-palette=skeuo] {
+  --app-bg: #bcbcbc;
+  --app-surface: #f7f6f1;
+  --app-band: #743c16;
+  --app-band-ink: #f5deb3;
+  --app-subtle: #e9e6dd;
+  --app-hover: #dfd9cb;
+  --app-border: #868686;
+  --app-border-strong: #4d2e14;
+  --app-hairline: rgba(61, 42, 21, 0.18);
+  --app-shadow: rgba(0, 0, 0, 0.25);
+  --app-ink: #241c15;
+  --app-sub: #4a3f35;
+  --app-muted: #6c6156;
+  --app-accent: #2b6ba0;
+  --app-accent-ink: #ffffff;
+  --app-accent-soft: #f3dfb6;
+  --app-teal: #cdebc9;
+  --app-mint: #d6eed3;
+  --app-plum: #ebd4b0;
+  --app-dot: transparent;
+  --app-squiggle: none;
+}
+html[data-theme=dark][data-palette=skeuo] {
+  --app-bg: #22252b;
+  --app-surface: #32363f;
+  --app-band: #462511;
+  --app-band-ink: #f2d2a2;
+  --app-subtle: #3c404b;
+  --app-hover: #474c59;
+  --app-border: #555b68;
+  --app-border-strong: #c89d66;
+  --app-hairline: rgba(255, 255, 255, 0.13);
+  --app-shadow: rgba(0, 0, 0, 0.52);
+  --app-ink: #f4efe6;
+  --app-sub: #d0c8bc;
+  --app-muted: #a19a8f;
+  --app-accent: #3c86c4;
+  --app-accent-ink: #ffffff;
+  --app-accent-soft: #ebd09b;
+  --app-teal: #b8e3b5;
+  --app-mint: #b8e3b5;
+  --app-plum: #e4c493;
+  --app-dot: transparent;
+  --app-squiggle: none;
+}
+
+/* 4. Inclusive (#17 Inclusive Design / WCAG AAA 7:1+) */
+html[data-palette=inclusive] {
+  --app-bg: #f3f4f6;
+  --app-surface: #ffffff;
+  --app-band: #003366;
+  --app-band-ink: #ffffff;
+  --app-subtle: #e5e7eb;
+  --app-hover: #dbeafe;
+  --app-border: #000000;
+  --app-border-strong: #000000;
+  --app-hairline: #525866;
+  --app-shadow: transparent;
+  --app-ink: #000000;
+  --app-sub: #1f2937;
+  --app-muted: #374151;
+  --app-accent: #003366;
+  --app-accent-ink: #ffffff;
+  --app-accent-soft: #fde047;
+  --app-teal: #dbeafe;
+  --app-mint: #d1fae5;
+  --app-plum: #fef08a;
+  --app-dot: transparent;
+  --app-squiggle: none;
+}
+html[data-theme=dark][data-palette=inclusive] {
+  --app-bg: #070a0f;
+  --app-surface: #121821;
+  --app-band: #002855;
+  --app-band-ink: #ffffff;
+  --app-subtle: #1c2432;
+  --app-hover: #24344d;
+  --app-border: #e2e8f0;
+  --app-border-strong: #fde047;
+  --app-hairline: #94a3b8;
+  --app-shadow: transparent;
+  --app-ink: #ffffff;
+  --app-sub: #e5e7eb;
+  --app-muted: #cbd5e1;
+  --app-accent: #60a5fa;
+  --app-accent-ink: #000000;
+  --app-accent-soft: #fde047;
+  --app-teal: #93c5fd;
+  --app-mint: #6ee7b7;
+  --app-plum: #fde047;
+  --app-dot: transparent;
+  --app-squiggle: none;
+}
+
+/* 5. Hero (#20 Hero-Centric SaaS Aurora) */
+html[data-palette=hero] {
+  --app-bg: #f8fafc;
+  --app-surface: #ffffff;
+  --app-band: #4f46e5;
+  --app-band-ink: #ffffff;
+  --app-subtle: #f1f5f9;
+  --app-hover: #eef2ff;
+  --app-border: rgba(79, 70, 229, 0.22);
+  --app-border-strong: #4f46e5;
+  --app-hairline: rgba(15, 23, 42, 0.1);
+  --app-shadow: rgba(79, 70, 229, 0.14);
+  --app-ink: #0f172a;
+  --app-sub: #475569;
+  --app-muted: #64748b;
+  --app-accent: #4f46e5;
+  --app-accent-ink: #ffffff;
+  --app-accent-soft: #e0e7ff;
+  --app-teal: #e0e7ff;
+  --app-mint: #ede9fe;
+  --app-plum: #fce7f3;
+  --app-dot: transparent;
+  --app-squiggle: none;
+}
+html[data-theme=dark][data-palette=hero] {
+  --app-bg: #090e1c;
+  --app-surface: #121a2f;
+  --app-band: #3b2d8a;
+  --app-band-ink: #ffffff;
+  --app-subtle: #1b2540;
+  --app-hover: #253256;
+  --app-border: rgba(129, 140, 248, 0.26);
+  --app-border-strong: #a78bfa;
+  --app-hairline: rgba(148, 163, 184, 0.18);
+  --app-shadow: rgba(0, 0, 0, 0.55);
+  --app-ink: #f8fafc;
+  --app-sub: #cbd5e1;
+  --app-muted: #94a3b8;
+  --app-accent: #818cf8;
+  --app-accent-ink: #0f172a;
+  --app-accent-soft: #e0e7ff;
+  --app-teal: #c7d2fe;
+  --app-mint: #ddd6fe;
+  --app-plum: #fbcfe8;
+  --app-dot: transparent;
+  --app-squiggle: none;
+}
+
+/* ===== Global Shell, Dot-Grid Canvas & Bold Typography ===== */
+:root {
+  font-family: 'Space Grotesk', 'Avenir Next', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
+}
+:root,
+body,
+.app-shell,
+.app-main {
+  background-color: var(--app-bg) !important;
+  color: var(--app-ink) !important;
+}
+body,
+.app-main {
+  background-image: radial-gradient(var(--app-dot) 1.25px, transparent 1.25px) !important;
+  background-size: 20px 20px !important;
+  background-attachment: fixed !important;
+}
+::selection {
+  background: var(--app-accent-soft) !important;
+  color: #000000 !important;
+}
+
+/* Yellow Color-Blocked Left Sidebar */
+.app-sidebar {
+  background: var(--app-band) !important;
+  border-right: 3px solid var(--app-border) !important;
+  color: var(--app-band-ink) !important;
+}
+.app-sidebar .brand {
+  color: var(--app-band-ink) !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.04em !important;
+}
+.app-sidebar .brand-dot {
+  color: var(--app-accent) !important;
+}
+.app-sidebar > footer,
+.sidebar-caption {
+  color: var(--app-band-ink) !important;
+  opacity: 0.78;
+  font-weight: 800;
+}
+.version {
+  color: var(--app-band-ink) !important;
+  opacity: 0.72;
+  font-weight: 800;
+}
+.local-dot {
+  width: 7px !important;
+  height: 7px !important;
+  background: var(--app-teal) !important;
+  border: 1.5px solid var(--app-border);
+}
+
+.app-nav > button {
+  color: var(--app-band-ink) !important;
+  font-weight: 750 !important;
+  border: 2px solid transparent !important;
+  border-radius: 10px !important;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.14s ease, border-color 0.14s ease !important;
+}
+.app-nav > button:hover {
+  background: var(--app-surface) !important;
+  color: var(--app-ink) !important;
+  border-color: var(--app-border) !important;
+  box-shadow: 2px 2px 0 0 var(--app-shadow) !important;
+}
+.app-nav > button.active {
+  background: var(--app-accent) !important;
+  color: var(--app-accent-ink) !important;
+  border: 2.5px solid var(--app-border) !important;
+  box-shadow: 3px 3px 0 0 var(--app-shadow) !important;
+  font-weight: 850 !important;
+}
+.app-nav > button > span {
+  background: var(--app-surface) !important;
+  color: var(--app-ink) !important;
+  border: 1.5px solid var(--app-border) !important;
+  font-weight: 800 !important;
+  border-radius: 6px !important;
+}
+.app-nav > button.active > span {
+  background: var(--app-accent-soft) !important;
+  color: #000000 !important;
+  border-color: var(--app-border) !important;
+}
+
+.sidebar-growth {
+  background: var(--app-surface) !important;
+  border: 2.5px solid var(--app-border) !important;
+  border-radius: 12px !important;
+  color: var(--app-ink) !important;
+  box-shadow: 4px 4px 0 0 var(--app-shadow) !important;
+}
+.sidebar-growth h3 {
+  color: var(--app-ink) !important;
+  font-family: inherit !important;
+  font-weight: 900 !important;
+}
+.sidebar-growth p {
+  color: var(--app-sub) !important;
+}
+.growth-illustration {
+  color: var(--app-ink) !important;
+}
+.growth-illustration > i {
+  background: var(--app-teal) !important;
+  border: 2px solid var(--app-border);
+}
+.growth-illustration > i:nth-child(2) {
+  background: var(--app-accent) !important;
+  opacity: 1 !important;
+  width: 9px !important;
+  height: 9px !important;
+  border: 1.5px solid var(--app-border);
+}
+.growth-illustration > i:nth-child(3) {
+  background: var(--app-plum) !important;
+  opacity: 1 !important;
+  width: 8px !important;
+  height: 8px !important;
+  border: 1.5px solid var(--app-border);
+}
+.sidebar-demo {
+  color: var(--app-accent) !important;
+  font-weight: 850 !important;
+}
+
+/* Topbar & Footer with Squiggle Accent */
+.app-topbar {
+  position: relative;
+  background: var(--app-surface) !important;
+  border-bottom: 3px solid var(--app-border) !important;
+  color: var(--app-ink) !important;
+  font-weight: 700 !important;
+}
+.app-topbar::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -9px;
+  height: 6px;
+  background-image: var(--app-squiggle);
+  background-repeat: repeat-x;
+  background-size: 46px 6px;
+  pointer-events: none;
+  opacity: 0.72;
+}
+.app-topbar > div > span {
+  color: var(--app-muted) !important;
+  font-weight: 800;
+}
+.app-topbar > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 13px;
+  background: var(--app-teal) !important;
+  color: #000000 !important;
+  border: 2px solid var(--app-border) !important;
+  border-radius: 8px !important;
+  box-shadow: 2.5px 2.5px 0 0 var(--app-shadow) !important;
+  font-weight: 850 !important;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.14s ease !important;
+}
+.app-topbar > a:hover {
+  transform: translate(1.5px, 1.5px);
+  box-shadow: 1px 1px 0 0 var(--app-shadow) !important;
+  background: var(--app-accent-soft) !important;
+}
+.app-bottom {
+  background: var(--app-surface) !important;
+  border-top: 3px solid var(--app-border) !important;
+  color: var(--app-muted) !important;
+  font-weight: 750 !important;
+}
+.app-bottom > span:last-child {
+  color: var(--app-ink) !important;
+}
+
+/* Page Headings & Badges */
+.eyebrow {
+  display: inline-block !important;
+  padding: 3px 10px !important;
+  background: var(--app-teal) !important;
+  color: #000000 !important;
+  border: 2px solid var(--app-border) !important;
+  border-radius: 6px !important;
+  box-shadow: 2px 2px 0 0 var(--app-shadow) !important;
+  font-weight: 850 !important;
+  letter-spacing: 0.12em !important;
+}
+.page-heading h1 {
+  color: var(--app-ink) !important;
+  font-family: 'Archivo Black', 'Avenir Next', 'PingFang SC', 'Hiragino Sans GB', system-ui, sans-serif !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.03em !important;
+}
+.page-heading h1 em {
+  background: var(--app-accent-soft) !important;
+  color: #000000 !important;
+  border: 2px solid var(--app-border) !important;
+  border-radius: 6px !important;
+  padding: 0 7px !important;
+  margin: 0 3px !important;
+  font-style: normal !important;
+  box-shadow: 2px 2px 0 0 var(--app-shadow);
+}
+.heading-spark {
+  color: var(--app-accent) !important;
+  font-weight: 900 !important;
+}
+.page-heading p,
+.settings-title p,
+.toggle-row small,
+.field,
+.field small,
+.slider-row > span,
+.slider-row b,
+.wl-speed-group-head,
+.wl-app-cc-head,
+.stat-title,
+.stat-card > small,
+.card-phonetic,
+.card-definition,
+.card-source {
+  color: var(--app-sub) !important;
+}
+.field small {
+  color: var(--app-muted) !important;
+}
+.brand,
+.settings-title h2,
+.toggle-row b,
+.stat-card strong,
+.word-card h3,
+.vocabulary-card h2 {
+  color: var(--app-ink) !important;
+}
+.settings-title svg {
+  color: var(--app-accent) !important;
+}
+.settings-title .model-logo svg {
+  color: #000000 !important;
+}
+.settings-title h2 {
+  font-weight: 850 !important;
+  letter-spacing: -0.015em;
+}
+.toggle-row b {
+  font-weight: 750 !important;
+}
+
+.local-badge {
+  background: var(--app-mint) !important;
+  color: #000000 !important;
+  border: 2px solid var(--app-border) !important;
+  border-radius: 8px !important;
+  padding: 5px 11px !important;
+  font-weight: 800 !important;
+  box-shadow: 2px 2px 0 0 var(--app-shadow);
+}
+
+/* Tactile Memphis Cards */
+.settings-card,
+.stat-card,
+.model-card,
+.word-card,
+.vocabulary-card,
+.word-drawer,
+.welcome-banner,
+.review-modal,
+.confirm-card,
+.guide-steps article,
+.guide-note {
+  background: var(--app-surface) !important;
+  border: 2.5px solid var(--app-border) !important;
+  border-radius: 12px !important;
+  color: var(--app-ink) !important;
+  box-shadow: 4px 4px 0 0 var(--app-shadow) !important;
+}
+.library-empty {
+  background: var(--app-surface) !important;
+  border: 3px dashed var(--app-border) !important;
+  border-radius: 14px !important;
+  color: var(--app-ink) !important;
+  box-shadow: 4px 4px 0 0 var(--app-shadow) !important;
+}
+
+/* Buttons & Tactile Press States */
+.button-primary {
+  background: var(--app-accent) !important;
+  color: var(--app-accent-ink) !important;
+  border: 2.5px solid var(--app-border) !important;
+  border-radius: 10px !important;
+  font-weight: 850 !important;
+  box-shadow: 4px 4px 0 0 var(--app-shadow) !important;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.14s ease !important;
+}
+.button-primary:not(:disabled):hover {
+  transform: translate(2px, 2px) !important;
+  box-shadow: 2px 2px 0 0 var(--app-shadow) !important;
+}
+.button-primary:not(:disabled):active {
+  transform: translate(4px, 4px) !important;
+  box-shadow: none !important;
+}
+.button-secondary {
+  background: var(--app-surface) !important;
+  border: 2.5px solid var(--app-border) !important;
+  border-radius: 10px !important;
+  color: var(--app-ink) !important;
+  font-weight: 800 !important;
+  box-shadow: 3px 3px 0 0 var(--app-shadow) !important;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.14s ease !important;
+}
+.button-secondary:not(:disabled):hover {
+  transform: translate(1.5px, 1.5px) !important;
+  box-shadow: 1.5px 1.5px 0 0 var(--app-shadow) !important;
+  background: var(--app-accent-soft) !important;
+  color: #000000 !important;
+}
+.button-danger {
+  background: var(--app-accent) !important;
+  color: #ffffff !important;
+  border: 2.5px solid var(--app-border) !important;
+  border-radius: 10px !important;
+  font-weight: 850 !important;
+  box-shadow: 3px 3px 0 0 var(--app-shadow) !important;
+}
+.button-danger:not(:disabled):hover {
+  transform: translate(1.5px, 1.5px);
+  box-shadow: 1.5px 1.5px 0 0 var(--app-shadow) !important;
+}
+.icon-button {
+  border: 1.5px solid transparent !important;
+  border-radius: 8px !important;
+}
+.icon-button:hover {
+  background: var(--app-accent-soft) !important;
+  border-color: var(--app-border) !important;
+  color: #000000 !important;
+}
+.icon-button.active {
+  background: var(--app-teal) !important;
+  border-color: var(--app-border) !important;
+  color: #000000 !important;
+}
+
+/* Chunky Toggles, Sliders & Inputs */
+.toggle-row {
+  border-top: 2px dashed var(--app-hairline) !important;
+}
+.toggle-row > i {
+  height: 22px !important;
+  min-width: 40px !important;
+  background: var(--app-subtle) !important;
+  border: 2px solid var(--app-border) !important;
+  border-radius: 999px !important;
+}
+.toggle-row > i:after {
+  width: 14px !important;
+  height: 14px !important;
+  top: 2px !important;
+  left: 2px !important;
+  background: var(--app-surface) !important;
+  border: 1.5px solid var(--app-border) !important;
+  box-shadow: none !important;
+}
+.toggle-row input:checked + i {
+  background: var(--app-teal) !important;
+  border-color: var(--app-border) !important;
+}
+.toggle-row input:checked + i:after {
+  background: #ffffff !important;
+  transform: translateX(17px) !important;
+}
+
+.slider-row input,
+html[data-theme=dark] .slider-row input {
+  accent-color: var(--app-accent) !important;
+}
+.field input,
+.field select,
+.app-search,
+.wl-seg-row,
+.wl-app-cinema-box {
+  background: var(--app-surface) !important;
+  border: 2px solid var(--app-border) !important;
+  border-radius: 9px !important;
+  color: var(--app-ink) !important;
+}
+.field input:focus,
+.field select:focus,
+.app-search:focus-within {
+  border-color: var(--app-border) !important;
+  box-shadow: 3px 3px 0 0 var(--app-accent) !important;
+}
+.field .color-control input[type=color] {
+  background: var(--app-surface) !important;
+  border: 2px solid var(--app-border) !important;
+  border-radius: 8px !important;
+  box-shadow: 2px 2px 0 0 var(--app-shadow);
+}
+.field .color-control b,
+.color-control b {
+  background: transparent !important;
+  color: var(--app-ink) !important;
+  font-weight: 800 !important;
+}
+.wl-seg-btn {
+  color: var(--app-sub) !important;
+  font-weight: 750 !important;
+  border-radius: 7px !important;
+}
+.wl-seg-btn:hover {
+  color: var(--app-ink) !important;
+}
+.wl-seg-btn.is-active {
+  background: var(--app-teal) !important;
+  color: #000000 !important;
+  border: 1.5px solid var(--app-border) !important;
+  box-shadow: 2px 2px 0 0 var(--app-shadow) !important;
+  font-weight: 850 !important;
+}
+.wl-speed-pill-val,
+.wl-app-cc-reset {
+  background: var(--app-accent-soft) !important;
+  color: #000000 !important;
+  border: 1.5px solid var(--app-border) !important;
+  font-weight: 800 !important;
+}
+.wl-accent-btn {
+  background: var(--app-surface) !important;
+  border: 2px solid var(--app-border) !important;
+  color: var(--app-ink) !important;
+  font-weight: 750 !important;
+  box-shadow: 2px 2px 0 0 var(--app-shadow);
+}
+.wl-accent-btn:hover {
+  background: var(--app-teal) !important;
+  color: #000000 !important;
+}
+kbd {
+  background: var(--app-accent-soft) !important;
+  color: #000000 !important;
+  border: 2px solid var(--app-border) !important;
+  border-radius: 6px !important;
+  font-weight: 850 !important;
+  box-shadow: 2px 2px 0 0 var(--app-shadow) !important;
+}
+.app-toast {
+  background: var(--app-accent-soft) !important;
+  color: #000000 !important;
+  border: 2.5px solid var(--app-border) !important;
+  border-radius: 10px !important;
+  font-weight: 800 !important;
+  box-shadow: 4px 4px 0 0 var(--app-shadow) !important;
+}
+.app-toast-action {
+  background: var(--app-accent) !important;
+  color: #ffffff !important;
+  border: 1.5px solid var(--app-border) !important;
+  font-weight: 800 !important;
+}
+
+/* ===== Page 1: Vocabulary Library (#library), Drawer & Review Modal ===== */
+/* Color-Blocked Stat Cards in Light Mode */
+html:not([data-theme=dark]) .stat-card {
+  background: #ffffff !important;
+}
+html:not([data-theme=dark]) .stat-card.purple {
+  background: var(--app-plum) !important;
+}
+html:not([data-theme=dark]) .stat-card.gold {
+  background: var(--app-band) !important;
+}
+html:not([data-theme=dark]) .stat-card.rose {
+  background: var(--app-teal) !important;
+}
+html:not([data-theme=dark]) .stat-card .stat-title,
+html:not([data-theme=dark]) .stat-card > strong,
+html:not([data-theme=dark]) .stat-card > small {
+  color: #000000 !important;
+}
+html:not([data-theme=dark]) .stat-card > small {
+  opacity: 0.78;
+}
+.stat-card > strong {
+  font-family: 'Archivo Black', 'Avenir Next', system-ui, sans-serif !important;
+  font-weight: 900 !important;
+}
+.stat-title {
+  font-weight: 800 !important;
+}
+.stat-title > span {
+  background: var(--app-accent-soft) !important;
+  border: 2px solid var(--app-border) !important;
+  color: #000000 !important;
+  border-radius: 8px !important;
+  box-shadow: 2px 2px 0 0 var(--app-shadow);
+}
+.stat-card.purple .stat-title > span {
+  background: #ffffff !important;
+  color: #000000 !important;
+}
+.stat-card.gold .stat-title > span {
+  background: #ffffff !important;
+  color: #000000 !important;
+}
+.stat-card.rose .stat-title > span {
+  background: #ffffff !important;
+  color: #000000 !important;
+}
+html[data-theme=dark] .stat-card.purple .stat-title > span {
+  background: var(--app-plum) !important;
+  color: #000000 !important;
+}
+html[data-theme=dark] .stat-card.gold .stat-title > span {
+  background: var(--app-accent-soft) !important;
+  color: #000000 !important;
+}
+html[data-theme=dark] .stat-card.rose .stat-title > span {
+  background: var(--app-teal) !important;
+  color: #000000 !important;
+}
+
+.library-toolbar {
+  border-bottom: 2.5px solid var(--app-border) !important;
+}
+.library-tabs > button {
+  color: var(--app-sub) !important;
+  font-weight: 750 !important;
+  border-bottom: 3px solid transparent !important;
+}
+.library-tabs > button:hover {
+  color: var(--app-ink) !important;
+}
+.library-tabs > button.active {
+  color: var(--app-ink) !important;
+  border-bottom-color: var(--app-accent) !important;
+  font-weight: 900 !important;
+}
+.library-tabs > button > span {
+  background: var(--app-subtle) !important;
+  color: var(--app-ink) !important;
+  border: 1.5px solid var(--app-border) !important;
+  font-weight: 800 !important;
+}
+.library-tabs > button.active > span {
+  background: var(--app-accent-soft) !important;
+  color: #000000 !important;
+}
+.library-io button {
+  color: var(--app-ink) !important;
+  background: var(--app-surface) !important;
+  border: 2px solid var(--app-border) !important;
+  border-radius: 8px !important;
+  font-weight: 750 !important;
+  box-shadow: 2px 2px 0 0 var(--app-shadow);
+}
+.library-io button:hover,
+.library-io button.active {
+  background: var(--app-accent-soft) !important;
+  color: #000000 !important;
+}
+
+.app-search {
+  color: var(--app-ink) !important;
+  box-shadow: 2px 2px 0 0 var(--app-shadow);
+}
+.app-search input {
+  color: var(--app-ink) !important;
+  font-weight: 600;
+}
+.app-search input::placeholder {
+  color: var(--app-muted) !important;
+}
+.library-filters > select,
+.view-toggle {
+  background: var(--app-surface) !important;
+  border: 2px solid var(--app-border) !important;
+  border-radius: 9px !important;
+  color: var(--app-ink) !important;
+  font-weight: 700 !important;
+  box-shadow: 2px 2px 0 0 var(--app-shadow);
+}
+.view-toggle .icon-button {
+  color: var(--app-muted) !important;
+}
+.view-toggle .icon-button.active {
+  background: var(--app-teal) !important;
+  color: #000000 !important;
+  border-color: var(--app-border) !important;
+}
+
+.bulk-bar {
+  background: var(--app-accent-soft) !important;
+  border: 2.5px solid var(--app-border) !important;
+  border-radius: 10px !important;
+  color: #000000 !important;
+  font-weight: 750 !important;
+  box-shadow: 3px 3px 0 0 var(--app-shadow);
+}
+.bulk-bar > span > b {
+  color: #000000 !important;
+  font-weight: 900 !important;
+}
+.bulk-bar > button {
+  color: #000000 !important;
+  font-weight: 750 !important;
+}
+.bulk-bar > button:hover {
+  background: #ffffff !important;
+}
+.bulk-bar .bulk-divider {
+  background: var(--app-border) !important;
+}
+
+.vocabulary-card:hover {
+  transform: translate(2px, 2px) !important;
+  border-color: var(--app-border) !important;
+  box-shadow: 2px 2px 0 0 var(--app-shadow) !important;
+}
+.vocabulary-card.selected {
+  border-color: var(--app-accent) !important;
+  box-shadow: 0 0 0 2px var(--app-accent) inset, 4px 4px 0 0 var(--app-shadow) !important;
+}
+.vocabulary-card h2 {
+  font-family: 'Archivo Black', 'Avenir Next', 'PingFang SC', system-ui, sans-serif !important;
+  font-weight: 900 !important;
+}
+.card-open:focus-visible {
+  outline: 2.5px solid var(--app-accent) !important;
+}
+.card-checkbox {
+  accent-color: var(--app-accent) !important;
+}
+.card-top {
+  color: var(--app-accent) !important;
+}
+.status-chip {
+  background: var(--app-accent-soft) !important;
+  color: #000000 !important;
+  border: 1.5px solid var(--app-border) !important;
+  border-radius: 5px !important;
+  font-weight: 850 !important;
+}
+.status-chip.known {
+  background: var(--app-mint) !important;
+  color: #000000 !important;
+}
+.status-chip.ignored {
+  background: var(--app-subtle) !important;
+  color: var(--app-muted) !important;
+}
+.vocabulary-card blockquote {
+  background: var(--app-subtle) !important;
+  border: 1.5px solid var(--app-border) !important;
+  border-left: 4px solid var(--app-accent) !important;
+  border-radius: 7px !important;
+  color: var(--app-ink) !important;
+  font-family: inherit !important;
+}
+.card-source > b {
+  background: var(--app-teal) !important;
+  color: #000000 !important;
+  border: 1px solid var(--app-border) !important;
+  font-weight: 800 !important;
+}
+.card-footer {
+  border-top: 2px dashed var(--app-hairline) !important;
+  color: var(--app-muted) !important;
+}
+.card-footer > span:last-child {
+  color: var(--app-ink) !important;
+  font-weight: 750;
+}
+
+.empty-art {
+  background: var(--app-accent-soft) !important;
+  color: #000000 !important;
+  border: 2.5px solid var(--app-border) !important;
+  box-shadow: 4px 4px 0 0 var(--app-shadow);
+}
+.empty-art > svg:last-child {
+  color: var(--app-accent) !important;
+  opacity: 1 !important;
+}
+.library-empty h2,
+.library-empty h3 {
+  color: var(--app-ink) !important;
+  font-weight: 900 !important;
+}
+.library-empty p {
+  color: var(--app-sub) !important;
+}
+.export-menu,
+.more-menu {
+  background: var(--app-surface) !important;
+  border: 2.5px solid var(--app-border) !important;
+  border-radius: 10px !important;
+  box-shadow: 4px 4px 0 0 var(--app-shadow) !important;
+}
+.export-menu > button,
+.more-menu > button {
+  color: var(--app-ink) !important;
+  font-weight: 700 !important;
+}
+.export-menu > button:hover,
+.more-menu > button:hover {
+  background: var(--app-accent-soft) !important;
+  color: #000000 !important;
+}
+
+/* Drawer, Review Modal & Confirm Card */
+.drawer-backdrop,
+.review-backdrop,
+.confirm-backdrop {
+  background: rgba(19, 19, 26, 0.56) !important;
+}
+.word-drawer {
+  background: var(--app-bg) !important;
+  border-radius: 0 !important;
+  border-left: 1px solid var(--app-hairline) !important;
+  box-shadow: -12px 0 36px rgba(15, 23, 42, 0.18) !important;
+}
+.drawer-head {
+  background: var(--app-band) !important;
+  border-bottom: 3px solid var(--app-border) !important;
+  color: var(--app-band-ink) !important;
+}
+.word-drawer h1 {
+  color: var(--app-ink) !important;
+  font-family: 'Archivo Black', 'Avenir Next', system-ui, sans-serif !important;
+  font-weight: 900 !important;
+}
+.pronunciation {
+  color: var(--app-sub) !important;
+  font-weight: 700;
+}
+.status-actions button {
+  background: var(--app-surface) !important;
+  border: 2px solid var(--app-border) !important;
+  border-radius: 8px !important;
+  color: var(--app-ink) !important;
+  font-weight: 750 !important;
+  box-shadow: 2px 2px 0 0 var(--app-shadow);
+}
+.status-actions button:hover {
+  background: var(--app-accent-soft) !important;
+  color: #000000 !important;
+}
+.status-actions button.active {
+  background: var(--app-teal) !important;
+  border-color: var(--app-border) !important;
+  color: #000000 !important;
+  font-weight: 850 !important;
+}
+.drawer-field {
+  color: var(--app-ink) !important;
+  font-weight: 750 !important;
+}
+.drawer-field > textarea,
+.drawer-field > input {
+  background: var(--app-surface) !important;
+  border: 2px solid var(--app-border) !important;
+  border-radius: 9px !important;
+  color: var(--app-ink) !important;
+}
+.drawer-field > textarea::placeholder,
+.drawer-field > input::placeholder,
+.drawer-field > small {
+  color: var(--app-muted) !important;
+}
+.context-heading h3 {
+  color: var(--app-ink) !important;
+  font-weight: 850 !important;
+}
+.context-heading > span {
+  color: var(--app-muted) !important;
+}
+.saved-context {
+  background: var(--app-surface) !important;
+  border: 2px solid var(--app-border) !important;
+  border-radius: 10px !important;
+  box-shadow: 3px 3px 0 0 var(--app-shadow);
+}
+.saved-context-meta {
+  color: var(--app-muted) !important;
+  font-weight: 700;
+}
+.saved-context > p {
+  color: var(--app-ink) !important;
+  font-family: inherit !important;
+}
+.saved-context > p.context-zh {
+  color: var(--app-sub) !important;
+}
+.saved-context > a {
+  color: var(--app-accent) !important;
+  font-weight: 800 !important;
+}
+.drawer-bottom {
+  border-top: 2px dashed var(--app-hairline) !important;
+  background: transparent !important;
+  color: var(--app-muted) !important;
+}
+.drawer-save-state,
+.drawer-save-state.saving {
+  color: var(--app-sub) !important;
+  font-weight: 750;
+}
+
+.review-modal,
+.confirm-card {
+  box-shadow: 6px 6px 0 0 var(--app-shadow) !important;
+}
+.review-modal > header {
+  border-bottom: 2px dashed var(--app-hairline) !important;
+}
+.review-progress {
+  display: inline-block !important;
+  padding: 2px 10px;
+  background: var(--app-accent-soft) !important;
+  color: #000000 !important;
+  border: 1.5px solid var(--app-border) !important;
+  border-radius: 6px;
+  font-weight: 800 !important;
+}
+.review-modal h1 {
+  color: var(--app-ink) !important;
+  font-family: 'Archivo Black', 'Avenir Next', system-ui, sans-serif !important;
+  font-weight: 900 !important;
+}
+.review-modal blockquote {
+  background: var(--app-subtle) !important;
+  border: 2px solid var(--app-border) !important;
+  color: var(--app-ink) !important;
+  border-radius: 10px;
+  padding: 16px 18px;
+  font-family: inherit !important;
+  box-shadow: 3px 3px 0 0 var(--app-shadow);
+}
+.review-answer {
+  background: var(--app-mint) !important;
+  border: 2px solid var(--app-border) !important;
+  color: #000000 !important;
+  font-weight: 700;
+  box-shadow: 3px 3px 0 0 var(--app-shadow);
+}
+.review-answer small {
+  color: #000000 !important;
+  opacity: 0.72;
+}
+.review-actions {
+  border-top: 2px dashed var(--app-hairline) !important;
+}
+.review-actions > button:first-child {
+  background: var(--app-surface) !important;
+  border: 2px solid var(--app-border) !important;
+  color: var(--app-ink) !important;
+  font-weight: 800 !important;
+  box-shadow: 3px 3px 0 0 var(--app-shadow);
+}
+.review-actions > button:first-child:hover {
+  background: var(--app-accent-soft) !important;
+  color: #000000 !important;
+}
+.review-complete {
+  color: var(--app-accent) !important;
+}
+.review-complete h2,
+.confirm-card h2 {
+  color: var(--app-ink) !important;
+  font-family: inherit !important;
+  font-weight: 900 !important;
+}
+.review-complete p,
+.confirm-card > p {
+  color: var(--app-sub) !important;
+}
+.confirm-symbol {
+  background: var(--app-accent-soft) !important;
+  color: #000000 !important;
+  border: 2px solid var(--app-border) !important;
+  box-shadow: 2px 2px 0 0 var(--app-shadow);
+}
+
+/* ===== Page 2: AI Model Configuration (#model) ===== */
+.model-logo {
+  background: var(--app-teal) !important;
+  color: #000000 !important;
+  border: 2px solid var(--app-border) !important;
+  box-shadow: 2px 2px 0 0 var(--app-shadow);
+}
+.connection-dot {
+  background: var(--app-subtle) !important;
+  color: var(--app-ink) !important;
+  border: 2px solid var(--app-border) !important;
+  font-weight: 800 !important;
+}
+.connection-dot.connected {
+  background: var(--app-mint) !important;
+  color: #000000 !important;
+  border-color: var(--app-border) !important;
+}
+.provider-options button {
+  background: var(--app-surface) !important;
+  border: 2px solid var(--app-border) !important;
+  border-radius: 10px !important;
+  color: var(--app-ink) !important;
+  font-weight: 750 !important;
+  box-shadow: 2.5px 2.5px 0 0 var(--app-shadow);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.14s ease !important;
+}
+.provider-options button:hover {
+  transform: translate(1px, 1px);
+  box-shadow: 1.5px 1.5px 0 0 var(--app-shadow);
+  background: var(--app-hover) !important;
+}
+.provider-options button.active {
+  background: var(--app-accent-soft) !important;
+  border-color: var(--app-border) !important;
+  color: #000000 !important;
+  box-shadow: 3px 3px 0 0 var(--app-shadow) !important;
+}
+.provider-options button.active > div,
+.provider-options button.active small {
+  color: #000000 !important;
+}
+.provider-options small {
+  color: var(--app-sub) !important;
+}
+.key-input > .icon-button {
+  color: var(--app-ink) !important;
+}
+.model-buttons {
+  border-top: 2px dashed var(--app-hairline) !important;
+}
+.model-notes {
+  background: var(--app-surface) !important;
+  border: 2.5px solid var(--app-border) !important;
+  border-radius: 12px !important;
+  padding: 22px 20px !important;
+  box-shadow: 4px 4px 0 0 var(--app-shadow) !important;
+}
+.model-note-art {
+  color: #000000 !important;
+  background: transparent !important;
+}
+.model-note-art svg {
+  position: relative;
+  z-index: 2;
+  color: #000000 !important;
+}
+.model-note-art > span {
+  z-index: 0;
+  background: var(--app-accent-soft) !important;
+  border: 2.5px solid var(--app-border) !important;
+}
+.model-note-art > span:last-child {
+  background: transparent !important;
+  border: 2px dashed var(--app-accent) !important;
+}
+.model-notes h2,
+.model-notes h3 {
+  color: var(--app-ink) !important;
+  font-family: inherit !important;
+  font-weight: 900 !important;
+}
+.model-notes p {
+  color: var(--app-sub) !important;
+}
+.note-divider {
+  background: var(--app-hairline) !important;
+  height: 2px !important;
+}
+.model-notes > a,
+.text-link {
+  color: var(--app-accent) !important;
+  font-weight: 800 !important;
+}
+.model-result {
+  background: var(--app-subtle) !important;
+  border: 2px solid var(--app-border) !important;
+  border-radius: 9px !important;
+  color: var(--app-ink) !important;
+  font-weight: 700;
+}
+.model-result.success {
+  background: var(--app-mint) !important;
+  border-color: var(--app-border) !important;
+  color: #000000 !important;
+  box-shadow: 2px 2px 0 0 var(--app-shadow);
+}
+
+/* ===== Page 3: Getting Started Guide (#start / #guide) ===== */
+.welcome-banner {
+  position: relative;
+  background: var(--app-surface) !important;
+  border: 3px solid var(--app-border) !important;
+  box-shadow: 6px 6px 0 0 var(--app-shadow) !important;
+}
+.welcome-banner::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 10px;
+  background-color: var(--app-band);
+  border-bottom: 2.5px solid var(--app-border);
+}
+.welcome-banner h2 {
+  color: var(--app-ink) !important;
+  font-family: 'Archivo Black', 'Avenir Next', 'PingFang SC', system-ui, sans-serif !important;
+  font-weight: 900 !important;
+}
+.welcome-banner p {
+  color: var(--app-sub) !important;
+}
+.welcome-art {
+  border: 3px solid var(--app-border) !important;
+  background: var(--app-accent-soft) !important;
+  color: #000000 !important;
+  box-shadow: 5px 5px 0 0 var(--app-shadow) !important;
+}
+.welcome-art > svg:nth-child(2) {
+  color: var(--app-accent) !important;
+}
+.welcome-art > span {
+  color: #000000 !important;
+  font-weight: 900 !important;
+}
+
+/* 3-Column Color-Blocked Memphis Guide Cards */
+html:not([data-theme=dark]) .guide-steps article:nth-child(1) {
+  background: #ffffff !important;
+}
+html:not([data-theme=dark]) .guide-steps article:nth-child(2) {
+  background: var(--app-teal) !important;
+}
+html:not([data-theme=dark]) .guide-steps article:nth-child(3) {
+  background: var(--app-band) !important;
+}
+html:not([data-theme=dark]) .guide-steps article h3,
+html:not([data-theme=dark]) .guide-steps article p,
+html:not([data-theme=dark]) .guide-steps article > svg {
+  color: #000000 !important;
+}
+.guide-steps article > span {
+  display: inline-grid;
+  place-items: center;
+  min-width: 28px;
+  height: 24px;
+  padding: 0 7px;
+  background: var(--app-surface) !important;
+  color: var(--app-ink) !important;
+  border: 2px solid var(--app-border) !important;
+  border-radius: 6px !important;
+  font-weight: 900 !important;
+  box-shadow: 2px 2px 0 0 var(--app-shadow);
+}
+.guide-steps article > svg {
+  color: var(--app-accent) !important;
+}
+.guide-steps h3,
+.guide-note h3 {
+  color: var(--app-ink) !important;
+  font-weight: 900 !important;
+}
+.guide-steps p,
+.guide-note p {
+  color: var(--app-sub) !important;
+}
+html:not([data-theme=dark]) .guide-note {
+  background: var(--app-mint) !important;
+  color: #000000 !important;
+}
+html:not([data-theme=dark]) .guide-note h3,
+html:not([data-theme=dark]) .guide-note p {
+  color: #000000 !important;
+}
+.guide-note {
+  color: var(--app-accent) !important;
+}
+
+/* ===== Palette Picker Cards in Preferences (#appearance) ===== */
+.wl-mode-seg {
+  display: flex;
+  gap: 5px;
+  padding: 4px;
+  border-radius: 10px;
+  background: var(--app-subtle);
+  border: 2px solid var(--app-border);
+  margin: 14px 0 12px;
+}
+.wl-palette-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.wl-palette-grid > .wl-pal-card:first-child {
+  grid-column: 1 / -1;
+}
+.wl-pal-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 11px;
+  border-radius: 10px;
+  border: 2px solid var(--app-border);
+  background: var(--app-surface);
+  color: var(--app-ink);
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 2.5px 2.5px 0 0 var(--app-shadow);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.14s ease;
+}
+.wl-pal-card:hover {
+  transform: translate(1px, 1px);
+  box-shadow: 1.5px 1.5px 0 0 var(--app-shadow);
+  background: var(--app-hover);
+}
+.wl-pal-card.is-active {
+  background: var(--app-accent-soft);
+  color: #000000;
+  border-color: var(--app-border);
+  box-shadow: 3px 3px 0 0 var(--app-shadow);
+}
+.wl-pal-card.is-active .wl-pal-meta strong,
+.wl-pal-card.is-active .wl-pal-meta small,
+.wl-pal-card.is-active svg {
+  color: #000000;
+}
+.wl-pal-preview {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 7px;
+  border: 1.5px solid var(--app-border);
+  background: #ffffff;
+  flex-shrink: 0;
+}
+.wl-pal-preview i,
+.wl-pal-preview b {
+  display: block;
+  width: 9px;
+  height: 18px;
+  border-radius: 3px;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+}
+.wl-pal-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+.wl-pal-meta strong {
+  font-size: 12px;
+  font-weight: 850;
+  color: var(--app-ink);
+  line-height: 1.2;
+}
+.wl-pal-meta small {
+  font-size: 9.5px;
+  color: var(--app-sub);
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wl-pal-card svg {
+  color: var(--app-accent);
+  flex-shrink: 0;
+}
+.wl-pref-divider {
+  height: 2px;
+  background: var(--app-hairline);
+  margin: 16px 0 6px;
+}
+
+/* Subtitle Preview Frame in Preferences — mirrors player-captions.css 1:1 */
+.subtitle-preview {
+  border: 2.5px solid var(--app-border) !important;
+  border-radius: 10px !important;
+  box-shadow: 3px 3px 0 0 var(--app-shadow);
+  isolation: isolate;
+}
+.subtitle-preview[data-background=glass] .preview-captions {
+  padding: calc(var(--caption-padding, 4px) + 7px) calc(var(--caption-padding, 4px) + 20px) !important;
+  border-radius: calc(var(--caption-radius, 9px) + 7px) !important;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0) 46%),
+    var(--caption-bg, rgba(14, 17, 22, 0.78)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 12px 36px rgba(0, 0, 0, 0.4),
+    0 2px 6px rgba(0, 0, 0, 0.26) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
+  backdrop-filter: blur(20px) saturate(165%);
+  gap: 0 !important;
+}
+.subtitle-preview[data-background=glass] p {
+  width: auto !important;
+  align-self: stretch;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  color: #ffffff !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.38);
+}
+.subtitle-preview[data-background=glass] p + p {
+  margin-top: 8px !important;
+  padding-top: 8px !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.14) !important;
+  color: rgba(226, 232, 244, 0.86) !important;
+}
+.subtitle-preview[data-background=scrim]::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 132px;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    rgba(3, 5, 9, calc(var(--scrim-opacity, 0.78) * 0.92)) 0%,
+    rgba(3, 5, 9, calc(var(--scrim-opacity, 0.78) * 0.74)) 34%,
+    rgba(3, 5, 9, calc(var(--scrim-opacity, 0.78) * 0.34)) 68%,
+    rgba(3, 5, 9, 0) 100%
+  );
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%);
+}
+.subtitle-preview[data-background=scrim] .preview-captions {
+  gap: 4px !important;
+  padding: 2px 6px !important;
+}
+.subtitle-preview[data-background=scrim] .preview-captions::before {
+  inset: -16px -44px !important;
+  background: radial-gradient(
+    ellipse 50% 50% at 50% 50%,
+    rgba(3, 5, 9, calc(var(--scrim-opacity, 0.78) * 0.5)) 0%,
+    rgba(3, 5, 9, calc(var(--scrim-opacity, 0.78) * 0.2)) 58%,
+    rgba(3, 5, 9, 0) 100%
+  ) !important;
+}
+.subtitle-preview[data-background=scrim] p {
+  color: #ffffff !important;
+  letter-spacing: 0.01em;
+  text-shadow:
+    0 1px 1px rgba(0, 0, 0, 0.7),
+    0 2px 8px rgba(0, 0, 0, 0.55) !important;
+}
+.subtitle-preview[data-background=scrim] p + p {
+  color: #f3e3b3 !important;
+  letter-spacing: 0.02em;
+  text-shadow:
+    0 1px 1px rgba(0, 0, 0, 0.7),
+    0 2px 7px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* ===== Page 4: Chinese Dubbing & Volume Settings (#dubbing) ===== */
+.wl-tts-page {
+  display: grid;
+  gap: 16px;
+  max-width: 780px;
+}
+.wl-tts-volume-card,
+.wl-tts-card {
+  padding: 22px 24px;
+}
+.wl-tts-volume-card p {
+  margin: 10px 0 0;
+  color: var(--app-sub);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.wl-tts-card .settings-title {
+  margin-bottom: 14px;
+}
+.wl-tts-card .settings-title h2 {
+  font-size: 15px;
+}
+.wl-tts-card .connection-dot {
+  margin-inline-start: auto;
+  white-space: nowrap;
+}
+.wl-tts-card .provider-options {
+  margin: 0 0 16px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+}
+.wl-tts-card .provider-options button {
+  min-width: 0;
+}
+.wl-tts-card .provider-options button > div {
+  min-width: 0;
+}
+.wl-tts-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  align-items: start;
+  gap: 14px;
+}
+.wl-tts-row > .field,
+.wl-tts-row > .slider-row {
+  min-width: 0;
+  margin: 0;
+}
+.wl-tts-card select {
+  min-width: 0;
+  max-width: 100%;
+}
+.wl-tts-volc-form {
+  display: grid;
+  gap: 12px;
+}
+.wl-tts-advanced {
+  font-size: 12px;
+  color: var(--app-sub);
+}
+.wl-tts-advanced summary {
+  width: fit-content;
+  color: var(--app-accent);
+  font-weight: 800;
+  cursor: pointer;
+}
+.wl-tts-advanced .wl-tts-row {
+  margin-top: 12px;
+}
+.wl-tts-voices-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  width: fit-content;
+  font-weight: 800;
+}
+.wl-tts-playback {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 2px dashed var(--app-hairline);
+}
+.wl-tts-card .model-buttons {
+  flex-wrap: wrap;
+  margin-top: 18px;
+  padding-top: 14px;
+}
+@media (max-width: 560px) {
+  .wl-tts-volume-card,
+  .wl-tts-card {
+    padding: 16px;
+  }
+  .wl-tts-card .settings-title {
+    flex-wrap: wrap;
+  }
+  .wl-tts-card .connection-dot {
+    margin-inline-start: 0;
+  }
+}
+
+/* ==========================================================================
+   Options Page — Theme Style-DNA Overrides (Vibrant #06, Skeuo #13, Inclusive #17, Hero #20)
+   ========================================================================== */
+
+/* ---------- 2. Vibrant (#06 Vibrant & Block-based) ---------- */
+html[data-palette=vibrant] body,
+html[data-palette=vibrant] .app-main {
+  background-image: none !important;
+}
+html[data-palette=vibrant] .app-topbar::after {
+  height: 4px;
+  bottom: -4px;
+  background: linear-gradient(90deg, #39ff14 0%, #00ffff 34%, #bf00ff 68%, #ff1493 100%) !important;
+  opacity: 1;
+}
+html[data-theme=dark][data-palette=vibrant] .app-sidebar {
+  background: linear-gradient(180deg, #0e0e18 0%, #06060b 100%) !important;
+  border-right: 2px solid #39ff14 !important;
+}
+html[data-theme=dark][data-palette=vibrant] .app-sidebar .brand-dot {
+  color: #ff1493 !important;
+}
+html[data-palette=vibrant] .settings-card,
+html[data-palette=vibrant] .stat-card,
+html[data-palette=vibrant] .model-card,
+html[data-palette=vibrant] .word-card,
+html[data-palette=vibrant] .vocabulary-card,
+html[data-palette=vibrant] .welcome-banner,
+html[data-palette=vibrant] .review-modal,
+html[data-palette=vibrant] .confirm-card,
+html[data-palette=vibrant] .guide-steps article,
+html[data-palette=vibrant] .guide-note,
+html[data-palette=vibrant] .model-notes,
+html[data-palette=vibrant] .sidebar-growth {
+  border-radius: 16px !important;
+  border-width: 1.5px !important;
+  box-shadow: 0 8px 24px rgba(17, 17, 24, 0.08) !important;
+}
+html[data-theme=dark][data-palette=vibrant] .settings-card,
+html[data-theme=dark][data-palette=vibrant] .stat-card,
+html[data-theme=dark][data-palette=vibrant] .model-card,
+html[data-theme=dark][data-palette=vibrant] .vocabulary-card,
+html[data-theme=dark][data-palette=vibrant] .welcome-banner,
+html[data-theme=dark][data-palette=vibrant] .guide-steps article,
+html[data-theme=dark][data-palette=vibrant] .guide-note,
+html[data-theme=dark][data-palette=vibrant] .model-notes,
+html[data-theme=dark][data-palette=vibrant] .sidebar-growth {
+  border-color: rgba(255, 255, 255, 0.16) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65) !important;
+}
+html[data-palette=vibrant] .button-primary,
+html[data-palette=vibrant] .button-secondary,
+html[data-palette=vibrant] .button-danger,
+html[data-palette=vibrant] .wl-pal-card,
+html[data-palette=vibrant] .app-topbar > a,
+html[data-palette=vibrant] .app-nav > button.active,
+html[data-palette=vibrant] .app-nav > button:hover,
+html[data-palette=vibrant] .wl-seg-btn.is-active,
+html[data-palette=vibrant] .provider-options button,
+html[data-palette=vibrant] .eyebrow,
+html[data-palette=vibrant] .local-badge,
+html[data-palette=vibrant] .library-io button,
+html[data-palette=vibrant] .app-search,
+html[data-palette=vibrant] .library-filters > select,
+html[data-palette=vibrant] .view-toggle,
+html[data-palette=vibrant] .app-toast,
+html[data-palette=vibrant] kbd {
+  border-radius: 11px !important;
+  box-shadow: 0 4px 12px var(--app-shadow) !important;
+}
+html[data-palette=vibrant] .button-primary:not(:disabled):hover,
+html[data-palette=vibrant] .wl-pal-card:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 20px rgba(191, 0, 255, 0.28) !important;
+}
+html[data-theme=dark][data-palette=vibrant] .button-primary:not(:disabled):hover,
+html[data-theme=dark][data-palette=vibrant] .wl-pal-card:hover {
+  box-shadow: 0 0 0 1px rgba(57, 255, 20, 0.55), 0 8px 22px rgba(57, 255, 20, 0.2) !important;
+}
+html[data-palette=vibrant] .welcome-banner::before {
+  background: linear-gradient(90deg, #39ff14 0%, #00ffff 50%, #bf00ff 100%) !important;
+  border-bottom: 0 !important;
+}
+html[data-palette=vibrant]:not([data-theme=dark]) .stat-card.gold {
+  background: #ffaa00 !important;
+}
+html[data-palette=vibrant]:not([data-theme=dark]) .stat-card.purple {
+  background: #ccff00 !important;
+}
+html[data-palette=vibrant]:not([data-theme=dark]) .stat-card.rose {
+  background: #00ffff !important;
+}
+
+/* ---------- 3. Skeuo (#13 Skeuomorphism: Leather, Brushed Aluminum, Glass & Bevels) ---------- */
+html[data-palette=skeuo] {
+  font-family: 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', Arial, sans-serif;
+}
+html[data-palette=skeuo] body,
+html[data-palette=skeuo] .app-main {
+  background: linear-gradient(180deg, #cfcfcf 0%, #a4a4a4 100%) !important;
+  background-attachment: fixed !important;
+}
+html[data-theme=dark][data-palette=skeuo] body,
+html[data-theme=dark][data-palette=skeuo] .app-main {
+  background: linear-gradient(180deg, #2d3036 0%, #1c1e23 100%) !important;
+}
+html[data-palette=skeuo] .app-sidebar {
+  background: linear-gradient(135deg, #8b4513 0%, #5d3a1a 100%) !important;
+  border-right: 3px solid #3d2a15 !important;
+  box-shadow: inset -1px 0 0 rgba(255, 224, 178, 0.22), 4px 0 14px rgba(0, 0, 0, 0.32) !important;
+}
+html[data-theme=dark][data-palette=skeuo] .app-sidebar {
+  background: linear-gradient(135deg, #522d15 0%, #2d1709 100%) !important;
+  border-right: 3px solid #1a0d05 !important;
+}
+html[data-palette=skeuo] .app-sidebar .brand {
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.55) !important;
+}
+html[data-palette=skeuo] .app-sidebar .brand-dot {
+  color: #ffd48a !important;
+}
+html[data-palette=skeuo] .app-topbar {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(232, 230, 224, 0.92) 100%) !important;
+  border-bottom: 1px solid #8a8a8a !important;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18), inset 0 1px 0 #ffffff !important;
+}
+html[data-theme=dark][data-palette=skeuo] .app-topbar {
+  background: linear-gradient(180deg, #3a3e48 0%, #2b2e36 100%) !important;
+  border-bottom: 1px solid #14161a !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+}
+html[data-palette=skeuo] .app-topbar::after {
+  display: none;
+}
+html[data-palette=skeuo] .app-bottom {
+  background: linear-gradient(180deg, #e8e6df 0%, #d4d1c9 100%) !important;
+  border-top: 1px solid #8a8a8a !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
+}
+html[data-theme=dark][data-palette=skeuo] .app-bottom {
+  background: linear-gradient(180deg, #343841 0%, #262930 100%) !important;
+  border-top: 1px solid #14161a !important;
+}
+html[data-palette=skeuo] .settings-card,
+html[data-palette=skeuo] .stat-card,
+html[data-palette=skeuo] .model-card,
+html[data-palette=skeuo] .word-card,
+html[data-palette=skeuo] .vocabulary-card,
+html[data-palette=skeuo] .welcome-banner,
+html[data-palette=skeuo] .review-modal,
+html[data-palette=skeuo] .confirm-card,
+html[data-palette=skeuo] .guide-steps article,
+html[data-palette=skeuo] .guide-note,
+html[data-palette=skeuo] .model-notes,
+html[data-palette=skeuo] .sidebar-growth {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(242, 240, 234, 0.92) 100%) !important;
+  border: 1px solid #8c8c8c !important;
+  border-radius: 11px !important;
+  color: #241c15 !important;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.96) !important;
+}
+html[data-theme=dark][data-palette=skeuo] .settings-card,
+html[data-theme=dark][data-palette=skeuo] .stat-card,
+html[data-theme=dark][data-palette=skeuo] .model-card,
+html[data-theme=dark][data-palette=skeuo] .word-card,
+html[data-theme=dark][data-palette=skeuo] .vocabulary-card,
+html[data-theme=dark][data-palette=skeuo] .welcome-banner,
+html[data-theme=dark][data-palette=skeuo] .review-modal,
+html[data-theme=dark][data-palette=skeuo] .confirm-card,
+html[data-theme=dark][data-palette=skeuo] .guide-steps article,
+html[data-theme=dark][data-palette=skeuo] .guide-note,
+html[data-theme=dark][data-palette=skeuo] .model-notes,
+html[data-theme=dark][data-palette=skeuo] .sidebar-growth {
+  background: linear-gradient(180deg, #3a3e48 0%, #2b2e36 100%) !important;
+  border: 1px solid #16181d !important;
+  color: #f4efe6 !important;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+}
+html[data-palette=skeuo] .welcome-banner::before {
+  background: linear-gradient(135deg, #8b4513 0%, #5d3a1a 100%) !important;
+  border-bottom: 1px solid #3d2a15 !important;
+}
+html[data-palette=skeuo] .button-secondary,
+html[data-palette=skeuo] .wl-pal-card,
+html[data-palette=skeuo] .provider-options button,
+html[data-palette=skeuo] .library-io button,
+html[data-palette=skeuo] .wl-accent-btn,
+html[data-palette=skeuo] .status-actions button,
+html[data-palette=skeuo] .app-topbar > a {
+  background: linear-gradient(180deg, #f8f8f8 0%, #dcdcdc 52%, #bdbdbd 100%) !important;
+  border: 1px solid #7d7d7d !important;
+  color: #241c15 !important;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+}
+html[data-theme=dark][data-palette=skeuo] .button-secondary,
+html[data-theme=dark][data-palette=skeuo] .wl-pal-card,
+html[data-theme=dark][data-palette=skeuo] .provider-options button,
+html[data-theme=dark][data-palette=skeuo] .library-io button,
+html[data-theme=dark][data-palette=skeuo] .wl-accent-btn,
+html[data-theme=dark][data-palette=skeuo] .status-actions button,
+html[data-theme=dark][data-palette=skeuo] .app-topbar > a {
+  background: linear-gradient(180deg, #4d525f 0%, #393d47 52%, #2b2e36 100%) !important;
+  border: 1px solid #14161a !important;
+  color: #f4efe6 !important;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.5);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+}
+html[data-palette=skeuo] .button-primary,
+html[data-palette=skeuo] .app-nav > button.active {
+  background: linear-gradient(180deg, #4b91ce 0%, #2d6ca2 52%, #204d74 100%) !important;
+  border: 1px solid #122b40 !important;
+  color: #ffffff !important;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.45);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.36) !important;
+}
+html[data-palette=skeuo] .wl-pal-card.is-active,
+html[data-palette=skeuo] .provider-options button.active {
+  background: linear-gradient(180deg, #fff8de 0%, #f3dfb6 100%) !important;
+  border: 1.5px solid #8b4513 !important;
+  color: #2b1d0e !important;
+  text-shadow: none;
+  box-shadow: 0 3px 8px rgba(139, 69, 19, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+}
+html[data-palette=skeuo] .wl-pal-card.is-active .wl-pal-meta strong,
+html[data-palette=skeuo] .wl-pal-card.is-active .wl-pal-meta small,
+html[data-palette=skeuo] .wl-pal-card.is-active svg {
+  color: #2b1d0e !important;
+}
+html[data-palette=skeuo] .wl-seg-btn.is-active,
+html[data-palette=skeuo] .toggle-row input:checked + i {
+  background: linear-gradient(180deg, #5cb85c 0%, #449d44 52%, #398439 100%) !important;
+  border: 1px solid #255625 !important;
+  color: #ffffff !important;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.35);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 1px 3px rgba(0, 0, 0, 0.28) !important;
+}
+html[data-palette=skeuo] .field input,
+html[data-palette=skeuo] .field select,
+html[data-palette=skeuo] .app-search,
+html[data-palette=skeuo] .drawer-field > textarea,
+html[data-palette=skeuo] .drawer-field > input {
+  border: 1px solid #8a8a8a !important;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.18), 0 1px 0 rgba(255, 255, 255, 0.75) !important;
+}
+html[data-palette=skeuo] .eyebrow,
+html[data-palette=skeuo] .local-badge,
+html[data-palette=skeuo] .page-heading h1 em,
+html[data-palette=skeuo] .app-toast,
+html[data-palette=skeuo] kbd {
+  border-width: 1px !important;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+}
+
+/* ---------- 4. Inclusive (#17 Inclusive Design / WCAG AAA 7:1+) ---------- */
+html[data-palette=inclusive] {
+  font-family: 'Atkinson Hyperlegible', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
+}
+html[data-palette=inclusive] body,
+html[data-palette=inclusive] .app-main {
+  background-image: none !important;
+}
+html[data-palette=inclusive] *:focus-visible {
+  outline: 3px solid #0066cc !important;
+  outline-offset: 2px !important;
+}
+html[data-theme=dark][data-palette=inclusive] *:focus-visible {
+  outline: 3px solid #fde047 !important;
+  outline-offset: 2px !important;
+}
+html[data-palette=inclusive] .app-topbar::after {
+  display: none;
+}
+html[data-palette=inclusive] .app-sidebar .brand-dot {
+  color: #fde047 !important;
+}
+html[data-palette=inclusive] .app-nav > button.active {
+  background: #fde047 !important;
+  color: #000000 !important;
+  border: 2px solid #000000 !important;
+  box-shadow: none !important;
+}
+html[data-palette=inclusive] .settings-card,
+html[data-palette=inclusive] .stat-card,
+html[data-palette=inclusive] .model-card,
+html[data-palette=inclusive] .word-card,
+html[data-palette=inclusive] .vocabulary-card,
+html[data-palette=inclusive] .welcome-banner,
+html[data-palette=inclusive] .review-modal,
+html[data-palette=inclusive] .confirm-card,
+html[data-palette=inclusive] .guide-steps article,
+html[data-palette=inclusive] .guide-note,
+html[data-palette=inclusive] .model-notes,
+html[data-palette=inclusive] .sidebar-growth,
+html[data-palette=inclusive] .button-primary,
+html[data-palette=inclusive] .button-secondary,
+html[data-palette=inclusive] .button-danger,
+html[data-palette=inclusive] .wl-pal-card,
+html[data-palette=inclusive] .provider-options button,
+html[data-palette=inclusive] .app-topbar > a,
+html[data-palette=inclusive] .eyebrow,
+html[data-palette=inclusive] .local-badge,
+html[data-palette=inclusive] .wl-seg-btn.is-active,
+html[data-palette=inclusive] .library-io button,
+html[data-palette=inclusive] .app-search,
+html[data-palette=inclusive] .library-filters > select,
+html[data-palette=inclusive] .view-toggle,
+html[data-palette=inclusive] .subtitle-preview,
+html[data-palette=inclusive] .app-toast,
+html[data-palette=inclusive] kbd,
+html[data-palette=inclusive] .page-heading h1 em {
+  box-shadow: none !important;
+  border-width: 2px !important;
+}
+html[data-palette=inclusive] .toggle-row input:checked + i {
+  background: #003366 !important;
+  border-color: #000000 !important;
+}
+html[data-theme=dark][data-palette=inclusive] .toggle-row input:checked + i {
+  background: #60a5fa !important;
+  border-color: #ffffff !important;
+}
+html[data-palette=inclusive]:not([data-theme=dark]) .stat-card,
+html[data-palette=inclusive]:not([data-theme=dark]) .stat-card.purple,
+html[data-palette=inclusive]:not([data-theme=dark]) .stat-card.gold,
+html[data-palette=inclusive]:not([data-theme=dark]) .stat-card.rose,
+html[data-palette=inclusive]:not([data-theme=dark]) .guide-steps article:nth-child(2),
+html[data-palette=inclusive]:not([data-theme=dark]) .guide-steps article:nth-child(3) {
+  background: #ffffff !important;
+  color: #000000 !important;
+}
+html[data-palette=inclusive]:not([data-theme=dark]) .stat-card.gold,
+html[data-palette=inclusive]:not([data-theme=dark]) .guide-steps article:nth-child(3) {
+  border-top: 6px solid #003366 !important;
+}
+html[data-palette=inclusive]:not([data-theme=dark]) .stat-card.rose,
+html[data-palette=inclusive]:not([data-theme=dark]) .guide-steps article:nth-child(2) {
+  border-top: 6px solid #006644 !important;
+}
+html[data-palette=inclusive]:not([data-theme=dark]) .stat-card.purple {
+  border-top: 6px solid #0066cc !important;
+}
+html[data-palette=inclusive] .wl-seg-btn.is-active {
+  background: #003366 !important;
+  color: #ffffff !important;
+}
+html[data-theme=dark][data-palette=inclusive] .wl-seg-btn.is-active {
+  background: #fde047 !important;
+  color: #000000 !important;
+}
+html[data-palette=inclusive] .button-primary:not(:disabled):hover,
+html[data-palette=inclusive] .button-secondary:not(:disabled):hover,
+html[data-palette=inclusive] .wl-pal-card:hover {
+  transform: none !important;
+}
+
+/* ---------- 5. Hero (#20 Hero-Centric SaaS Aurora) ---------- */
+html[data-palette=hero] {
+  font-family: 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
+}
+html[data-palette=hero] body,
+html[data-palette=hero] .app-main {
+  background-image: none !important;
+}
+html[data-palette=hero] .app-sidebar {
+  background: linear-gradient(160deg, #4f46e5 0%, #9333ea 55%, #ec4899 100%) !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.2) !important;
+  box-shadow: 6px 0 28px -8px rgba(79, 70, 229, 0.35) !important;
+}
+html[data-theme=dark][data-palette=hero] .app-sidebar {
+  background: linear-gradient(160deg, #3730a3 0%, #6b21a8 55%, #be185d 100%) !important;
+  border-right: 1px solid rgba(167, 139, 250, 0.24) !important;
+}
+html[data-palette=hero] .app-sidebar .brand-dot {
+  color: #fde047 !important;
+}
+html[data-palette=hero] .app-nav > button {
+  border-width: 1px !important;
+}
+html[data-palette=hero] .app-nav > button:hover {
+  background: rgba(255, 255, 255, 0.16) !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+  box-shadow: none !important;
+}
+html[data-palette=hero] .app-nav > button.active {
+  background: #ffffff !important;
+  color: #4f46e5 !important;
+  border: 1px solid rgba(255, 255, 255, 0.9) !important;
+  box-shadow: 0 8px 20px -4px rgba(15, 23, 42, 0.26) !important;
+}
+html[data-palette=hero] .app-nav > button.active > span {
+  background: #eef2ff !important;
+  color: #4f46e5 !important;
+  border-color: rgba(79, 70, 229, 0.2) !important;
+}
+html[data-palette=hero] .app-topbar {
+  border-bottom: 1px solid var(--app-hairline) !important;
+  box-shadow: 0 1px 12px rgba(15, 23, 42, 0.04) !important;
+}
+html[data-palette=hero] .app-topbar::after {
+  height: 3px;
+  bottom: -3px;
+  background: linear-gradient(90deg, #4f46e5 0%, #9333ea 52%, #ec4899 100%) !important;
+  opacity: 0.9;
+}
+html[data-palette=hero] .app-bottom {
+  border-top: 1px solid var(--app-hairline) !important;
+}
+html[data-palette=hero] .settings-card,
+html[data-palette=hero] .stat-card,
+html[data-palette=hero] .model-card,
+html[data-palette=hero] .word-card,
+html[data-palette=hero] .vocabulary-card,
+html[data-palette=hero] .welcome-banner,
+html[data-palette=hero] .review-modal,
+html[data-palette=hero] .confirm-card,
+html[data-palette=hero] .guide-steps article,
+html[data-palette=hero] .guide-note,
+html[data-palette=hero] .model-notes,
+html[data-palette=hero] .sidebar-growth {
+  border: 1px solid var(--app-border) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 8px 26px -6px rgba(79, 70, 229, 0.12), 0 2px 6px rgba(15, 23, 42, 0.04) !important;
+}
+html[data-theme=dark][data-palette=hero] .settings-card,
+html[data-theme=dark][data-palette=hero] .stat-card,
+html[data-theme=dark][data-palette=hero] .model-card,
+html[data-theme=dark][data-palette=hero] .vocabulary-card,
+html[data-theme=dark][data-palette=hero] .welcome-banner,
+html[data-theme=dark][data-palette=hero] .guide-steps article,
+html[data-theme=dark][data-palette=hero] .guide-note,
+html[data-theme=dark][data-palette=hero] .model-notes,
+html[data-theme=dark][data-palette=hero] .sidebar-growth {
+  box-shadow: 0 12px 32px -6px rgba(0, 0, 0, 0.55) !important;
+}
+html[data-palette=hero]:not([data-theme=dark]) .stat-card,
+html[data-palette=hero]:not([data-theme=dark]) .stat-card.purple,
+html[data-palette=hero]:not([data-theme=dark]) .stat-card.gold,
+html[data-palette=hero]:not([data-theme=dark]) .stat-card.rose,
+html[data-palette=hero]:not([data-theme=dark]) .guide-steps article:nth-child(2),
+html[data-palette=hero]:not([data-theme=dark]) .guide-steps article:nth-child(3) {
+  background: #ffffff !important;
+  color: #0f172a !important;
+}
+html[data-palette=hero]:not([data-theme=dark]) .stat-card.purple .stat-title > span {
+  background: #f3e8ff !important;
+  color: #7c3aed !important;
+}
+html[data-palette=hero]:not([data-theme=dark]) .stat-card.gold .stat-title > span {
+  background: #fef9c3 !important;
+  color: #a16207 !important;
+}
+html[data-palette=hero]:not([data-theme=dark]) .stat-card.rose .stat-title > span {
+  background: #fce7f3 !important;
+  color: #db2777 !important;
+}
+html[data-palette=hero] .welcome-banner::before {
+  background: linear-gradient(90deg, #4f46e5 0%, #9333ea 52%, #ec4899 100%) !important;
+  border-bottom: 0 !important;
+}
+html[data-palette=hero] .button-primary {
+  background: linear-gradient(135deg, #4f46e5 0%, #9333ea 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 11px !important;
+  box-shadow: 0 8px 20px -4px rgba(79, 70, 229, 0.45) !important;
+}
+html[data-palette=hero] .button-primary:not(:disabled):hover {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 12px 24px -4px rgba(79, 70, 229, 0.55) !important;
+}
+html[data-palette=hero] .button-secondary,
+html[data-palette=hero] .wl-pal-card,
+html[data-palette=hero] .provider-options button,
+html[data-palette=hero] .library-io button,
+html[data-palette=hero] .app-topbar > a,
+html[data-palette=hero] .eyebrow,
+html[data-palette=hero] .local-badge,
+html[data-palette=hero] .app-search,
+html[data-palette=hero] .library-filters > select,
+html[data-palette=hero] .view-toggle,
+html[data-palette=hero] .subtitle-preview,
+html[data-palette=hero] .app-toast,
+html[data-palette=hero] kbd,
+html[data-palette=hero] .page-heading h1 em {
+  border-width: 1px !important;
+  border-radius: 11px !important;
+  box-shadow: 0 4px 14px -2px rgba(79, 70, 229, 0.18) !important;
+}
+html[data-palette=hero] .toggle-row input:checked + i {
+  background: linear-gradient(135deg, #4f46e5 0%, #9333ea 100%) !important;
+  border-color: #4f46e5 !important;
+}
+html[data-palette=hero] .toggle-row > i {
+  border-width: 1.5px !important;
+}
+html[data-palette=hero] .toggle-row > i:after {
+  border-color: rgba(79, 70, 229, 0.25) !important;
+}
+html[data-palette=hero] .wl-pal-card:hover {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 8px 18px -4px rgba(79, 70, 229, 0.2) !important;
+}
+html[data-palette=hero] .wl-pal-card.is-active,
+html[data-palette=hero] .wl-seg-btn.is-active {
+  background: linear-gradient(135deg, #4f46e5 0%, #9333ea 100%) !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
+  box-shadow: 0 6px 16px -3px rgba(79, 70, 229, 0.38) !important;
+}
+html[data-palette=hero] .wl-pal-card.is-active .wl-pal-meta strong,
+html[data-palette=hero] .wl-pal-card.is-active .wl-pal-meta small,
+html[data-palette=hero] .wl-pal-card.is-active svg {
+  color: #ffffff !important;
+}
+html[data-palette=hero] .wl-pal-card.is-active .wl-pal-meta small {
+  opacity: 0.88;
+}
+html[data-palette=hero] .field input,
+html[data-palette=hero] .field select,
+html[data-palette=hero] .wl-seg-row,
+html[data-palette=hero] .wl-mode-seg,
+html[data-palette=hero] .wl-app-cinema-box {
+  border-width: 1px !important;
+}
+html[data-palette=hero] .field input:focus,
+html[data-palette=hero] .field select:focus,
+html[data-palette=hero] .app-search:focus-within {
+  border-color: #6366f1 !important;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2) !important;
+}

@@ -1,0 +1,15 @@
+{
+  "name": "wordlight-extension",
+  "version": "0.3.0",
+  "private": true,
+  "description": "Wordlight · 语光 — YouTube 双语字幕、悬停查词、AI 语境精讲与本地生词本",
+  "scripts": {
+    "build": "node scripts/build.cjs",
+    "test": "node --test tests/learning.test.cjs tests/subtitle-sync.test.cjs",
+    "check": "node scripts/build.cjs && node --test tests/learning.test.cjs tests/subtitle-sync.test.cjs",
+    "package": "node scripts/package-dist.cjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

@@ -1,0 +1,72 @@
+[
+  {
+    "id": "demo-0",
+    "start": 0,
+    "end": 3.146,
+    "text": "Curiosity begins with a simple question.",
+    "translation": "好奇心，始于一个简单的问题。"
+  },
+  {
+    "id": "demo-1",
+    "start": 3.396,
+    "end": 8.253,
+    "text": "Why do we walk past the same things every day without really noticing them?",
+    "translation": "为什么每天经过同样的事物，我们却从未真正留意？"
+  },
+  {
+    "id": "demo-2",
+    "start": 8.503,
+    "end": 13.187,
+    "text": "Sometimes, the most remarkable things are hiding in plain sight.",
+    "translation": "有时，最不平凡的事物，就藏在眼前。"
+  },
+  {
+    "id": "demo-3",
+    "start": 13.437,
+    "end": 18.277,
+    "text": "A tiny leaf can hold an entire world, if you take the time to look.",
+    "translation": "如果你愿意花时间细看，一片小小的叶子也能容纳整个世界。"
+  },
+  {
+    "id": "demo-4",
+    "start": 18.527,
+    "end": 21.32,
+    "text": "Learning a language is a little like that.",
+    "translation": "学习一门语言，也有些相似。"
+  },
+  {
+    "id": "demo-5",
+    "start": 21.57,
+    "end": 26.028,
+    "text": "Every unfamiliar word is an invitation to see the world differently.",
+    "translation": "每一个陌生的词，都邀请你用不同的眼光看世界。"
+  },
+  {
+    "id": "demo-6",
+    "start": 26.278,
+    "end": 29.697,
+    "text": "You do not need to understand everything at once.",
+    "translation": "你不必一下子理解所有事情。"
+  },
+  {
+    "id": "demo-7",
+    "start": 29.947,
+    "end": 34.551,
+    "text": "Make room for uncertainty, and let your curiosity lead the way.",
+    "translation": "给未知留一点空间，让好奇心为你引路。"
+  },
+  {
+    "id": "demo-8",
+    "start": 34.801,
+    "end": 39.74,
+    "text": "One sentence, one discovery, one small step at a time.",
+    "translation": "一句话，一个发现，一次小小的进步。"
+  },
+  {
+    "id": "demo-9",
+    "start": 39.99,
+    "end": 42.572,
+    "text": "Stay curious. Keep growing.",
+    "translation": "保持好奇，慢慢生长。"
+  }
+]

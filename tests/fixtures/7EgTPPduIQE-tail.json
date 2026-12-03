@@ -1,0 +1,166 @@
+{
+  "events": [
+    {
+      "tStartMs": 6319,
+      "dDurationMs": 5061,
+      "wWinId": 1,
+      "segs": [
+        {
+          "utf8": "hunting",
+          "acAsrConf": 0
+        },
+        {
+          "utf8": " camping",
+          "tOffsetMs": 801,
+          "acAsrConf": 0
+        },
+        {
+          "utf8": " foraging",
+          "tOffsetMs": 1681,
+          "acAsrConf": 0
+        },
+        {
+          "utf8": " and",
+          "tOffsetMs": 2280,
+          "acAsrConf": 0
+        },
+        {
+          "utf8": " eating",
+          "tOffsetMs": 2441,
+          "acAsrConf": 0
+        },
+        {
+          "utf8": " what",
+          "tOffsetMs": 2841,
+          "acAsrConf": 0
+        }
+      ]
+    },
+    {
+      "tStartMs": 9310,
+      "dDurationMs": 2070,
+      "wWinId": 1,
+      "aAppend": 1,
+      "segs": [
+        {
+          "utf8": "\n"
+        }
+      ]
+    },
+    {
+      "tStartMs": 9320,
+      "dDurationMs": 3600,
+      "wWinId": 1,
+      "segs": [
+        {
+          "utf8": "I",
+          "acAsrConf": 0
+        }
+      ]
+    },
+    {
+      "tStartMs": 11370,
+      "dDurationMs": 1550,
+      "wWinId": 1,
+      "aAppend": 1,
+      "segs": [
+        {
+          "utf8": "\n"
+        }
+      ]
+    },
+    {
+      "tStartMs": 11380,
+      "dDurationMs": 4629,
+      "wWinId": 1,
+      "segs": [
+        {
+          "utf8": "[Music]"
+        }
+      ]
+    },
+    {
+      "tStartMs": 12910,
+      "dDurationMs": 3099,
+      "wWinId": 1,
+      "aAppend": 1,
+      "segs": [
+        {
+          "utf8": "\n"
+        }
+      ]
+    },
+    {
+      "tStartMs": 12920,
+      "dDurationMs": 3089,
+      "wWinId": 1,
+      "segs": [
+        {
+          "utf8": "[Applause]"
+        }
+      ]
+    },
+    {
+      "tStartMs": 17189,
+      "wWinId": 1,
+      "aAppend": 1,
+      "segs": [
+        {
+          "utf8": "\n"
+        }
+      ]
+    },
+    {
+      "tStartMs": 17199,
+      "dDurationMs": 5160,
+      "wWinId": 1,
+      "segs": [
+        {
+          "utf8": "find",
+          "acAsrConf": 0
+        },
+        {
+          "utf8": " I'm",
+          "tOffsetMs": 1000,
+          "acAsrConf": 0
+        },
+        {
+          "utf8": " driving",
+          "tOffsetMs": 1160,
+          "acAsrConf": 0
+        },
+        {
+          "utf8": " down",
+          "tOffsetMs": 1561,
+          "acAsrConf": 0
+        },
+        {
+          "utf8": " the",
+          "tOffsetMs": 1761,
+          "acAsrConf": 0
+        },
+        {
+          "utf8": " highway",
+          "tOffsetMs": 1920,
+          "acAsrConf": 0
+        },
+        {
+          "utf8": " and",
+          "tOffsetMs": 2401,
+          "acAsrConf": 0
+        }
+      ]
+    },
+    {
+      "tStartMs": 19710,
+      "dDurationMs": 2649,
+      "wWinId": 1,
+      "aAppend": 1,
+      "segs": [
+        {
+          "utf8": "\n"
+        }
+      ]
+    }
+  ]
+}
