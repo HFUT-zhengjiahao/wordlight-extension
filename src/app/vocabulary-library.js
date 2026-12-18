@@ -2308,10 +2308,12 @@ const { Ux, Fx } = (function () {
                       "a",
                       {
                         className: "wl-lib-btn wl-lib-btn-primary",
-                        href: Eu("demo.html"),
+                        href: "https://www.youtube.com",
+                        target: "_blank",
+                        rel: "noreferrer",
                       },
                       h(WlLibIcon, { name: "play", size: 13, fill: "currentColor" }),
-                      "体验练习视频"
+                      "打开 YouTube 开始学习"
                     ),
                     h(
                       "button",

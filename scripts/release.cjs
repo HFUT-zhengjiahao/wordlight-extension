@@ -43,7 +43,7 @@ updateJsonVersion("package.json");
 console.log(`\nBumped manifest.json and package.json to ${version}. Running full check...`);
 run("npm", ["run", "check"]);
 
-run("git", ["add", "manifest.json", "package.json", "background.js", "content.js", "page-translate.js", "demo.js", "app.js", "popup.js", "demo.css", "app.css", "popup.css"]);
+run("git", ["add", "manifest.json", "package.json", "background.js", "content.js", "page-translate.js", "app.js", "popup.js", "app.css", "popup.css"]);
 const status = execFileSync("git", ["status", "--porcelain"], { cwd: ROOT, encoding: "utf8" }).trim();
 if (status) {
   run("git", ["commit", "-m", `chore(release): ${tag}`]);

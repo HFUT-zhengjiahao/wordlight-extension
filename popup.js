@@ -1221,21 +1221,78 @@ function WlNavIcon({name,size=18}){
     strokeWidth:1.8,strokeLinecap:"round",strokeLinejoin:"round","aria-hidden":true},
     h("path",{d:wlSettingsLinks[name][1]}));
 }
-var mh=(typeof chrome<"u"&&chrome.runtime?.getManifest?.().version)||"1.0.0";var M=ba(ro(),1);function lC(){let[e,a]=(0,Jl.useState)(so(Jt)),[t,l]=(0,Jl.useState)(0),[ptMsg,setPtMsg]=(0,Jl.useState)(""),[upd,setUpd]=(0,Jl.useState)(null);return(0,Jl.useEffect)(()=>{no({type:"settings:get"}).then(a);no({type:"words:list"}).then(o=>l(o.length));if(fd)no({type:"update:status"}).then(setUpd).catch(()=>{})},[]),(0,Jl.useLayoutEffect)(()=>{document.documentElement.dataset.theme=e.uiTheme,document.documentElement.dataset.palette=e.uiPalette||"cobalt"},[e.uiTheme,e.uiPalette]),(0,M.jsxs)("main",{children:[(0,M.jsxs)("header",{children:[(0,M.jsx)(uh,{small:!0}),(0,M.jsxs)("button",{type:"button",className:`popup-version${upd?.shouldNotify?" has-update":""}`,title:"查看版本与更新",onClick:()=>dd("about"),children:[upd?.shouldNotify&&(0,M.jsx)("span",{className:"popup-ver-dot","aria-hidden":"true"}),"v",mh]})]}),upd?.shouldNotify&&(0,M.jsxs)("section",{className:"wp-update",role:"region","aria-label":"发现新版本",children:[(0,M.jsxs)("div",{className:"wp-update-head",children:[(0,M.jsx)("span",{className:"wp-update-tag",children:"新版本"}),(0,M.jsxs)("strong",{children:["Wordlight v",upd.latestVersion]})]}),upd.notes?.length>0&&(0,M.jsx)("ul",{className:"wp-update-notes",children:upd.notes.slice(0,2).map((line,idx)=>(0,M.jsx)("li",{children:line},idx))}),(0,M.jsxs)("div",{className:"wp-update-actions",children:[(0,M.jsx)("a",{className:"wp-update-go",href:upd.releaseUrl,target:"_blank",rel:"noreferrer",children:"查看与下载"}),(0,M.jsx)("button",{type:"button",className:"wp-update-skip",onClick:()=>{let ver=upd.latestVersion;setUpd(prev=>prev?{...prev,dismissed:true,shouldNotify:false}:prev);no({type:"update:dismiss",version:ver}).catch(()=>{})},children:"暂不更新"})]})]}),(0,M.jsxs)("label",{className:"popup-toggle",children:[(0,M.jsxs)("div",{children:[(0,M.jsx)("span",{className:e.enabled?"dot enabled":"dot"}),(0,M.jsx)("b",{children:e.enabled?"Wordlight 已开启":"Wordlight 已暂停"}),(0,M.jsx)("small",{children:"\u5728 YouTube \u89C6\u9891\u9875\u9762\u81EA\u52A8\u8FD0\u884C"})]}),(0,M.jsx)("input",{type:"checkbox",checked:e.enabled,onChange:u=>{let o=u.target.checked;a(f=>({...f,enabled:o})),no({type:"settings:set",patch:{enabled:o}})}}),(0,M.jsx)("i",{})]}),(0,M.jsxs)("div",{className:"wp-body",children:[
-  (0,M.jsxs)("button",{className:"wp-action",type:"button",onClick:()=>{
-    setPtMsg("");
-    no({type:"page:toggle-active"}).then(()=>window.close()).catch(err=>setPtMsg(err?.message||"请在普通网页中使用"));
-  },children:[(0,M.jsx)(WlNavIcon,{name:"web"}),"翻译或还原当前网页",(0,M.jsx)("kbd",{children:"Option+A"})]}),
-  ptMsg&&(0,M.jsx)("small",{role:"status",children:ptMsg}),
-  (0,M.jsx)("div",{className:"wp-caption",children:"打开页面"}),
-  [["settings","设置首页"],["subtitles","电影字幕"],["web","网页翻译设置"],["model","AI 翻译"],["dubbing","听中文"],["library","我的生词本"]].map(([key,title])=>
-    (0,M.jsxs)("button",{type:"button",className:"wp-nav","data-page":key,onClick:()=>key==="dubbing"?dd("dubbing"):dd(key),children:[
-      (0,M.jsx)(WlNavIcon,{name:key}),title,
-      (0,M.jsx)("small",{children:key==="library"?t:key==="model"?(e.model.configured?e.model.model:"待配置"):key==="dubbing"?(e.tts?.provider==="volcengine"?"豆包":"自动"):""}),
-      (0,M.jsx)(WlNavIcon,{name:"next",size:15})
-    ]},key))
-]}),
-(0,M.jsxs)("a",{className:"popup-demo",href:ch("demo.html"),target:"_blank",rel:"noreferrer",children:[(0,M.jsx)(oo,{size:15}),"\u5148\u770B\u4E00\u6BB5\u7EC3\u4E60\u89C6\u9891",(0,M.jsx)(to,{size:14})]}),]})}(0,ph.createRoot)(document.getElementById("root")).render((0,M.jsx)(lC,{}));
+var mh=(typeof chrome<"u"&&chrome.runtime?.getManifest?.().version)||"1.0.0";var M=ba(ro(),1);function lC(){let[e,a]=(0,Jl.useState)(so(Jt)),[t,l]=(0,Jl.useState)(0),[ptMsg,setPtMsg]=(0,Jl.useState)(""),[upd,setUpd]=(0,Jl.useState)(null);let isMac=typeof navigator<"u"&&/Mac|iPhone|iPad|iPod/i.test(navigator.platform||navigator.userAgent||"");let pt=e.pageTranslate||{engine:"google",mode:"bilingual"};let engine=pt.engine==="ai"?"ai":"google";let mode=pt.mode==="replace"?"replace":"bilingual";let modelReady=Boolean(e.model?.configured);let setPt=patch=>{a(f=>({...f,pageTranslate:{...(f.pageTranslate||{}),...patch}}));no({type:"settings:set",patch:{pageTranslate:patch}}).catch(()=>{})};let toggleTheme=()=>{let next=e.uiTheme==="dark"?"light":"dark";a(f=>({...f,uiTheme:next}));no({type:"settings:set",patch:{uiTheme:next}}).catch(()=>{})};return(0,Jl.useEffect)(()=>{no({type:"settings:get"}).then(a);no({type:"words:list"}).then(o=>l(o.length));if(fd)no({type:"update:status"}).then(setUpd).catch(()=>{})},[]),(0,Jl.useLayoutEffect)(()=>{document.documentElement.dataset.theme=e.uiTheme,document.documentElement.dataset.palette=e.uiPalette||"cobalt"},[e.uiTheme,e.uiPalette]),(0,M.jsxs)("main",{className:"wp-shell",children:[
+  (0,M.jsxs)("header",{className:"wp-header",children:[
+    (0,M.jsx)(uh,{small:!0}),
+    (0,M.jsxs)("div",{className:"wp-header-right",children:[
+      (0,M.jsx)("button",{type:"button",className:"wp-theme-btn",title:e.uiTheme==="dark"?"切换到浅色模式":"切换到深色模式","aria-label":e.uiTheme==="dark"?"切换到浅色模式":"切换到深色模式",onClick:toggleTheme,children:e.uiTheme==="dark"?(0,M.jsx)("svg",{width:15,height:15,viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:2,strokeLinecap:"round",strokeLinejoin:"round","aria-hidden":"true",children:(0,M.jsx)("path",{d:"M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"})}):(0,M.jsx)("svg",{width:15,height:15,viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:2,strokeLinecap:"round",strokeLinejoin:"round","aria-hidden":"true",children:(0,M.jsx)("path",{d:"M20.5 14A9 9 0 0 1 10 3.5a9 9 0 1 0 10.5 10.5Z"})})}),
+      (0,M.jsxs)("button",{type:"button",className:`popup-version${upd?.shouldNotify?" has-update":""}`,title:"查看版本与更新",onClick:()=>dd("about"),children:[upd?.shouldNotify&&(0,M.jsx)("span",{className:"popup-ver-dot","aria-hidden":"true"}),"v",mh]})
+    ]})
+  ]}),
+  upd?.shouldNotify&&(0,M.jsxs)("section",{className:"wp-update",role:"region","aria-label":"发现新版本",children:[
+    (0,M.jsxs)("div",{className:"wp-update-head",children:[(0,M.jsx)("span",{className:"wp-update-tag",children:"新版本"}),(0,M.jsxs)("strong",{children:["Wordlight v",upd.latestVersion]})]}),
+    upd.notes?.length>0&&(0,M.jsx)("ul",{className:"wp-update-notes",children:upd.notes.slice(0,2).map((line,idx)=>(0,M.jsx)("li",{children:line},idx))}),
+    (0,M.jsxs)("div",{className:"wp-update-actions",children:[
+      (0,M.jsx)("a",{className:"wp-update-go",href:upd.releaseUrl,target:"_blank",rel:"noreferrer",children:"查看与下载"}),
+      (0,M.jsx)("button",{type:"button",className:"wp-update-skip",onClick:()=>{let ver=upd.latestVersion;setUpd(prev=>prev?{...prev,dismissed:true,shouldNotify:false}:prev);no({type:"update:dismiss",version:ver}).catch(()=>{})},children:"暂不更新"})
+    ]})
+  ]}),
+  (0,M.jsxs)("div",{className:"wp-body",children:[
+    (0,M.jsxs)("section",{className:"wp-card wp-web-card","aria-label":"网页沉浸双语",children:[
+      (0,M.jsxs)("button",{className:"wp-action",type:"button",onClick:()=>{
+        setPtMsg("");
+        no({type:"page:toggle-active"}).then(()=>window.close()).catch(err=>setPtMsg(err?.message||"请在普通网页中使用"));
+      },children:[(0,M.jsx)(WlNavIcon,{name:"web",size:17}),"翻译或还原当前网页",(0,M.jsx)("kbd",{children:isMac?"Option+A":"Alt+A"})]}),
+      ptMsg&&(0,M.jsx)("small",{className:"wp-pt-msg",role:"status",children:ptMsg}),
+      (0,M.jsxs)("div",{className:"wp-ctrl-list",children:[
+        (0,M.jsxs)("div",{className:"wp-ctrl-row",children:[
+          (0,M.jsx)("span",{className:"wp-ctrl-label",children:"网页译文引擎"}),
+          (0,M.jsxs)("div",{className:"wp-seg",role:"group","aria-label":"网页译文引擎",children:[
+            (0,M.jsx)("button",{type:"button",className:engine==="google"?"is-active":"",onClick:()=>setPt({engine:"google"}),children:"免费机翻"}),
+            (0,M.jsx)("button",{type:"button",className:engine==="ai"?"is-active":"",onClick:()=>setPt({engine:"ai"}),children:"大模型精译"})
+          ]})
+        ]}),
+        engine==="ai"&&!modelReady&&(0,M.jsx)("button",{type:"button",className:"wp-ai-tip",onClick:()=>dd("model"),children:"尚未配置翻译模型 API，点此立即配置 →"}),
+        (0,M.jsxs)("div",{className:"wp-ctrl-row",children:[
+          (0,M.jsx)("span",{className:"wp-ctrl-label",children:"译文显示方式"}),
+          (0,M.jsxs)("div",{className:"wp-seg",role:"group","aria-label":"译文显示方式",children:[
+            (0,M.jsx)("button",{type:"button",className:mode==="bilingual"?"is-active":"",onClick:()=>setPt({mode:"bilingual"}),children:"双语对照"}),
+            (0,M.jsx)("button",{type:"button",className:mode==="replace"?"is-active":"",onClick:()=>setPt({mode:"replace"}),children:"仅译文"})
+          ]})
+        ]})
+      ]})
+    ]}),
+    (0,M.jsxs)("label",{className:"wp-card wp-yt-card popup-toggle",children:[
+      (0,M.jsxs)("div",{children:[
+        (0,M.jsx)("span",{className:e.enabled?"dot enabled":"dot"}),
+        (0,M.jsx)("b",{children:e.enabled?"YouTube 字幕学习已开启":"YouTube 字幕学习已暂停"}),
+        (0,M.jsx)("small",{children:e.enabled?"双语字幕 · 悬停查词 · 句末暂停":"点击开关即可在 YouTube 恢复运行"})
+      ]}),
+      (0,M.jsx)("input",{type:"checkbox",checked:e.enabled,onChange:u=>{let o=u.target.checked;a(f=>({...f,enabled:o})),no({type:"settings:set",patch:{enabled:o}})}}),
+      (0,M.jsx)("i",{})
+    ]}),
+    (0,M.jsxs)("nav",{className:"wp-card wp-links-card","aria-label":"快捷入口",children:[
+      (0,M.jsxs)("button",{type:"button",className:"wp-nav","data-page":"library",onClick:()=>dd("library"),children:[
+        (0,M.jsx)(WlNavIcon,{name:"library",size:17}),
+        (0,M.jsx)("span",{className:"wp-nav-title",children:"我的生词本"}),
+        (0,M.jsxs)("small",{className:"wp-pill",children:[t," 词"]}),
+        (0,M.jsx)(WlNavIcon,{name:"next",size:15})
+      ]}),
+      (0,M.jsxs)("button",{type:"button",className:"wp-nav","data-page":"model",onClick:()=>dd("model"),children:[
+        (0,M.jsx)(WlNavIcon,{name:"model",size:17}),
+        (0,M.jsx)("span",{className:"wp-nav-title",children:"配置翻译模型 API"}),
+        (0,M.jsxs)("small",{className:`wp-pill${modelReady?" is-ready":" is-warn"}`,children:[modelReady&&(0,M.jsx)("i",{className:"wp-status-dot","aria-hidden":"true"}),modelReady?(e.model.model||"已配置"):"未配置"]}),
+        (0,M.jsx)(WlNavIcon,{name:"next",size:15})
+      ]}),
+      (0,M.jsxs)("button",{type:"button",className:"wp-nav","data-page":"settings",onClick:()=>dd("settings"),children:[
+        (0,M.jsx)(WlNavIcon,{name:"settings",size:17}),
+        (0,M.jsx)("span",{className:"wp-nav-title",children:"全部设置"}),
+        (0,M.jsx)("small",{className:"wp-hint-sub",children:"字幕 · 听中文 · 外观"}),
+        (0,M.jsx)(WlNavIcon,{name:"next",size:15})
+      ]})
+    ]})
+  ]})
+]})}(0,ph.createRoot)(document.getElementById("root")).render((0,M.jsx)(lC,{}));
 /*! Bundled license information:
 
 react/cjs/react.production.js:

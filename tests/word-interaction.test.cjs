@@ -46,8 +46,8 @@ function setup(){
   }
   return {hover,click,send,log,active,stop,flush(){for(const fn of timers.values()) fn();timers.clear()}};
 }
-test('binds both native surfaces in the production and practice players',()=>{
-  for(const file of ['content.js','demo.js']){
+test('binds both native surfaces in the production player',()=>{
+  for(const file of ['content.js']){
     const code=fs.readFileSync(path.join(root,file),'utf8');
     assert.match(code,/return wlBindWordInteractions\(\{\s*sidebar: \w+\.current, player: a\.mount,/);
   }

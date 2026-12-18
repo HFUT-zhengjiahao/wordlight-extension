@@ -254,7 +254,7 @@ test('immersive webpage translation is properly wired in manifest, bundles, secu
   // Verify dist/ is synchronized with latest built artifacts and manifest icons
   const distManifest = JSON.parse(fs.readFileSync(path.join(root, 'dist/manifest.json'), 'utf8'));
   assert.deepEqual(distManifest, manifest, 'dist/manifest.json should stay synchronized with root manifest.json');
-  for (const file of ['app.js', 'app.css', 'background.js', 'content.js', 'page-translate.js', 'popup.js', 'popup.css', 'demo.js', 'demo.css']) {
+  for (const file of ['app.js', 'app.css', 'background.js', 'content.js', 'page-translate.js', 'popup.js', 'popup.css']) {
     assert.equal(
       fs.readFileSync(path.join(root, 'dist', file), 'utf8'),
       fs.readFileSync(path.join(root, file), 'utf8'),

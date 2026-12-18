@@ -28,7 +28,7 @@ function wlOpenSettingsTab(requested) {
 chrome.runtime.onConnect.addListener(port=>{
   const sender=port.sender;
   if(port.name!=="wl-player-stream" || sender?.id!==chrome.runtime.id ||
-     !(sender.url?.startsWith("https://www.youtube.com/") || sender.url?.startsWith(chrome.runtime.getURL("demo.html")))) {
+     !sender.url?.startsWith("https://www.youtube.com/")) {
     port.disconnect();
     return;
   }

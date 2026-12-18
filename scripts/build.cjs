@@ -17,10 +17,8 @@ const TARGETS = [
   { template: "entries/background.template.js", out: "background.js", isJs: true, esm: true },
   { template: "entries/content.template.js", out: "content.js", isJs: true, esm: false },
   { template: "entries/page-translate.template.js", out: "page-translate.js", isJs: true, esm: false },
-  { template: "entries/demo.template.js", out: "demo.js", isJs: true, esm: true },
   { template: "entries/app.template.js", out: "app.js", isJs: true, esm: true },
   { template: "entries/popup.template.js", out: "popup.js", isJs: true, esm: true },
-  { template: "entries/demo.template.css", out: "demo.css", isJs: false },
   { template: "entries/app.template.css", out: "app.css", isJs: false },
   { template: "entries/popup.template.css", out: "popup.css", isJs: false },
 ];

@@ -6,7 +6,6 @@ const { test } = require('node:test');
 const root = process.env.WORDLIGHT_DIR || path.resolve(__dirname, '..');
 const configs = [
   { file: 'content.js', forms: 'f0', dictionary: 'ji', player: 'Qi', runtime: 'T', phone: 'Ki', detail: 'I0', time: 'Rr', openModel: 'Hl' },
-  { file: 'demo.js', forms: 'v0', dictionary: '$i', player: 'ed', runtime: 'T', phone: 'Oi', detail: 'D0', time: 'Hr', openModel: '_l' },
 ];
 
 function dictionaryFor(config) {
@@ -562,12 +561,12 @@ test('background.js: online zero-cache audio fetcher routes words to Youdao (US/
 });
 
 test('all settings paths force cinema and all captions use its controls only', () => {
-  for(const file of ['background.js','content.js','demo.js','app.js','popup.js']){
+  for(const file of ['background.js','content.js','app.js','popup.js']){
     const src=fs.readFileSync(path.join(root,file),'utf8');
     assert.equal(src.split('captionBackground:"cinema"').length-1,2,file+' defaults and normalized settings');
     assert.doesNotMatch(src,/--(?:caption-light-bg|glass-opacity|scrim-opacity)|柔幕浓度|背景不透明度/);
   }
-  for(const file of ['app.css','content.js','demo.js']){
+  for(const file of ['app.css','content.js']){
     const src=fs.readFileSync(path.join(root,file),'utf8');
     assert.match(src,/data-background=['"]?cinema/);
     assert.doesNotMatch(src,/data-background=['"]?(?:glass|scrim|solid|card|bar|light)|caption-style-picker/);
@@ -575,7 +574,7 @@ test('all settings paths force cinema and all captions use its controls only', (
 });
 
 test('cinema preset applies crisp outer stroke outline without bleeding onto letter faces', () => {
-  for (const file of ['content.js', 'demo.js']) {
+  for (const file of ['content.js']) {
     const src = fs.readFileSync(path.join(root, file), 'utf8');
     assert.ok(
       src.includes(".caption-stage[data-background='cinema'] .caption-line .word-token {\n  -webkit-text-stroke: inherit;\n  paint-order: inherit;\n  text-shadow: inherit !important;\n  text-decoration: none;\n}"),
@@ -591,7 +590,7 @@ test('cinema preset applies crisp outer stroke outline without bleeding onto let
 });
 
 test('out-of-vocabulary unknown word highlighting is disabled across all bundles', () => {
-  for (const file of ['content.js', 'demo.js']) {
+  for (const file of ['content.js']) {
     const src = fs.readFileSync(path.join(root, file), 'utf8');
     assert.ok(
       src.includes('let p=t.lemma(i.text),g=l.get(p)?.status,c=g==="learning"?"saved":"";'),
@@ -602,7 +601,7 @@ test('out-of-vocabulary unknown word highlighting is disabled across all bundles
       `${file} should remove vocabulary-threshold unknown highlight branch`,
     );
   }
-  for (const file of ['background.js', 'content.js', 'demo.js', 'app.js', 'popup.js']) {
+  for (const file of ['background.js', 'content.js', 'app.js', 'popup.js']) {
     const src = fs.readFileSync(path.join(root, file), 'utf8');
     assert.ok(
       src.includes('vocabularySize:3500,highlightUnknown:!1,'),
@@ -616,7 +615,7 @@ test('out-of-vocabulary unknown word highlighting is disabled across all bundles
 });
 
 test('subtitle move dock is hidden when not hovered and uses refined side capsule with 6-dot grip', () => {
-  for (const file of ['content.js', 'demo.js']) {
+  for (const file of ['content.js']) {
     const src = fs.readFileSync(path.join(root, file), 'utf8');
     assert.ok(
       src.includes('/* Wordlight hover-only side caption dock */'),
@@ -634,7 +633,7 @@ test('subtitle move dock is hidden when not hovered and uses refined side capsul
 });
 
 test('speed engine v2 supports smart hold-boost, 1x A/B toggle, snapped stepping, live HUD clear, and non-blocking sidebar focus', () => {
-  for (const [file, clsName] of [['content.js', 'Ji'], ['demo.js', 'td']]) {
+  for (const [file, clsName] of [['content.js', 'Ji']]) {
     const listeners = {};
     const video = {
       playbackRate: 1,
@@ -779,7 +778,7 @@ test('speed engine v2 supports smart hold-boost, 1x A/B toggle, snapped stepping
 });
 
 test('speed UI components and redesigned settings card are present across player and options bundles', () => {
-  for (const file of ['content.js', 'demo.js']) {
+  for (const file of ['content.js']) {
     const src = fs.readFileSync(path.join(root, file), 'utf8');
     assert.ok(src.includes('function WlSpeedHud('), `${file} should define WlSpeedHud`);
     assert.ok(src.includes('function WlSpeedPopover('), `${file} should define WlSpeedPopover`);
@@ -791,7 +790,7 @@ test('speed UI components and redesigned settings card are present across player
 });
 
 test('wlBuildPhrase & wlParseHoverDefs parse multi-word phrases and POS hover definitions cleanly', () => {
-  for (const [file, tokName] of [['content.js', 'zi'], ['demo.js', 'Ji']]) {
+  for (const [file, tokName] of [['content.js', 'zi']]) {
     const tokenize = (text) => {
       const out = [];
       const re = /[A-Za-z]+(?:['’][A-Za-z]+)*/g;
@@ -832,28 +831,28 @@ test('wlBuildPhrase & wlParseHoverDefs parse multi-word phrases and POS hover de
 });
 
 test('hover card v2, shortcuts popover, true-height transcript actions, and phrase AI prompt are wired in bundles', () => {
-  for (const file of ['content.js', 'demo.js']) {
+  for (const file of ['content.js']) {
     const src = fs.readFileSync(path.join(root, file), 'utf8');
     assert.ok(src.includes('function WlHoverCard('), `${file} should define WlHoverCard`);
     assert.ok(src.includes('function WlShortcutsPopover('), `${file} should define WlShortcutsPopover`);
     assert.ok(src.includes('/* Wordlight transcript panel v2 */') && src.includes('wl-stream-acts'), `${file} should include compact transcript panel with hover actions`);
     assert.ok(src.includes('data-token-idx') && src.includes('is-phrase-picking'), `${file} should wire phrase drag-selection attributes`);
   }
-  for (const file of ['background.js', 'content.js', 'demo.js', 'app.js', 'popup.js']) {
+  for (const file of ['background.js', 'content.js', 'app.js', 'popup.js']) {
     const src = fs.readFileSync(path.join(root, file), 'utf8');
     assert.ok(src.includes('8. 短语/词组支持'), `${file} should include multi-word phrase AI guidance`);
   }
 });
 
 test('cinema preset supports customizable text color, outline color, and outline width across all bundles', () => {
-  for (const file of ['background.js', 'content.js', 'demo.js', 'app.js', 'popup.js']) {
+  for (const file of ['background.js', 'content.js', 'app.js', 'popup.js']) {
     const src = fs.readFileSync(path.join(root, file), 'utf8');
     assert.ok(
       src.includes('cinemaTextColor:"#ffffff",cinemaOutlineColor:"#000000",cinemaOutlineWidth:3.2,'),
       `${file} should default cinemaTextColor, cinemaOutlineColor, and cinemaOutlineWidth`,
     );
   }
-  for (const file of ['content.js', 'demo.js']) {
+  for (const file of ['content.js']) {
     const src = fs.readFileSync(path.join(root, file), 'utf8');
     assert.ok(
       src.includes('"--cinema-text":t.cinemaTextColor||"#ffffff"') &&
@@ -872,7 +871,7 @@ test('cinema preset supports customizable text color, outline color, and outline
 });
 
 test('compact editorial sidebar stream removes search/import and provides one-click copy all original subtitles, resize handle, floating return pill, and unified dock', () => {
-  for (const file of ['content.js', 'demo.js']) {
+  for (const file of ['content.js']) {
     const src = fs.readFileSync(path.join(root, file), 'utf8');
     assert.ok(src.includes('function WlPanelResizeHandle('), `${file} should define drag-resize handle`);
     assert.ok(
@@ -902,12 +901,12 @@ test('compact editorial sidebar stream removes search/import and provides one-cl
 });
 
 test('one interface palette across surfaces, without theme galleries or theme art', () => {
-  for(const file of ['background.js','content.js','demo.js','app.js','popup.js']){
+  for(const file of ['background.js','content.js','app.js','popup.js']){
     const src=fs.readFileSync(path.join(root,file),'utf8');
     assert.ok(src.includes('enabled:!0,uiTheme:"light",uiPalette:"cobalt",'),file);
     assert.doesNotMatch(src,/WlTheme(?:Art|Strip)|wl-palette-(?:picker|grid)|WlMacHome/);
   }
-  for(const file of ['app.css','popup.css','demo.css','content.js','demo.js']){
+  for(const file of ['app.css','popup.css','content.js']){
     const src=fs.readFileSync(path.join(root,file),'utf8');
     assert.match(src,/data-palette=['"]?cobalt/);
     assert.doesNotMatch(src,/data-palette=['"]?(?:vibrant|skeuo|inclusive|hero|mono|warm|violet)|wl-pal-card/);
@@ -926,7 +925,7 @@ test('the chosen icon is packaged in four sizes and used on every surface',()=>{
     assert.equal(png.readUInt32BE(16),size);
     assert.equal(png.readUInt32BE(20),size);
   }
-  for(const file of ['app.js','content.js','demo.js','popup.js']){
+  for(const file of ['app.js','content.js','popup.js']){
     assert.ok(fs.readFileSync(path.join(root,file),'utf8').includes('icons/folio/128.png'),file);
   }
 });
@@ -935,7 +934,6 @@ test('AI translation v2 resolves non-verbal cues locally, deduplicates repeated 
   const specs = [
     ['background.js', 'U', 'O', 'x', 'g'],
     ['content.js', 'Pv', 'o0', '_i', 'qe'],
-    ['demo.js', 'Ov', 'i0', '_i', 'Ue'],
     ['app.js', 'H1', 'kx', '_d', 'De'],
     ['popup.js', 'WS', 'dh', 'ld', 'Se'],
   ];
@@ -1019,7 +1017,7 @@ test('AI translation v2 resolves non-verbal cues locally, deduplicates repeated 
 });
 
 test('playback-priority 2-way translation scheduler merges fragmented gaps into full 40-cue batches, prioritizes seeks, and enforces quota cap', () => {
-  for (const file of ['content.js', 'demo.js']) {
+  for (const file of ['content.js']) {
     const src = fs.readFileSync(path.join(root, file), 'utf8');
     const ctx = vm.createContext({ Set, Array, Math, Number });
     vm.runInContext(moduleSource(file, 'playback translation scheduler v2'), ctx);
@@ -1438,7 +1436,7 @@ test('Chinese dubbing retries Doubao independently of Google and bypasses cooldo
 });
 
 test('Chinese dubbing groups short cues at sentence boundaries, prefetches one group, and reuses cached audio', async () => {
-  for (const [file, sendName] of [['content.js', 'la'], ['demo.js', 'ra']]) {
+  for (const [file, sendName] of [['content.js', 'la']]) {
     const src = fs.readFileSync(path.join(root, file), 'utf8');
     assert.ok(
       src.includes('data-testid":"wl-dub-toggle"') &&
@@ -2042,7 +2040,7 @@ test('Volcengine Doubao Seed-TTS 3.0 HTTP streaming parses split JSONL chunks, s
 });
 
 test('Chinese dubbing holds the voice inside breathing gaps for long on-screen silences without cutting the take', () => {
-  for (const file of ['content.js', 'demo.js']) {
+  for (const file of ['content.js']) {
     const ctx = vm.createContext({
       window: {}, Date, Math, Number, String, Array, Map, Set, Promise, Float32Array, Uint8Array,
       setTimeout, clearTimeout, encodeURIComponent,
@@ -2093,7 +2091,7 @@ test('Chinese dubbing holds the voice inside breathing gaps for long on-screen s
 });
 
 test('Chinese dubbing uses matching word times to adjust pace and wait only at the intended breath', () => {
-  for (const [file, sendName] of [['content.js', 'la'], ['demo.js', 'ra']]) {
+  for (const [file, sendName] of [['content.js', 'la']]) {
     const ctx = vm.createContext({ window: {}, setTimeout, clearTimeout, [sendName]: () => {} });
     vm.runInContext([
       'TTS settings schema',
@@ -2159,7 +2157,6 @@ test('rolling-context AI translation evolves bounded video summary, uses title +
   const specs = [
     ['background.js', 'U', 'O', 'x', 'g'],
     ['content.js', 'Pv', 'o0', '_i', 'qe'],
-    ['demo.js', 'Ov', 'i0', '_i', 'Ue'],
     ['app.js', 'H1', 'kx', '_d', 'De'],
     ['popup.js', 'WS', 'dh', 'ld', 'Se'],
   ];
@@ -2276,7 +2273,7 @@ test('rolling-context AI translation evolves bounded video summary, uses title +
 });
 
 test('two-stage translation planner boots with 5 fast cues, chains sequential 40-cue rolling batches with summary, and preempts on seek', () => {
-  for (const file of ['content.js', 'demo.js']) {
+  for (const file of ['content.js']) {
     const src = fs.readFileSync(path.join(root, file), 'utf8');
     const ctx = vm.createContext({ Set, Array, Math, Number, String });
     vm.runInContext(moduleSource(file, 'playback translation scheduler v2'), ctx);
@@ -2773,7 +2770,6 @@ test('audit fixes: Doubao 3.0 fallback surfaces notice, maps friendly voice name
 test('audit fixes: master toggle, 60s timeout, Popup v0.3.0/#dubbing, Options preview, localhost model badge, scroll detach, and Demo CC parity (#1, #3, #4, #6, #7, #9, #10, #11, #12, #14, #15)', () => {
   const bg = fs.readFileSync(path.join(root, 'background.js'), 'utf8');
   const ct = fs.readFileSync(path.join(root, 'content.js'), 'utf8');
-  const dm = fs.readFileSync(path.join(root, 'demo.js'), 'utf8');
   const ap = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
   const pp = fs.readFileSync(path.join(root, 'popup.js'), 'utf8');
   const appCss = fs.readFileSync(path.join(root, 'app.css'), 'utf8');
@@ -2786,17 +2782,18 @@ test('audit fixes: master toggle, 60s timeout, Popup v0.3.0/#dubbing, Options pr
   assert.ok(bg.includes('const timeoutMs = isReasoning ? 120000 : 60000;'), 'AI client should allow 60s for 40-cue batches');
   assert.ok(bg.includes('chrome.runtime?.getPlatformInfo'), 'AI client should keep MV3 SW alive');
   // #4 Use the real clock between cues. A seek clears the error gate and debounces the new anchor.
-  for (const player of [ct,dm]) {
+  for (const player of [ct]) {
     assert.ok(player.includes("wlPlaybackAnchor(list,player.index,time)") &&
       player.includes('video.addEventListener("seeking",seek)') &&
       player.includes('session.failed=false;') && player.includes('WL_TR_SEEK_DEBOUNCE'));
   }
-  // #6 Popup version synced + #dubbing shortcut
+  // #6 Popup version synced + direct web-translate mode controls + single settings entry
   assert.ok(!pp.includes('var mh="0.2.0"'), 'popup.js must not hardcode v0.2.0');
-  assert.ok(pp.includes('getManifest?.().version') && pp.includes('dd("dubbing")'), 'popup.js should read manifest version and link to #dubbing');
+  assert.ok(pp.includes('getManifest?.().version') && pp.includes('dd("model")') && pp.includes('dd("settings")') && pp.includes('dd("library")'), 'popup.js should read manifest version and provide non-redundant links to library, model API, and settings');
+  assert.ok(pp.includes('免费机翻') && pp.includes('大模型精译') && pp.includes('双语对照') && pp.includes('仅译文'), 'popup.js should expose direct webpage translation engine and mode toggles');
   // #7 Options subtitle preview matches redesigned glass card + feathered scrim veil
   const presets=fs.readFileSync(path.join(root,'src/styles/caption-presets.css'),'utf8').trim();
-  for (const file of [appCss,ct,dm]) assert.ok(file.includes(presets),'preview and both players must use identical caption styles');
+  for (const file of [appCss,ct]) assert.ok(file.includes(presets),'preview and player must use identical caption styles');
   assert.ok(ap.includes('...wlCaptionVars(t)') && ap.includes('WlCaptionScene'), 'preview should apply the same preferences as playback');
   // #9 SPA title/channel prefers bridge-verified e.source
   assert.ok(ct.includes('videoTitle:source.title || document.querySelector'), 'wlLaunchBatch should prefer bridge-verified e.source.title');
@@ -2804,8 +2801,6 @@ test('audit fixes: master toggle, 60s timeout, Popup v0.3.0/#dubbing, Options pr
   assert.ok(ap.includes('t.model.apiKey||/localhost|127\\.0\\.0\\.1/.test(t.model.baseUrl||"")'), 'app.js model badge should mark localhost endpoints connected');
   // #11 Transcript scroll detaches on pointerDown scrollbar drag, touchMove, and user scroll
   assert.ok(ct.includes('onTouchMove:detachFollow') && ct.includes('onPointerDown:handlePointerDown') && ct.includes('onScroll:handleScroll'), 'transcript panel should detach follow mode on scrollbar drag/touch/scroll');
-  // #12 Demo has showCaptions CC toggle & hide button
-  assert.ok(dm.includes('caption-toggle') && dm.includes('caption-hide-button') && dm.includes('.caption-cc'), 'demo.js should have full showCaptions CC parity');
   // #14 WeakMap-memoized Vi + memoized WlTranscriptRow
   assert.ok(ct.includes('var wlViCache=new WeakMap()') && ct.includes('WlTranscriptRow'), 'content.js should stabilize cue refs and memoize transcript rows');
   // #15 Throttled 1s visibility-gated geometry polling
@@ -2813,7 +2808,7 @@ test('audit fixes: master toggle, 60s timeout, Popup v0.3.0/#dubbing, Options pr
 });
 
 test('hover-pause only activates on English caption words / hover card, while Chinese translation is click-through and unselectable', () => {
-  for (const file of ['content.js', 'demo.js']) {
+  for (const file of ['content.js']) {
     const src = fs.readFileSync(path.join(root, file), 'utf8');
     assert.ok(
       src.includes('.caption-stage .caption-content {\n  pointer-events: none;\n}') &&
@@ -2895,7 +2890,7 @@ test('bottom video control bar helpers, settings schema, and YouTube/Demo/Option
   assert.equal(sCtx.normSettings({ bottomControls: false }).bottomControls, false);
 
   // 3. Built bundles wire WlVideoControlBar, margin reservation, YouTube native peek, Demo controls toggle, and Options switch
-  for (const file of ['content.js', 'demo.js']) {
+  for (const file of ['content.js']) {
     const src = fs.readFileSync(path.join(root, file), 'utf8');
     assert.ok(src.includes('function WlVideoControlBar('), `${file} should bundle WlVideoControlBar`);
     assert.ok(src.includes('.wl-video-bar {'), `${file} should bundle player-video-bar.css`);
@@ -2913,8 +2908,6 @@ test('bottom video control bar helpers, settings schema, and YouTube/Demo/Option
       `${file} bottom bar should include quality, speed, chapters, autoplay, PiP, and miniplayer controls`,
     );
   }
-  const dm = fs.readFileSync(path.join(root, 'demo.js'), 'utf8');
-  assert.ok(dm.includes('e.video.controls=!hide'), 'demo.js should hide native video controls when bottom bar is active');
   const ap = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
   assert.ok(ap.includes('底置独立播放控制栏') && ap.includes('bottomControls:d'), 'app.js Options should include bottomControls toggle');
 });
@@ -3054,7 +3047,7 @@ test('bridge.js exposes YouTube quality switching, multi-audio track switching, 
 
 test('watch pages embed the panel and controls without resizing YouTube or elevating the UI above dialogs',()=>{
   const css=fs.readFileSync(path.join(root,'src/styles/player-layout.css'),'utf8');
-  for(const file of ['content.js','demo.js']){
+  for(const file of ['content.js']){
     const code=fs.readFileSync(path.join(root,file),'utf8');
     assert.ok(code.includes(css.trim()),file);
     assert.match(code,/class WlPageLayout/);
@@ -3127,7 +3120,7 @@ test('the player follows reparenting, keeps the same controls and clears the pre
 });
 
 test('stability guards: no autoTranslate retry storm, stable transcript memo callbacks, scroll-safe geometry, and batched cache migration', () => {
-  for (const file of ['content.js', 'demo.js']) {
+  for (const file of ['content.js']) {
     const src = fs.readFileSync(path.join(root, file), 'utf8');
     assert.ok(src.includes('if(hadError)return;') && src.includes('result.repairable'), `${file} must distinguish recoverable gaps from hard failures`);
     assert.ok(src.includes('wlTrSkipped'), `${file} must track skipped cues so autoTranslate never loops on untranslatable cues`);
@@ -3253,7 +3246,7 @@ test('chapter context stays local and the selected translation style gets neighb
 
 
 test('batch boundaries respect a finished sentence and withhold the next sentence from the model',()=>{
-  for(const file of ['content.js','demo.js']){
+  for(const file of ['content.js']){
     const ctx=vm.createContext({Set});
     vm.runInContext(moduleSource(file,'playback translation scheduler v2'),ctx);
     const lines=['Look here.','He asked, “Why?”','The last word is','blue.','Keep this separate.'].map(reviewCue);
@@ -3565,7 +3558,7 @@ test('the progressive speech path emits each packet and still builds a single re
 
 test('both light and dark modes share their colors and keep readable text on tinted backgrounds', () => {
   const palettes = JSON.parse(fs.readFileSync(path.join(root,'src/shared/palettes.json'),'utf8'));
-  const surfaces = [['app.css','app'],['popup.css','pop'],['demo.css','dm'],['content.js','wl'],['demo.js','wl']]
+  const surfaces = [['app.css','app'],['popup.css','pop'],['content.js','wl']]
     .map(([file,prefix]) => ({file,prefix,source:fs.readFileSync(path.join(root,file),'utf8')}));
   const luminance = hex => {
     const [r,g,b] = hex.match(/../g).map(part => parseInt(part,16)/255)
@@ -3686,7 +3679,7 @@ test('the preview and both players share cinema variables and ignore obsolete sl
   for(const key of ['--caption-radius','--caption-padding','--glass-opacity','--scrim-opacity'])assert.ok(!(key in props));
   assert.equal(props['--cinema-outline-width'],'0px');
   assert.equal(props['--cinema-text'],'#ffe066');
-  for(const [file,binding] of [['content.js','w'],['demo.js','w'],['app.js','va']]){
+  for(const [file,binding] of [['content.js','w'],['app.js','va']]){
     const out=fs.readFileSync(path.join(root,file),'utf8');
     assert.ok(out.includes(source.replaceAll('React',binding).trim()),file+' must use the same controls');
   }
@@ -3716,7 +3709,7 @@ function quickSettingsFixture(){
 
 test('both players expose cinema presets, individual colors, custom preview and a scoped reset',()=>{
   const {source,color,find,saved,timers,close,previews}=quickSettingsFixture();
-  for(const file of ['content.js','demo.js']){
+  for(const file of ['content.js']){
     const bundle=fs.readFileSync(path.join(root,file),'utf8');
     assert.ok(bundle.includes(source.trim())&&bundle.includes('label:"快速设置"'),file);
   }

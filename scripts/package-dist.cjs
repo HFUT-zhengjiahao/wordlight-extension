@@ -25,17 +25,13 @@ const RUNTIME_FILES = [
   "bridge.js",
   "content.js",
   "page-translate.js",
-  "demo.html",
-  "demo.css",
-  "demo.js",
-  "demo-cues.json",
   "fonts.css",
   "popup.html",
   "popup.css",
   "popup.js",
 ];
 
-const RUNTIME_DIRS = ["assets", "dictionary", "fonts", "icons", "licenses"];
+const RUNTIME_DIRS = ["dictionary", "fonts", "icons", "licenses"];
 
 function copyRecursive(src, dest) {
   const st = fs.statSync(src);

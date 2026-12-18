@@ -11,17 +11,6 @@
     "detail": "I0"
   },
   {
-    "file": "demo.js",
-    "analyze": "d0",
-    "caller": "_i",
-    "errorClass": "Ue",
-    "broker": "c0",
-    "modelHash": "f0",
-    "textHash": "Uc",
-    "pool": "Xi",
-    "detail": "D0"
-  },
-  {
     "file": "background.js",
     "analyze": "j",
     "caller": "x",

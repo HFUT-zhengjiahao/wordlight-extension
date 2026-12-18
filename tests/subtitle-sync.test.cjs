@@ -9,7 +9,6 @@ const { test } = require('node:test');
 const root = process.env.WORDLIGHT_DIR || path.resolve(__dirname, '..');
 const bundles = [
   { file: 'content.js', clean: 'Di', format: 'Rr', parse: 'u0', sentences: 'Wu', plain: 'kc', player: 'Qi' },
-  { file: 'demo.js', clean: 'ji', format: 'Hr', parse: 'y0', sentences: 'tu', plain: 'Nc', player: 'ed' },
 ];
 
 class Video extends EventTarget {

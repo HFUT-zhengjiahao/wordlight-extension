@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Wordlight",
   "description": "看懂英文视频，不止字面。YouTube 双语字幕、悬停查词、模型实时语境精讲、DeepSeek 上下文翻译、豆包听中文与网页沉浸双语。",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "minimum_chrome_version": "120",
   "permissions": ["storage", "unlimitedStorage"],
   "host_permissions": [

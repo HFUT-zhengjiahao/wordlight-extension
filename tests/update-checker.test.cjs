@@ -189,4 +189,7 @@ test("update checker is properly wired in manifest, background, app, and popup b
   assert.ok(bg.includes("update:status") && bg.includes("update:check") && bg.includes("update:dismiss"));
   assert.ok(app.includes("WlUpdateBanner") && app.includes("WlUpdateCard"));
   assert.ok(popup.includes("update:status") && popup.includes("update:dismiss"));
+  for (const removed of ["demo.html", "demo.js", "demo.css", "demo-cues.json", "assets/demo.mp4", "dist/demo.html", "dist/demo.js", "dist/assets"]) {
+    assert.equal(fs.existsSync(path.join(root, removed)), false, `${removed} should be removed`);
+  }
 });
