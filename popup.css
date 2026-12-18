@@ -52,7 +52,6 @@ body:has(.wp-shell) {
   display: flow-root;
   background: var(--pop-bg);
   font-family: var(--face);
-  padding-bottom: 14px;
 }
 
 .wp-header {
@@ -208,7 +207,7 @@ body:has(.wp-shell) {
 .wp-body {
   display: grid;
   gap: 10px;
-  padding: 2px 14px 0;
+  padding: 2px 14px 16px;
 }
 
 .wp-card {
