@@ -2848,22 +2848,23 @@ function wlBindWordInteractions({
     leaveCaption();
   }
 
+  const captureOpts = { capture: true };
   const listeners = { pointerdown: down, pointerover: move, pointermove: move, pointerout: leave };
   for (const root of roots) {
-    for (const [type, fn] of Object.entries(listeners)) root.addEventListener(type, fn, true);
+    for (const [type, fn] of Object.entries(listeners)) root.addEventListener(type, fn, captureOpts);
   }
-  events.addEventListener("pointerup", up, true);
-  events.addEventListener("pointercancel", cancel, true);
+  events.addEventListener("pointerup", up, captureOpts);
+  events.addEventListener("pointercancel", cancel, captureOpts);
   events.addEventListener("blur", cancel);
   return () => {
     clearDrag();
     clearTimeout(leaveTimer);
     captionHover.current = false;
     for (const root of roots) {
-      for (const [type, fn] of Object.entries(listeners)) root.removeEventListener(type, fn, true);
+      for (const [type, fn] of Object.entries(listeners)) root.removeEventListener(type, fn, captureOpts);
     }
-    events.removeEventListener("pointerup", up, true);
-    events.removeEventListener("pointercancel", cancel, true);
+    events.removeEventListener("pointerup", up, captureOpts);
+    events.removeEventListener("pointercancel", cancel, captureOpts);
     events.removeEventListener("blur", cancel);
   };
 }
