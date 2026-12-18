@@ -1,0 +1,31 @@
+/* Geometry and typography shared by the popup, preferences and player shadow tree. */
+:is(html,.wordlight-ui)[data-palette] {
+  --face:-apple-system,BlinkMacSystemFont,"PingFang SC",system-ui,sans-serif;
+  --label:var(--face);
+  --curve:14px;--button:9px;--knob:50%;--handle:16px;--rail:4px;
+  --track:var(--wl-accent,var(--app-accent));--thumb:#fff;
+  --plinth:0 1px 2px #0002,0 2px 6px #0001;
+}
+:is(.learning-panel,.wc-shell,main:has(.wp-body)) {font-family:var(--face)}
+:is(.learning-panel,.wc-shell,main:has(.wp-body)) .brand {font-family:var(--face);letter-spacing:-.035em}
+:is(.wc-shell,.wordlight-ui .wl-quick) :is(.wc-slider,.wl-caption-range) output {
+  border-radius:min(8px,var(--button));font-family:var(--label)
+}
+@media not (forced-colors:active) {
+  :is(.wc-shell,.wordlight-ui .wl-quick) :is(.wc-slider,.wl-caption-range) input[type=range] {
+    --empty:color-mix(in srgb,var(--wl-ink,var(--app-ink)) 17%,transparent);
+    appearance:none;display:block;cursor:pointer;height:24px;border:0;background:none;box-shadow:none;
+    padding:0;margin:0;min-width:0;
+  }
+  :is(.wc-shell,.wordlight-ui .wl-quick) :is(.wc-slider,.wl-caption-range) input[type=range]::-webkit-slider-runnable-track {
+    height:var(--rail);border-radius:var(--button);
+    background:linear-gradient(to right,var(--track) var(--fill),var(--empty) var(--fill));
+  }
+  :is(.wc-shell,.wordlight-ui .wl-quick) :is(.wc-slider,.wl-caption-range) input[type=range]::-webkit-slider-thumb {
+    appearance:none;width:var(--handle);height:var(--handle);margin-top:calc((var(--rail) - var(--handle))/2);
+    border-radius:var(--knob);background:var(--thumb);border:1px solid #0002;
+  }
+  [data-palette=cobalt] :is(.wc-slider,.wl-caption-range) input[type=range]::-webkit-slider-thumb {
+    box-shadow:0 1px 3px #0002,0 1px 1px #0001;
+  }
+}

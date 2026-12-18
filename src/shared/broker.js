@@ -1,5 +1,5 @@
 /* Wordlight broker v6 */
-async function {{FN}}(t,e,r=!1){
+async function {{FN}}(t,e,r=!1,onProgress){
   switch(t.type){
     case"settings:get":{
       let n=await e.settings();
@@ -44,56 +44,92 @@ async function {{FN}}(t,e,r=!1){
     case"ai:translations:get":
     case"ai:translate":{
       if(!Array.isArray(t.cues)||t.cues.length>(t.type==="ai:translate"?40:3e4)||t.cues.some(wlC=>typeof wlC.id!="string"||!wlC.id||typeof wlC.text!="string"||wlC.text.length>3e3))throw new Error("字幕批次过大");
-      let{model:wlModel}=await e.settings(),wlKey=`video-translations:v3:${await {{MODEL_HASH_FN}}(wlModel)}:${await {{TEXT_HASH_FN}}(t.videoId)}`;
-      if(t.type==="ai:translations:get"){
-        let wlGetC=await e.cached(wlKey)||{};
-        return {{LOOKUP_FN}}(t.cues,wlGetC);
+      const settings=await e.settings(), model=settings.model;
+      const style=settings.translationStyle || "natural";
+      if(t.style && t.style!==style) throw new Error("翻译风格已改变，请按新设置继续");
+      const track=JSON.stringify([t.videoId,t.track||"",style]);
+      const key="video-translations:v4:"+await {{MODEL_HASH_FN}}(model)+":"+await {{TEXT_HASH_FN}}(track);
+      const cache=await e.cached(key)||{};
+      const hits={{LOOKUP_FN}}(t.cues,cache);
+      if(t.type==="ai:translations:get")return hits;
+      if(!model.enabled)throw new Error("AI 翻译已关闭");
+      const scopes=globalThis.__wlTrInFlight||(globalThis.__wlTrInFlight=new Map());
+      const jobs=scopes.get(key)||new Map();
+      const signature=c=>JSON.stringify([c.id,c.text,c.start,c.end]);
+      const waiting=new Map(),fresh=[];
+      for(const cue of t.cues){
+        if(hits[cue.id])continue;
+        const job=jobs.get(signature(cue));
+        if(job)waiting.set(cue.id,job);
+        else fresh.push(cue);
       }
-      if(!wlModel.enabled)throw new Error("AI 翻译已关闭");
-      let wlMap=(globalThis.__wlTrInFlight||(globalThis.__wlTrInFlight=new Map)).get(wlKey);
-      if(!wlMap){wlMap=new Map;globalThis.__wlTrInFlight.set(wlKey,wlMap)}
-      let wlCache0=await e.cached(wlKey)||{},wlPrevSum=typeof wlCache0?.__wlSummary?.summary==="string"?wlCache0.__wlSummary.summary:"",wlHit0={{LOOKUP_FN}}(t.cues,wlCache0),wlRem0=t.cues.filter(wlC=>!wlHit0[wlC.id]);
-      if(!wlRem0.length)return{translations:wlHit0,missing:[],summary:wlPrevSum};
-      let wlWait=new Set(),wlFresh=[];
-      for(let wlC of wlRem0){
-        let wlInfl=wlMap.get(wlC.id);
-        if(wlInfl)wlWait.add(wlInfl);
-        else wlFresh.push(wlC);
-      }
-      let wlCtxOpts={videoTitle:typeof t.videoTitle==="string"?t.videoTitle:"",videoChannel:typeof t.videoChannel==="string"?t.videoChannel:"",summary:wlPrevSum||(typeof t.summary==="string"?t.summary:""),prevContext:Array.isArray(t.prevContext)?t.prevContext.slice(-2):[],wantSummary:t.wantSummary!==!1},wlFreshRes={translations:{},missing:[],error:void 0,interrupted:!1,summary:wlPrevSum};
-      if(wlFresh.length){
-        let wlRunP;
-        wlRunP=(async()=>{
+      // A cached summary is valid only at the boundary immediately following its own batch.
+      // Late requests write to their own position, never to a shared "latest chapter" slot.
+      const chapter=String(t.chapter||"").slice(0,120);
+      const before=cache.__wlSummary?.[String(fresh[0]?.start)];
+      const nearbySummary=before?.chapter===chapter ? before.summary : "";
+      const ctx={videoTitle:t.videoTitle,videoChannel:t.videoChannel,style,summary:t.summary||nearbySummary,
+        chapter:t.chapter,terms:t.terms,neighbors:t.neighbors,singleRepair:t.singleRepair===true && fresh.length===1,
+        prevContext:Array.isArray(t.prevContext)?t.prevContext.slice(-2):[],wantSummary:t.wantSummary!==false};
+      let result={translations:{}};
+      if(fresh.length){
+        scopes.set(key,jobs);
+        let pending={},lastSave=0;
+        const flush=async()=>{
+          if(!Object.keys(pending).length)return;
+          const patch=pending;
+          await e.updateCached(key,previous=>({...previous,...patch}));
+          lastSave=Date.now();
+          pending={};
+        };
+        const job=(async()=>{
           try{
-            return await {{TR_FN}}(wlModel,wlFresh,async(wlPatch,wlNextSum)=>{
-              await e.updateCached(wlKey,wlPrev=>{
-                let wlNext={...wlPrev};
-                for(let wlD of wlFresh)wlPatch[wlD.id]&&(wlNext[wlD.id]={text:wlD.text,translation:wlPatch[wlD.id]});
-                return wlNextSum&&(wlNext.__wlSummary={summary:wlNextSum,updatedAt:Date.now()}),wlNext;
+            const translated=await {{TR_FN}}(model,fresh,async patch=>{
+              onProgress?.({translations:patch});
+              for(const cue of fresh)if(patch[cue.id])pending[cue.id]={
+                text:cue.text,start:cue.start,end:cue.end,translation:patch[cue.id],segmented:true
+              };
+              if(Date.now()-lastSave>450)await flush();
+            },ctx);
+            if(translated.summary && !translated.missing.length && Number.isFinite(t.nextStart)){
+              const signature=String(t.nextStart);
+              await e.updateCached(key,previous=>{
+                const sections={...previous?.__wlSummary};
+                sections[signature]={chapter,summary:translated.summary,at:Date.now()};
+                const keep=Object.entries(sections).sort((a,b)=>b[1].at-a[1].at).slice(0,64);
+                return {...previous,__wlSummary:Object.fromEntries(keep)};
               });
-            },wlCtxOpts);
+            }
+            return translated;
           }finally{
-            for(let wlD of wlFresh)wlMap.get(wlD.id)===wlRunP&&wlMap.delete(wlD.id);
-            wlMap.size===0&&globalThis.__wlTrInFlight.delete(wlKey);
+            try{await flush()}finally{
+              for(const cue of fresh)jobs.delete(signature(cue));
+              if(!jobs.size)scopes.delete(key);
+            }
           }
         })();
-        for(let wlD of wlFresh)wlMap.set(wlD.id,wlRunP);
-        wlFreshRes=await wlRunP;
+        for(const cue of fresh)jobs.set(signature(cue),job);
+        result=await job;
       }
-      let wlWaited={};
-      if(wlWait.size){
-        let wlSettled=await Promise.allSettled([...wlWait]);
-        for(let wlSt of wlSettled)if(wlSt.status==="fulfilled"&&wlSt.value?.translations)Object.assign(wlWaited,wlSt.value.translations);
-        let wlCache1=await e.cached(wlKey)||{};
-        Object.assign(wlWaited,{{LOOKUP_FN}}(wlRem0,wlCache1));
-      }
-      let wlMerged={...wlHit0,...wlWaited,...wlFreshRes.translations},wlMissing=t.cues.filter(wlC=>!wlMerged[wlC.id]).map(wlC=>wlC.id);
-      return{translations:wlMerged,missing:wlMissing,error:wlMissing.length?wlFreshRes.error:void 0,interrupted:!!wlFreshRes.interrupted,summary:wlFreshRes.summary||wlPrevSum};
+      const translations={...hits,...result.translations};
+      await Promise.all([...waiting].map(async([id,job])=>{
+        try{
+          const other=await job;
+          if(other.translations[id])translations[id]=other.translations[id];
+          else if(other.interrupted)result={...result,interrupted:true,error:other.error};
+        }catch(err){result={...result,interrupted:true,error:err.message}}
+      }));
+      const missing=t.cues.filter(c=>!translations[c.id]).map(c=>c.id);
+      return{translations,missing,error:missing.length?(result.error||"部分字幕没有译文，请继续补译"):undefined,
+        interrupted:!!result.interrupted,
+        // Content gaps can be repaired. Never fan out requests after auth, quota or network errors.
+        repairable:missing.length>0 && !result.interrupted && (missing.length<t.cues.length || t.cues.length<=2),
+        summary:result.summary||""};
     }
     case"audio:fetch":{
       if(typeof wlFetchOnlineAudio!=="function")throw new Error("不支持的请求");
       let wlSt=t.accent==="zh"?await e.settings():null;
-      return wlFetchOnlineAudio(t.text,t.accent,wlSt?.tts||null,{sessionId:t.sessionId,withAlignment:t.withAlignment===true});
+      return wlFetchOnlineAudio(t.text,t.accent,wlSt?.tts||null,{sessionId:t.sessionId,withAlignment:t.withAlignment===true,onAudio:t.streamAudio&&onProgress?(audio=>onProgress({audio})):undefined});
     }
     case"tts:test":{
       if(!r)throw new Error("请在扩展设置页面测试语音服务");

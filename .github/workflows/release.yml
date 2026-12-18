@@ -1,0 +1,81 @@
+name: Release Wordlight Extension
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (e.g. v1.0.0). Leave empty to use manifest.json version."
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Resolve and validate version
+        id: meta
+        run: |
+          MANIFEST_VER=$(node -p "require('./manifest.json').version")
+          PKG_VER=$(node -p "require('./package.json').version")
+          if [ "$MANIFEST_VER" != "$PKG_VER" ]; then
+            echo "Version mismatch: manifest.json ($MANIFEST_VER) != package.json ($PKG_VER)" >&2
+            exit 1
+          fi
+          if [ "${{ github.event_name }}" = "push" ]; then
+            TAG="${GITHUB_REF_NAME}"
+            EXPECTED="v${MANIFEST_VER}"
+            if [ "$TAG" != "$EXPECTED" ]; then
+              echo "Tag ($TAG) does not match manifest.json version ($EXPECTED)" >&2
+              exit 1
+            fi
+          else
+            TAG="${{ github.event.inputs.tag }}"
+            if [ -z "$TAG" ]; then
+              TAG="v${MANIFEST_VER}"
+            fi
+          fi
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "version=${MANIFEST_VER}" >> "$GITHUB_OUTPUT"
+          echo "zip=Wordlight-${TAG}.zip" >> "$GITHUB_OUTPUT"
+
+      - name: Build, package clean dist/, and run all tests
+        run: npm run check
+
+      - name: Package clean Chrome-ready ZIP archive
+        run: |
+          mkdir -p release-stage/Wordlight
+          cp -R dist/. release-stage/Wordlight/
+          (cd release-stage && zip -r -9 "../${{ steps.meta.outputs.zip }}" Wordlight)
+          sha256sum "${{ steps.meta.outputs.zip }}" > "${{ steps.meta.outputs.zip }}.sha256"
+          ls -lh "${{ steps.meta.outputs.zip }}" "${{ steps.meta.outputs.zip }}.sha256"
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${{ steps.meta.outputs.tag }}"
+          ZIP="${{ steps.meta.outputs.zip }}"
+          SHA="${ZIP}.sha256"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$ZIP" "$SHA" --clobber
+          else
+            gh release create "$TAG" "$ZIP" "$SHA" \
+              --title "Wordlight ${TAG}" \
+              --generate-notes
+          fi

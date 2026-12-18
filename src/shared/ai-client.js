@@ -1,5 +1,5 @@
 /* Wordlight AI HTTP client v2 */
-async function {{SSE_FN}}(res) {
+async function {{SSE_FN}}(res, onPartial) {
   if (!res.headers.get("content-type")?.includes("text/event-stream")) {
     return (await res.json())?.choices?.[0]?.message?.content || "";
   }
@@ -8,6 +8,7 @@ async function {{SSE_FN}}(res) {
   const decoder = new TextDecoder();
   let buf = "";
   let out = "";
+  let scanned = 0;
   const consume = (line) => {
     if (!line.startsWith("data:")) return;
     const data = line.slice(5).trim();
@@ -24,6 +25,10 @@ async function {{SSE_FN}}(res) {
       const lines = buf.split(/\r?\n/);
       buf = lines.pop() || "";
       for (const line of lines) consume(line);
+      if (onPartial && out.length > scanned && out.indexOf('"', scanned) >= 0) {
+        scanned = out.length;
+        await onPartial(out);
+      }
       if (out.length > 2e6) throw new {{ERR_CLS}}("模型返回的内容过长");
       if (done) {
         consume(buf);
@@ -36,7 +41,7 @@ async function {{SSE_FN}}(res) {
   return out;
 }
 
-async function {{CALL_FN}}(settings, sysPrompt, userPrompt, maxTokens = 1800, allowSalvage = false) {
+async function {{CALL_FN}}(settings, sysPrompt, userPrompt, maxTokens = 1800, allowSalvage = false, onPartial) {
   const endpoint = {{URL_FN}}(settings.baseUrl);
   if (!settings.model.trim()) throw new {{ERR_CLS}}("请先填写模型名称");
   if (!settings.apiKey.trim() && !["localhost", "127.0.0.1"].includes(new URL(endpoint).hostname)) {
@@ -66,7 +71,7 @@ async function {{CALL_FN}}(settings, sysPrompt, userPrompt, maxTokens = 1800, al
       max_tokens: isReasoning
         ? Math.min(32768, maxTokens + ({ low: 4000, high: 12000, max: 24000 }[effort] || 0))
         : maxTokens,
-      stream: isReasoning,
+      stream: isReasoning || !!onPartial,
     };
     if (settings.jsonMode) body.response_format = { type: "json_object" };
     if (settings.provider === "deepseek") {
@@ -75,7 +80,7 @@ async function {{CALL_FN}}(settings, sysPrompt, userPrompt, maxTokens = 1800, al
     } else if (isReasoning) {
       body.reasoning_effort = effort;
     }
-    const res = await fetch(endpoint, {
+    const send = () => fetch(endpoint, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -84,6 +89,13 @@ async function {{CALL_FN}}(settings, sysPrompt, userPrompt, maxTokens = 1800, al
       body: JSON.stringify(body),
       signal: controller.signal,
     });
+    let res = await send();
+    // Older compatible servers may explicitly reject streaming before generating any text.
+    if (onPartial && !isReasoning && [400, 422].includes(res.status)
+        && /stream/i.test(await res.text().catch(() => ""))) {
+      body.stream = false;
+      res = await send();
+    }
     if (!res.ok) {
       const statusMessages = {
         400: "请求参数不被模型支持，请检查模型名或关闭 JSON 模式",
@@ -98,7 +110,7 @@ async function {{CALL_FN}}(settings, sysPrompt, userPrompt, maxTokens = 1800, al
         res.status === 429 || res.status >= 500,
       );
     }
-    const content = await {{SSE_FN}}(res);
+    const content = await {{SSE_FN}}(res, onPartial);
     if (typeof content !== "string" || !content.trim()) {
       throw new {{ERR_CLS}}("模型返回了空内容，请尝试关闭思考模式或更换模型");
     }
@@ -107,6 +119,7 @@ async function {{CALL_FN}}(settings, sysPrompt, userPrompt, maxTokens = 1800, al
     } catch (parseErr) {
       const salvaged = allowSalvage ? {{SALVAGE_FN}}(content) : [];
       if (salvaged.length) return { translations: salvaged };
+      if (allowSalvage) throw new {{ERR_CLS}}("模型返回格式不完整，请继续补译", true);
       throw parseErr;
     }
   } catch (err) {

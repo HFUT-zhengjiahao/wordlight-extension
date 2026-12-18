@@ -1,13 +1,14 @@
 {
   "name": "wordlight-extension",
-  "version": "0.3.0",
+  "version": "1.0.0",
   "private": true,
-  "description": "Wordlight · 语光 — YouTube 双语字幕、悬停查词、AI 语境精讲与本地生词本",
+  "description": "Wordlight — YouTube 双语字幕、悬停查词、模型实时语境精讲、DeepSeek 精译、豆包听中文与网页沉浸双语 Chrome 扩展",
   "scripts": {
     "build": "node scripts/build.cjs",
-    "test": "node --test tests/learning.test.cjs tests/subtitle-sync.test.cjs",
-    "check": "node scripts/build.cjs && node --test tests/learning.test.cjs tests/subtitle-sync.test.cjs",
-    "package": "node scripts/package-dist.cjs"
+    "test": "node --test tests/learning.test.cjs tests/subtitle-sync.test.cjs tests/page-translate.test.cjs tests/vocabulary-library.test.cjs tests/word-interaction.test.cjs tests/update-checker.test.cjs",
+    "check": "node scripts/package-dist.cjs && node --test tests/learning.test.cjs tests/subtitle-sync.test.cjs tests/page-translate.test.cjs tests/vocabulary-library.test.cjs tests/word-interaction.test.cjs tests/update-checker.test.cjs",
+    "package": "node scripts/package-dist.cjs",
+    "release": "node scripts/release.cjs"
   },
   "engines": {
     "node": ">=18.0.0"

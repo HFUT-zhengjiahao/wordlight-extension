@@ -29,6 +29,8 @@ var {{CLASS_NAME}} = class {
         ...patch,
         model: { ...current.model, ...patch?.model },
         tts: { ...current.tts, ...patch?.tts },
+        speed: { ...current.speed, ...patch?.speed },
+        pageTranslate: { ...current.pageTranslate, ...patch?.pageTranslate },
       });
       await this.store.set("settings", next);
       return next;

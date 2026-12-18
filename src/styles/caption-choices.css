@@ -1,0 +1,24 @@
+/* Components used in both the options page and the player's compact editor. */
+.wc-captions,.wc-home,.wordlight-ui .wl-quick {
+  --cc-ink:var(--wl-ink,var(--app-ink));
+  --cc-sub:var(--wl-sub,var(--app-sub));
+  --cc-muted:var(--wl-muted,var(--app-muted));
+  --cc-surface:var(--wl-surface,var(--app-surface));
+  --cc-line:var(--wl-line,var(--app-line));
+  --cc-accent:var(--wl-accent,var(--app-accent));
+  --cc-inverse:var(--wl-accent-ink,var(--app-accent-ink));
+  --cc-subtle:var(--wl-subtle,var(--app-subtle));
+  --cc-wash:var(--wl-wash,var(--app-wash));
+}
+.wl-caption-range {
+  display:grid;grid-template-columns:minmax(100px,1fr) minmax(120px,46%) 64px;
+  gap:16px;align-items:center;min-height:54px;color:var(--cc-ink);font-weight:550;font-size:14px;
+}
+.wl-caption-range input[type=range] {
+  display:block;width:100%;min-width:0;height:20px;background:none;border:0;
+  padding:0;margin:0;cursor:pointer;accent-color:var(--cc-accent);
+}
+.wl-caption-range output {
+  color:var(--cc-sub);background:var(--cc-subtle);border-radius:7px;text-align:center;
+  padding:5px 2px;font-size:13px;line-height:1.45;font-weight:550;font-variant-numeric:tabular-nums;
+}

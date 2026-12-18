@@ -561,35 +561,17 @@ test('background.js: online zero-cache audio fetcher routes words to Youdao (US/
   assert.ok(calls[2].url.includes('translate.googleapis.com/translate_tts') && calls[2].url.includes('tl=en-US'));
 });
 
-test('all bundles support the curated 3 subtitle styles (glass, cinema, scrim) and purge legacy presets', () => {
-  for (const file of ['background.js', 'content.js', 'demo.js', 'app.js', 'popup.js']) {
-    const src = fs.readFileSync(path.join(root, file), 'utf8');
-    assert.ok(
-      src.includes('["glass","cinema","scrim"].includes('),
-      `${file} should validate the 3 curated captionBackground presets (glass, cinema, scrim)`,
-    );
-    assert.ok(
-      !/data-background=(?:'|"|)(?:solid|card|bar|light)\b|--caption-light-bg/.test(src),
-      `${file} should not retain dead solid/card/bar/light caption preset CSS or vars`,
-    );
+test('all settings paths force cinema and all captions use its controls only', () => {
+  for(const file of ['background.js','content.js','demo.js','app.js','popup.js']){
+    const src=fs.readFileSync(path.join(root,file),'utf8');
+    assert.equal(src.split('captionBackground:"cinema"').length-1,2,file+' defaults and normalized settings');
+    assert.doesNotMatch(src,/--(?:caption-light-bg|glass-opacity|scrim-opacity)|柔幕浓度|背景不透明度/);
   }
-  for (const file of ['content.js', 'demo.js']) {
-    const src = fs.readFileSync(path.join(root, file), 'utf8');
-    assert.ok(
-      src.includes('"--scrim-opacity":t.backgroundOpacity/100') &&
-        src.includes(".caption-stage[data-background='scrim'] .caption-content::before") &&
-        src.includes('label:t.captionBackground==="scrim"?"柔幕浓度":"背景不透明度"'),
-      `${file} should wire scrim feathered veil CSS, opacity var, and adaptive slider label`,
-    );
+  for(const file of ['app.css','content.js','demo.js']){
+    const src=fs.readFileSync(path.join(root,file),'utf8');
+    assert.match(src,/data-background=['"]?cinema/);
+    assert.doesNotMatch(src,/data-background=['"]?(?:glass|scrim|solid|card|bar|light)|caption-style-picker/);
   }
-  const appJs = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
-  const appCss = fs.readFileSync(path.join(root, 'app.css'), 'utf8');
-  assert.ok(
-    appJs.includes('value:"scrim",label:"柔幕 · 流媒体渐影"') &&
-      appCss.includes('.subtitle-preview[data-background=scrim] .preview-captions:before') &&
-      !/data-background=(?:solid|card|bar|light)\b/.test(appCss),
-    'app.js and app.css should expose the 3 curated caption styles with live scrim preview and zero legacy preset rules',
-  );
 });
 
 test('cinema preset applies crisp outer stroke outline without bleeding onto letter faces', () => {
@@ -804,7 +786,8 @@ test('speed UI components and redesigned settings card are present across player
     assert.ok(src.includes('wl-speed-trigger'), `${file} should mount footer speed trigger`);
   }
   const appJs = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
-  assert.ok(appJs.includes('wl-speed-card') && appJs.includes('长按触发延迟') && appJs.includes('- / = 微调步长'));
+  assert.ok(appJs.includes('长按加速键') && appJs.includes('长按目标倍速') && appJs.includes('用 - / = 微调倍速'));
+  assert.doesNotMatch(appJs,/长按触发延迟|微调步长/);
 });
 
 test('wlBuildPhrase & wlParseHoverDefs parse multi-word phrases and POS hover definitions cleanly', () => {
@@ -876,13 +859,13 @@ test('cinema preset supports customizable text color, outline color, and outline
       src.includes('"--cinema-text":t.cinemaTextColor||"#ffffff"') &&
         src.includes('"--cinema-outline":t.cinemaOutlineColor||"#000000"') &&
         src.includes('"--cinema-outline-width":`${t.cinemaOutlineWidth??3.2}px`') &&
-        src.includes('wl-cc-range'),
+        src.includes('range({field:"cinemaOutlineWidth",label:"描边粗细",min:0,max:8,step:.2})'),
       `${file} should bind cinema color + width CSS vars and render outline width slider`,
     );
   }
   const appJs = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
   assert.ok(
-    appJs.includes('wl-app-cinema-box') &&
+    appJs.includes('color("文字","cinemaTextColor")') && appJs.includes('color("描边","cinemaOutlineColor")') &&
       appJs.includes('"--cinema-outline-width":`${t.cinemaOutlineWidth??3.2}px`') &&
       appJs.includes('label:"描边粗细"'),
   );
@@ -918,90 +901,34 @@ test('compact editorial sidebar stream removes search/import and provides one-cl
   }
 });
 
-test('5 switchable UI themes (default cobalt + vibrant, skeuo, inclusive, hero) and deduplicated options page are synced across all bundles', () => {
-  for (const file of ['background.js', 'content.js', 'demo.js', 'app.js', 'popup.js']) {
-    const src = fs.readFileSync(path.join(root, file), 'utf8');
-    assert.ok(
-      src.includes('enabled:!0,uiTheme:"light",uiPalette:"cobalt",'),
-      `${file} should default uiPalette to cobalt`,
-    );
-    assert.ok(
-      src.includes('["cobalt","vibrant","skeuo","inclusive","hero"].includes('),
-      `${file} should validate all 5 switchable uiPalette themes`,
-    );
+test('one interface palette across surfaces, without theme galleries or theme art', () => {
+  for(const file of ['background.js','content.js','demo.js','app.js','popup.js']){
+    const src=fs.readFileSync(path.join(root,file),'utf8');
+    assert.ok(src.includes('enabled:!0,uiTheme:"light",uiPalette:"cobalt",'),file);
+    assert.doesNotMatch(src,/WlTheme(?:Art|Strip)|wl-palette-(?:picker|grid)|WlMacHome/);
   }
-  for (const file of ['content.js', 'demo.js']) {
-    const src = fs.readFileSync(path.join(root, file), 'utf8');
-    assert.ok(
-      src.includes('"data-palette":t.uiPalette||"cobalt"') &&
-        src.includes('wl-palette-picker') &&
-        src.includes("[data-palette='cobalt']") &&
-        src.includes("[data-palette='vibrant']") &&
-        src.includes("[data-palette='skeuo']") &&
-        src.includes("[data-palette='inclusive']") &&
-        src.includes("[data-palette='hero']") &&
-        !src.includes("[data-palette='mono']") &&
-        !src.includes("[data-palette='warm']") &&
-        !src.includes("[data-palette='violet']"),
-      `${file} should bind data-palette, render 5-theme picker in popover, and style all 5 themes without legacy removed palettes`,
-    );
+  for(const file of ['app.css','popup.css','demo.css','content.js','demo.js']){
+    const src=fs.readFileSync(path.join(root,file),'utf8');
+    assert.match(src,/data-palette=['"]?cobalt/);
+    assert.doesNotMatch(src,/data-palette=['"]?(?:vibrant|skeuo|inclusive|hero|mono|warm|violet)|wl-pal-card/);
   }
-  const appJs = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
-  assert.ok(
-    appJs.includes('document.documentElement.dataset.palette=t.uiPalette||"cobalt"') &&
-      appJs.includes('wl-palette-grid') &&
-      appJs.includes('界面风格与主题配色') &&
-      appJs.includes('字幕字体与风格') &&
-      appJs.includes('霓虹色块') &&
-      appJs.includes('拟物皮革') &&
-      appJs.includes('无障碍高对比') &&
-      appJs.includes('星云渐变'),
-    'app.js should sync data-palette to default cobalt and render all 5 visual theme cards',
-  );
-  // Deduplicated: live sidebar controls should no longer clutter Options page Hx
-  const hxSlice = appJs.slice(appJs.indexOf('function Hx('), appJs.indexOf('function We('));
-  assert.ok(
-    !hxSlice.includes('label:"侧栏宽度"') &&
-      !hxSlice.includes('label:"字幕上下位置"') &&
-      !hxSlice.includes('label:"背景圆角"') &&
-      !hxSlice.includes('label:"背景留白"') &&
-      !hxSlice.includes('theme-option'),
-    'app.js Hx should deduplicate live sidebar sliders and remove legacy green theme-option cards',
-  );
-  const appCss = fs.readFileSync(path.join(root, 'app.css'), 'utf8');
-  assert.ok(
-    appCss.includes('/* Wordlight 5-theme options engine */') &&
-      appCss.includes('html[data-palette=cobalt]') &&
-      appCss.includes('html[data-palette=vibrant]') &&
-      appCss.includes('html[data-palette=skeuo]') &&
-      appCss.includes('html[data-palette=inclusive]') &&
-      appCss.includes('html[data-palette=hero]') &&
-      !appCss.includes('html[data-palette=mono]') &&
-      !appCss.includes('html[data-palette=warm]') &&
-      !appCss.includes('html[data-palette=violet]') &&
-      !appCss.includes('.theme-option{'),
-    'app.css should include 5-theme options engine, drop removed palettes, and remove dead theme-option CSS',
-  );
-  const popupJs = fs.readFileSync(path.join(root, 'popup.js'), 'utf8');
-  const popupCss = fs.readFileSync(path.join(root, 'popup.css'), 'utf8');
-  assert.ok(
-    popupJs.includes('document.documentElement.dataset.palette=e.uiPalette||"cobalt"') &&
-      popupCss.includes('/* Wordlight 5-theme popup engine */') &&
-      popupCss.includes('html[data-palette=vibrant]') &&
-      popupCss.includes('html[data-palette=skeuo]') &&
-      popupCss.includes('html[data-palette=inclusive]') &&
-      popupCss.includes('html[data-palette=hero]'),
-    'popup should sync data-palette to default cobalt and theme all 5 themes',
-  );
-  const demoCss = fs.readFileSync(path.join(root, 'demo.css'), 'utf8');
-  assert.ok(
-    demoCss.includes("html[data-palette='cobalt']") &&
-      demoCss.includes("html[data-palette='vibrant']") &&
-      demoCss.includes("html[data-palette='skeuo']") &&
-      demoCss.includes("html[data-palette='inclusive']") &&
-      demoCss.includes("html[data-palette='hero']"),
-    'demo.css should default to cobalt and theme all 5 themes',
-  );
+  const app=fs.readFileSync(path.join(root,'app.js'),'utf8');
+  for(const item of ['function WlCaptionPreview(','slider("subtitleBottom","距视频底部"','slider("originalSize"',
+    'speak("duckVolume")','speed("baseSpeed")','wc-light','显示与布局','wl-pt-style-grid'])assert.ok(app.includes(item),item);
+});
+
+test('the chosen icon is packaged in four sizes and used on every surface',()=>{
+  const manifest=JSON.parse(fs.readFileSync(path.join(root,'manifest.json'),'utf8'));
+  assert.deepEqual(manifest.action.default_icon,manifest.icons);
+  for(const size of [16,32,48,128]){
+    assert.equal(manifest.icons[size],'icons/folio/'+size+'.png');
+    const png=fs.readFileSync(path.join(root,manifest.icons[size]));
+    assert.equal(png.readUInt32BE(16),size);
+    assert.equal(png.readUInt32BE(20),size);
+  }
+  for(const file of ['app.js','content.js','demo.js','popup.js']){
+    assert.ok(fs.readFileSync(path.join(root,file),'utf8').includes('icons/folio/128.png'),file);
+  }
 });
 
 test('AI translation v2 resolves non-verbal cues locally, deduplicates repeated lines, uses compact indexed JSON, and salvages truncated output', async () => {
@@ -1223,6 +1150,293 @@ test('wlFetchOnlineAudio routes zh Chinese TTS directly to Google translate_tts 
   assert.ok(res.dataUrl.startsWith('data:audio/mpeg;base64,'));
 });
 
+// Exercise the shipped playback module with a controllable media clock and no network or real timers.
+function dubbingFixture({ send, tts, paused = false } = {}) {
+  const calls = [], plays = [], timers = new Map();
+  let id = 0;
+  class Media extends EventTarget {
+    paused = true;
+    currentTime = 0;
+    duration = 4;
+    volume = 0.85;
+    playbackRate = 1;
+    emit(name) { this.dispatchEvent(new Event(name)); }
+    play() {
+      this.paused = false;
+      if (this !== video) plays.push(this.src);
+      this.emit('play');
+      return Promise.resolve();
+    }
+    pause() { this.paused = true; this.emit('pause'); }
+    load() {}
+    removeAttribute() {}
+  }
+  const video = Object.assign(new Media(), { paused, currentTime: 0.1, duration: 200 });
+  const ctx = vm.createContext({
+    Audio: Media, la() {},
+    setTimeout(fn, ms) { timers.set(++id, { fn, ms }); return id; },
+    clearTimeout(key) { timers.delete(key); },
+  });
+  vm.runInContext(['TTS settings schema', 'caption sound annotations', 'Chinese TTS request chunks',
+    'native translation alignment', 'chinese dubbing v1'].map(n => moduleSource('content.js', n)).join('\n'), ctx);
+  const dub = ctx.wlCreateChineseDubber(video, {
+    isExtension: true, seekDebounceMs: 0, jitLeadSec: 0,
+    ttsConfig: { provider: 'volcengine', configured: true, voiceId: 'test', ...tts },
+    sendMessage(m) {
+      calls.push(m);
+      return send ? send(m) : Promise.resolve({ dataUrl: m.text, provider: 'volcengine' });
+    },
+  });
+  const fire = (key) => {
+    const timer = timers.get(key);
+    assert.ok(timer, 'timer should be armed');
+    timers.delete(key);
+    timer.fn();
+  };
+  return { ctx, video, dub, calls, plays, fire, timers };
+}
+
+const flushDub = () => new Promise(resolve => setImmediate(resolve));
+const dubCues = (lines, source = 'native') => lines.map((translation, i) => ({
+  id: 'line-' + i, start: 2 * i, end: 2 * i + 2, translation, wlTranslationSource: source,
+}));
+
+test('Chinese dubbing reads every native phrase despite empty aligned neighbors and never borrows AI text', async () => {
+  const { ctx, video, dub, plays, fire } = dubbingFixture();
+  const lines = ['大家好', '欢迎回来', '现在开讲'];
+  const english = dubCues(Array(6).fill(undefined));
+  const aligned = ctx.Fi(english, lines.map((text, i) => ({ text, start: i * 4, end: i * 4 + 3 })))
+    .map(c => ({ ...c, translation: c.nativeTranslation, aiTranslation: '其他来源。' }));
+  dub.setEnabled(true, english, 0);
+  assert.equal(video.volume, 0.85);
+  for (let i = 0; i < aligned.length; i++) {
+    video.currentTime = 2 * i + 0.05;
+    dub.syncCue(aligned, i);
+    await flushDub();
+    if (i % 2 === 0) {
+      assert.equal(video.volume, 0.14);
+      dub.currentAudio.emit('ended');
+      await flushDub();
+      fire(dub.volumeRestoreTimer);
+      assert.equal(video.volume, 0.85);
+    }
+  }
+  assert.deepEqual(plays, lines);
+  dub.dispose();
+});
+
+test('Chinese dubbing bounds AI waits, cancels pending work and preserves every character across long ASR runs', async () => {
+  const { ctx, dub, calls, timers, fire } = dubbingFixture();
+  const waiting = dubCues(['这是开头，', undefined, '新的内容。'], 'ai');
+  waiting[1].nativeTranslation = '旧译文';
+  dub.setEnabled(true, waiting, 0);
+  assert.equal(calls.length, 0);
+  const timer = dub.translationTimer;
+  dub.syncCue(waiting.slice(), 0);
+  assert.equal(dub.translationTimer, timer, 'unrelated UI refreshes must not extend the deadline');
+  fire(timer);
+  await flushDub();
+  assert.equal(calls[0].text, '这是开头，');
+  dub.setEnabled(false);
+  dub.setEnabled(true, waiting, 0);
+  dub.dispose();
+  assert.equal(timers.size, 0);
+
+  const long = dubCues(Array.from({ length: 24 }, (_, i) => '这是第' + i + '条字幕'));
+  const text = [];
+  for (let i = 0; i < long.length;) {
+    const block = ctx.wlBuildDubBlock(long, i);
+    assert.ok(block.end - block.start <= 14 && block.endIdx >= i);
+    text.push(block.text);
+    i = block.endIdx + 1;
+  }
+  assert.equal(text.join(''), long.map(c => c.translation).join(''));
+});
+
+test('Chinese dubbing defers pending audio during pause or buffering and resumes exactly once', async () => {
+  for (const event of ['pause', 'waiting', 'stalled']) {
+    let resolve;
+    const { dub, video, plays, calls, timers } = dubbingFixture({ send: () => new Promise(r => { resolve = r; }) });
+    dub.setEnabled(true, dubCues(['测试。']), 0);
+    video.readyState = 2;
+    if (event === 'pause') video.pause();
+    else video.emit(event);
+    resolve({ dataUrl: event });
+    await flushDub();
+    assert.deepEqual(plays, []);
+    if (event === 'pause') await video.play();
+    video.emit('playing');
+    await flushDub();
+    assert.deepEqual(plays, [event]);
+    const audio = dub.currentAudio;
+    video.emit('waiting');
+    assert.equal(audio.paused, true);
+    video.emit('playing');
+    assert.equal(audio.paused, false);
+    assert.equal(dub.currentAudio, audio);
+    assert.equal(calls.length, 1);
+    dub.dispose();
+    assert.equal(timers.size, 0);
+  }
+});
+
+test('Chinese dubbing respects a muted original track and a paused video when first enabled', async () => {
+  const { dub, video, calls, timers } = dubbingFixture({ paused: true, tts: { duckVolume: 0 } });
+  dub.setEnabled(true, dubCues(['开场。']), 0);
+  assert.equal(calls.length, 0);
+  assert.equal(video.volume, 0);
+  await video.play();
+  await flushDub();
+  dub.currentAudio.emit('ended');
+  await flushDub();
+  assert.equal(dub.volumeRestoreTimer, null);
+  assert.equal(video.volume, 0);
+  dub.dispose();
+  assert.equal(video.volume, 0.85);
+  assert.equal(timers.size, 0);
+});
+
+test('Chinese dubbing ends the old item when the browser refuses to resume it', async () => {
+  const { dub, video, plays } = dubbingFixture();
+  const cues = dubCues(['第一段。', '第二段。']);
+  dub.setEnabled(true, cues, 0);
+  await flushDub();
+  video.pause();
+  dub.currentAudio.play = () => Promise.reject(new Error('resume failed'));
+  await video.play();
+  await flushDub();
+  assert.equal(dub.currentAudio, null);
+  video.currentTime = 2.1;
+  dub.syncCue(cues, 1);
+  await flushDub();
+  assert.deepEqual(plays, ['第一段。', '第二段。']);
+  dub.dispose();
+});
+
+test('Chinese dubbing adjusts the next prefetch to recent latency while retaining a single group', async () => {
+  const { dub, video, calls, timers } = dubbingFixture();
+  dub.jitLeadSec = null;
+  const cues = dubCues(['第一句。', '第二句。', '第三句。']);
+  cues[1].start = 8;
+  cues[1].end = 10;
+  cues[2].start = 16;
+  cues[2].end = 18;
+  dub.setEnabled(true, cues, 0);
+  await flushDub();
+  assert.equal(calls.length, 1);
+  assert.ok(timers.get(dub.jitPrefetchTimer).ms > 4000);
+  dub.prepareLatencySec = 5;
+  video.emit('ratechange');
+  video.emit('timeupdate');
+  await flushDub();
+  assert.deepEqual(calls.map(m => m.text), ['第一句。', '第二句。']);
+  dub.dispose();
+});
+
+test('Chinese dubbing starts with one complete sentence and skips expired audio only outside hold mode', async () => {
+  for (const syncMode of ['smart', 'fit', 'hold']) {
+    const pending = [];
+    const { dub, video, plays, calls } = dubbingFixture({
+      tts: { syncMode }, send: () => new Promise(r => pending.push(r)),
+    });
+    const cues = dubCues(['开场。', '第二句。', '第三句。', '当前画面。', '下一句。']);
+    dub.setEnabled(true, cues, 0);
+    assert.equal(calls[0].text, '开场。');
+    video.currentTime = 7.15;
+    dub.syncCue(cues, 3);
+    pending.shift()({ dataUrl: 'old' });
+    await flushDub();
+    if (syncMode === 'hold') {
+      assert.deepEqual(plays, ['old']);
+      assert.equal(video.paused, true);
+    } else {
+      assert.equal(video.paused, false);
+      assert.deepEqual(plays, []);
+      assert.equal(calls[1].text, '当前画面。下一句。');
+      pending.shift()({ dataUrl: 'current' });
+      await flushDub();
+      assert.deepEqual(plays, ['current']);
+    }
+    dub.dispose();
+  }
+});
+
+test('Chinese dubbing reuses outstanding requests on A-B-A seeks and drops obsolete replies', async () => {
+  const pending = [];
+  const { dub, video, calls, plays } = dubbingFixture({ send: () => new Promise(r => pending.push(r)) });
+  const cues = dubCues(['甲。', '乙。', '丙。', '丁。']);
+  dub.setEnabled(true, cues, 0);
+  for (const i of [1, 2, 0]) {
+    video.seeking = true;
+    video.emit('seeking');
+    video.currentTime = cues[i].start + 0.1;
+    dub.syncCue(cues, i);
+    video.seeking = false;
+    video.emit('seeked');
+  }
+  assert.deepEqual(calls.map(c => c.text), ['甲。', '乙。', '丙。']);
+  pending[2]({ dataUrl: 'stale' });
+  pending[0]({ dataUrl: 'correct' });
+  pending[1]({ dataUrl: 'stale' });
+  await flushDub();
+  assert.deepEqual(plays, ['correct']);
+  assert.equal(dub.inFlight.size, 0);
+  dub.dispose();
+});
+
+test('Chinese dubbing invalidates changed translations and voice settings while requests are pending', async () => {
+  const pending = [];
+  const { dub, calls, plays } = dubbingFixture({ send: () => new Promise(r => pending.push(r)) });
+  dub.setEnabled(true, dubCues(['第一行，', '旧的后半句。']), 0);
+  dub.syncCue(dubCues(['第一行，', '新的后半句。'], 'ai'), 0);
+  dub.setTtsConfig({ provider: 'volcengine', configured: true, voiceId: 'new' });
+  assert.deepEqual(calls.map(c => c.text), ['第一行，旧的后半句。', '第一行，新的后半句。', '第一行，新的后半句。']);
+  pending[2]({ dataUrl: 'new', provider: 'google', fallbackError: '401' });
+  pending[0]({ dataUrl: 'old' });
+  pending[1]({ dataUrl: 'old' });
+  await flushDub();
+  assert.deepEqual(plays, ['new']);
+  assert.equal(dub.getEngineInfo().engine, 'online');
+  dub.syncCue(dubCues(['第一行，', '再修订。'], 'ai'), 0);
+  assert.equal(calls.at(-1).text, '第一行，再修订。');
+  dub.dispose();
+  pending[3]({ dataUrl: 'obsolete' });
+  await flushDub();
+  assert.deepEqual(plays, ['new']);
+});
+
+test('Chinese dubbing retries Doubao independently of Google and bypasses cooldown for previews and changed credentials', async () => {
+  let time = 0, status = 401, attempts = 0;
+  const ctx = vm.createContext({
+    Date: { now: () => time }, btoa, atob, AbortController, setTimeout, clearTimeout,
+    crypto: require('node:crypto').webcrypto, TextEncoder,
+    fetch: async url => {
+      if (url.includes('volces.com')) {
+        attempts++;
+        return { ok: false, status, text: async () => '' };
+      }
+      return { ok: true, headers: { get: () => 'audio/mpeg' }, arrayBuffer: async () => new Uint8Array(200).buffer };
+    },
+  });
+  vm.runInContext(moduleSource('background.js', 'online audio fetcher'), ctx);
+  const tts = { provider: 'volcengine', apiKey: 'old' };
+  const request = (opts = { sessionId: 'test' }) => ctx.wlFetchOnlineAudio('测试。', 'zh', tts, opts);
+  for (let i = 0; i < 3; i++) assert.equal((await request()).provider, 'google');
+  assert.equal(attempts, 1);
+  await assert.rejects(request({ strict: true }), /401/);
+  assert.equal(attempts, 2);
+  tts.apiKey = 'changed';
+  status = 429;
+  await request();
+  assert.equal(attempts, 3);
+  time += 29000;
+  await request();
+  assert.equal(attempts, 3);
+  time += 2000;
+  await request();
+  assert.equal(attempts, 4);
+});
+
 test('Chinese dubbing groups short cues at sentence boundaries, prefetches one group, and reuses cached audio', async () => {
   for (const [file, sendName] of [['content.js', 'la'], ['demo.js', 'ra']]) {
     const src = fs.readFileSync(path.join(root, file), 'utf8');
@@ -1417,9 +1631,11 @@ test('Chinese dubbing groups short cues at sentence boundaries, prefetches one g
     });
     assert.equal(wlAtDurationLimit.endIdx, 1, 'use the last complete sentence when the nominal duration runs out');
     const wlNoSentenceEnd = wlLongCues.map((cue) => ({ ...cue, translation: '没有标点的片段' }));
-    assert.equal(ctx.wlBuildDubBlock(wlNoSentenceEnd, 0).endIdx, 9, 'play through the end of a short track without punctuation');
+    assert.equal(ctx.wlBuildDubBlock(wlNoSentenceEnd.slice(0, 6), 0).endIdx, 5, 'short tracks without punctuation stay together');
+    assert.equal(ctx.wlBuildDubBlock(wlNoSentenceEnd, 0).endIdx, 5, 'bound a longer unpunctuated run to 14 seconds');
     const wlClauseOnly = wlNoSentenceEnd.map((cue, i) => i === 2 ? { ...cue, translation: '在这里喘口气，' } : cue);
-    assert.equal(ctx.wlBuildDubBlock(wlClauseOnly, 0).endIdx, 9, 'a comma is not a split point');
+    assert.equal(ctx.wlBuildDubBlock(wlClauseOnly.slice(0, 6), 0).endIdx, 5, 'do not split short groups at a comma');
+    assert.equal(ctx.wlBuildDubBlock(wlClauseOnly, 0).endIdx, 2, 'prefer a clause boundary when the run exceeds the limit');
     const longUnpunctuated = wlNoSentenceEnd.map((cue) => ({ ...cue, translation: '没有标点'.repeat(20) }));
     const bounded = ctx.wlBuildDubBlock(longUnpunctuated, 0);
     assert.ok(bounded.endIdx < 9 && bounded.totalChars <= 550, 'unpunctuated tracks stay within a bounded group');
@@ -2569,17 +2785,23 @@ test('audit fixes: master toggle, 60s timeout, Popup v0.3.0/#dubbing, Options pr
   // #3 60s non-reasoning timeout + universal SW keepalive
   assert.ok(bg.includes('const timeoutMs = isReasoning ? 120000 : 60000;'), 'AI client should allow 60s for 40-cue batches');
   assert.ok(bg.includes('chrome.runtime?.getPlatformInfo'), 'AI client should keep MV3 SW alive');
-  // #4 Cold-start anchor=0 and seek recovery from transient error
-  assert.ok(ct.includes('let anchor=f>=0?f:0;') && ct.includes('if(Nr){\n      if(!jumped)return;\n      oo("");'), 'autoTranslate should pre-warm at f=-1 and recover on seek');
+  // #4 Use the real clock between cues. A seek clears the error gate and debounces the new anchor.
+  for (const player of [ct,dm]) {
+    assert.ok(player.includes("wlPlaybackAnchor(list,player.index,time)") &&
+      player.includes('video.addEventListener("seeking",seek)') &&
+      player.includes('session.failed=false;') && player.includes('WL_TR_SEEK_DEBOUNCE'));
+  }
   // #6 Popup version synced + #dubbing shortcut
   assert.ok(!pp.includes('var mh="0.2.0"'), 'popup.js must not hardcode v0.2.0');
   assert.ok(pp.includes('getManifest?.().version') && pp.includes('dd("dubbing")'), 'popup.js should read manifest version and link to #dubbing');
   // #7 Options subtitle preview matches redesigned glass card + feathered scrim veil
-  assert.ok(appCss.includes('.subtitle-preview[data-background=glass] .preview-captions') && appCss.includes('.subtitle-preview[data-background=scrim]::before') && appCss.includes('#f3e3b3'), 'app.css subtitle preview should mirror redesigned glass & scrim');
+  const presets=fs.readFileSync(path.join(root,'src/styles/caption-presets.css'),'utf8').trim();
+  for (const file of [appCss,ct,dm]) assert.ok(file.includes(presets),'preview and both players must use identical caption styles');
+  assert.ok(ap.includes('...wlCaptionVars(t)') && ap.includes('WlCaptionScene'), 'preview should apply the same preferences as playback');
   // #9 SPA title/channel prefers bridge-verified e.source
-  assert.ok(ct.includes('let wlTitle=(e.source.title||document.querySelector'), 'wlLaunchBatch should prefer bridge-verified e.source.title');
+  assert.ok(ct.includes('videoTitle:source.title || document.querySelector'), 'wlLaunchBatch should prefer bridge-verified e.source.title');
   // #10 Localhost model shows connected badge
-  assert.ok(ap.includes('e.model.apiKey||/localhost|127\\.0\\.0\\.1/.test(e.model.baseUrl||"")'), 'app.js model badge should mark localhost endpoints connected');
+  assert.ok(ap.includes('t.model.apiKey||/localhost|127\\.0\\.0\\.1/.test(t.model.baseUrl||"")'), 'app.js model badge should mark localhost endpoints connected');
   // #11 Transcript scroll detaches on pointerDown scrollbar drag, touchMove, and user scroll
   assert.ok(ct.includes('onTouchMove:detachFollow') && ct.includes('onPointerDown:handlePointerDown') && ct.includes('onScroll:handleScroll'), 'transcript panel should detach follow mode on scrollbar drag/touch/scroll');
   // #12 Demo has showCaptions CC toggle & hide button
@@ -2830,10 +3052,84 @@ test('bridge.js exposes YouTube quality switching, multi-audio track switching, 
   assert.equal(descChapters[2].title, 'Economic decline in Appalachia');
 });
 
+test('watch pages embed the panel and controls without resizing YouTube or elevating the UI above dialogs',()=>{
+  const css=fs.readFileSync(path.join(root,'src/styles/player-layout.css'),'utf8');
+  for(const file of ['content.js','demo.js']){
+    const code=fs.readFileSync(path.join(root,file),'utf8');
+    assert.ok(code.includes(css.trim()),file);
+    assert.match(code,/class WlPageLayout/);
+    assert.match(code,/\.createPortal\(w\.createElement/);
+    assert.doesNotMatch(code,/wordlight-panel-open ytd-app|--wordlight-page-width|margin-bottom:78px!important|z-index:\s*21474836/);
+  }
+  assert.match(css,/:host\(\[data-wl-sidebar\]\)\s*\{[^}]*position:sticky/);
+  assert.match(css,/:host\(\[data-wl-inline\]\) \.wl-video-bar\s*\{position:relative/);
+});
+
+test('the player follows reparenting, keeps the same controls and clears the previous watch layout',()=>{
+  const src=fs.readFileSync(path.join(root,'src/player/page-layout.js'),'utf8').replaceAll('{{DOM}}','ReactDOM');
+  const node=()=>{
+    const attrs=new Set(),values=new Map();
+    return {
+      childElementCount:4,style:{setProperty:(k,v)=>values.set(k,v),getPropertyValue:k=>values.get(k),removeProperty:k=>values.delete(k)},
+      setAttribute:key=>attrs.add(key),removeAttribute:key=>attrs.delete(key),hasAttribute:key=>attrs.has(key),
+      toggleAttribute:(key,on)=>on?attrs.add(key):attrs.delete(key),
+      classList:{toggle:(key,on)=>on?attrs.add(key):attrs.delete(key),remove:(...keys)=>keys.forEach(key=>attrs.delete(key))},
+      append(...items){for(const item of items)item.parentNode=this},
+      prepend(item){item.parentNode=this},after(item){item.parentNode=this.parentNode;this.next=item},
+      get nextElementSibling(){return this.next?.parentNode===this.parentNode?this.next:null},
+      remove(){this.parentNode=null},attachShadow:()=>node()
+    };
+  };
+  const html=node(),body=node(),watch=node(),panel=node(),outer=node(),theater=node(),player=node();
+  const document={documentElement:html,body,createElement:node,querySelector:()=>null,addEventListener(){},removeEventListener(){}};
+  const window={innerWidth:1400,scrollX:0,scrollY:0};
+  const Layout=vm.runInNewContext(src+'\nWlPageLayout',{document,window,requestAnimationFrame:()=>1,cancelAnimationFrame(){}});
+  let wide=false;
+  const video={isConnected:true,closest:selector=>({
+    'ytd-watch-flexy,ytd-watch-grid':watch,'#movie_player, .demo-video-wrap':player,
+    '#player-container-outer':wide?null:outer,'#full-bleed-container':wide?theater:null
+  })[selector]};
+  outer.parentNode=node();theater.parentNode=watch;
+  const layout=new Layout(panel,video,'',()=>{});
+  const dock=layout.dock;
+  layout.set(true,390);
+  assert.equal(panel.parentNode,watch);
+  assert.equal(outer.nextElementSibling,dock);
+  assert.ok(watch.hasAttribute('data-wl-columns'));
+  player.getBoundingClientRect=()=>({left:16,top:80-window.scrollY,width:980,height:550});
+  dock.getBoundingClientRect=()=>({left:16,top:630-window.scrollY});
+  video.getBoundingClientRect=()=>({...player.getBoundingClientRect(),top:-470});
+  const {box:before,captionRect:poster}=layout.measure();
+  assert.deepEqual({...poster},player.getBoundingClientRect());
+  video.getBoundingClientRect=()=>({left:36,top:90-window.scrollY,width:940,height:530});
+  assert.deepEqual({...layout.measure().captionRect},video.getBoundingClientRect());
+  window.scrollY=266;
+  assert.deepEqual(layout.measure().box,before);
+  assert.equal(before.top,-550);
+  wide=true;layout.sync();
+  assert.equal(theater.nextElementSibling,dock);
+  assert.ok(dock.hasAttribute('data-wl-inline'));
+  document.fullscreenElement=html;
+  player.getBoundingClientRect=()=>({left:0,top:0,width:1400,height:900});
+  video.getBoundingClientRect=player.getBoundingClientRect;
+  assert.equal(layout.measure().box.width,1010);
+  assert.equal(layout.measure().captionRect.width,1010);
+  assert.equal(dock.parentNode,body);
+  assert.equal(watch.hasAttribute('data-wl-columns'),false);
+  assert.equal(dock.hasAttribute('data-wl-inline'),false);
+  document.fullscreenElement=null;layout.sync();
+  assert.equal(panel.parentNode,watch);
+  assert.equal(dock.parentNode,watch);
+  layout.dispose();
+  assert.equal(watch.hasAttribute('data-wl-columns'),false);
+  assert.equal(dock.parentNode,null);
+  assert.equal(html.style.getPropertyValue('--wordlight-panel-width'),undefined);
+});
+
 test('stability guards: no autoTranslate retry storm, stable transcript memo callbacks, scroll-safe geometry, and batched cache migration', () => {
   for (const file of ['content.js', 'demo.js']) {
     const src = fs.readFileSync(path.join(root, file), 'utf8');
-    assert.ok(src.includes('if(hadError||gotCount===0)return;'), `${file} must stop auto-chaining on error or empty translation batch`);
+    assert.ok(src.includes('if(hadError)return;') && src.includes('result.repairable'), `${file} must distinguish recoverable gaps from hard failures`);
     assert.ok(src.includes('wlTrSkipped'), `${file} must track skipped cues so autoTranslate never loops on untranslatable cues`);
     assert.ok(src.includes('let wlToggleCueLoop=(0,w.useCallback)'), `${file} must memoize onToggleLoop to preserve WlTranscriptRow React.memo`);
     assert.ok(src.includes('sig!==this.lastLayoutSig'), `${file} layout manager must only dispatch resize when layout dimensions actually change`);
@@ -2841,3 +3137,787 @@ test('stability guards: no autoTranslate retry storm, stable transcript memo cal
   const bg = fs.readFileSync(path.join(root, 'background.js'), 'utf8');
   assert.ok(bg.includes('async setMany(') && bg.includes('this.store.setMany(batch)'), 'background.js should batch legacy cache migration into a single storage.set');
 });
+
+// Run the shipped service worker against an isolated store and a strictly local HTTP double.
+function reviewWorker(fakeFetch) {
+  const calls=[], state=new Map(), messages=[], tabs=[], listeners={};
+  const ev=name=>({addListener:fn=>{listeners[name]=fn}});
+  const chrome={
+    runtime:{id:'local-fixture',getURL:p=>'chrome-extension://local-fixture/'+p,
+      getContexts:async()=>tabs,sendMessage:async msg=>{messages.push(msg);return {handled:true}},
+      onMessage:ev('message'),onConnect:ev('connect')},
+    tabs:{create:async({url})=>tabs.push({tabId:71,documentUrl:url}),update:async(id,data)=>({id,windowId:1,...data})},
+    windows:{update:async()=>{}},
+    storage:{onChanged:ev('changed'),local:{
+      setAccessLevel:async()=>{},get:async k=>({[k]:state.get(k)}),
+      set:async map=>Object.entries(map).forEach(([k,v])=>state.set(k,v)),
+      remove:async keys=>[keys].flat().forEach(k=>state.delete(k))
+    }}
+  };
+  const worker=vm.createContext({
+    chrome,crypto:require('node:crypto').webcrypto,URL,TextEncoder,TextDecoder,AbortController,clearInterval,
+    setTimeout:(fn,ms)=>setTimeout(fn,ms<1000?1:ms),clearTimeout,
+    fetch:async(url,opts)=>{
+      const payload=JSON.parse(opts.body);
+      calls.push(payload);
+      if(!fakeFetch)throw Error('unexpected model request');
+      return fakeFetch(payload,calls.length);
+    }
+  });
+  vm.runInContext(fs.readFileSync(path.join(root,'background.js'),'utf8'),worker);
+  state.set('settings',{model:{enabled:true,apiKey:'fixture',model:'test'},tts:{apiKey:'voice-fixture'}});
+  const send=(msg,progress)=>worker.L(msg,worker.B,true,progress);
+  return {worker,send,calls,state,tabs,messages,listeners};
+}
+const reviewJson=content=>Response.json({choices:[{message:{content:JSON.stringify(content)}}]});
+const reviewCue=(text,i=0)=>({text,id:'c'+i,start:2*i,end:2*i+2});
+const reviewRequest=(...texts)=>({type:'ai:translate',videoId:'lesson',track:'source',cues:texts.map(reviewCue)});
+test('settings navigation reuses the open tab without reloading and partial updates preserve secrets and words',async()=>{
+  const {worker,state,tabs,messages,send,calls}=reviewWorker();
+  const words=[{word:'unmodified fixture'}];state.set('words',words);
+  await Promise.all([worker.wlOpenSettingsTab('speed'),worker.wlOpenSettingsTab('fonts')]);
+  assert.equal(tabs.length,1);assert.match(tabs[0].documentUrl,/#speed$/);
+  assert.equal(messages[0].page,'fonts');
+  await send({type:'settings:set',patch:{originalSize:33,translationStyle:'spoken',tts:{waitMs:2500}}});
+  const updated=await send({type:'settings:set',patch:{speed:{baseSpeed:1.75},tts:{duckVolume:0}}});
+  assert.equal(updated.model.apiKey,'fixture');assert.equal(updated.tts.apiKey,'voice-fixture');
+  assert.equal(updated.tts.waitMs,2500);assert.equal(updated.originalSize,33);
+  assert.equal(updated.translationStyle,'spoken');assert.equal(updated.tts.duckVolume,0);
+  assert.equal(state.get('words'),words);assert.equal(calls.length,0);
+});
+
+test('numbering, echoed lines, refusals, brand names and case-sensitive terms are validated before streaming',async()=>{
+  const {send,calls,worker}=reviewWorker((body,n)=>n===1?
+    reviewJson({t:{1:'美国',2:'我们',3:'We learn this.',4:'抱歉，我无法翻译这段内容',5:'OpenAI'}}):
+    reviewJson({t:{0:'我们学这个。',1:'下一句。'}}));
+  const result=await send(reviewRequest('US','us','We learn this.','Another line.','OpenAI'));
+  assert.deepEqual({...result.translations},{c0:'美国',c1:'我们',c2:'我们学这个。',c3:'下一句。',c4:'OpenAI'});
+  assert.deepEqual(Object.values(JSON.parse(calls[1].messages[1].content)),['We learn this.','Another line.']);
+  const groups=['A','B'].map((text,i)=>({text,ids:['c'+i]}));
+  assert.deepEqual({...worker.wlValidatedPatch({t:{1:'错行'}},groups)},{});
+  assert.deepEqual({...worker.wlValidatedPatch({t:{1:'第一',2:'第二'}},groups,true)},{});
+  assert.equal(worker.wlTranslationOK('How are you?','How are you?'),false);
+  assert.equal(worker.wlTranslationOK('Hello','I cannot translate this.'),false);
+});
+
+test('a disconnected SSE response delivers completed rows early and retries only unfinished rows',async()=>{
+  const events=[];
+  const {send,calls}=reviewWorker((body,n)=>{
+    if(n===2)return reviewJson({t:{0:'第二行。'}});
+    const delta='{"t":{"0":"第一行。","1":"未完';
+    let i=0;
+    return {ok:true,headers:new Headers({'content-type':'text/event-stream'}),body:{getReader:()=>({
+      read:async()=>{
+        if(i++){events.push('disconnect');throw Error('offline')}
+        return {done:false,value:new TextEncoder().encode('data: '+JSON.stringify({choices:[{delta:{content:delta}}]})+'\n\n')};
+      },releaseLock(){}
+    })}};
+  });
+  const req=reviewRequest('First line.','Second line.');
+  const result=await send(req,p=>events.push(Object.values(p.translations)[0]));
+  assert.equal(calls.length,2);assert.ok(calls[0].stream);
+  assert.deepEqual(events,['第一行。','disconnect','第二行。']);
+  assert.deepEqual(JSON.parse(calls[1].messages[1].content),{0:'Second line.'});
+  assert.equal(result.missing.length,0);
+  assert.equal((await send({...req,type:'ai:translations:get'})).c0,'第一行。');
+});
+
+test('timeline, changed text, model style and concurrent tracks cannot reuse each other’s translations',async()=>{
+  let release;
+  const first=new Promise(resolve=>{release=resolve});
+  const {send,calls}=reviewWorker((body,n)=>n===1?first:reviewJson({t:{0:'新译文'}}));
+  const req=reviewRequest('The first meaning.');
+  const old=send(req);
+  while(!calls.length)await flushDub();
+  const next={...reviewRequest('The next meaning.'),track:'new'};
+  const current=await send(next);
+  release(reviewJson({t:{0:'旧译文'}}));
+  assert.equal((await old).translations.c0,'旧译文');assert.equal(current.translations.c0,'新译文');
+  const get=patch=>send({...next,type:'ai:translations:get',...patch});
+  assert.equal((await get()).c0,'新译文');
+  assert.equal((await get({cues:req.cues})).c0,undefined);
+  assert.equal((await get({cues:[{...next.cues[0],end:3}]})).c0,undefined);
+  await send({type:'settings:set',patch:{translationStyle:'literal'}});
+  assert.equal((await get()).c0,undefined);
+});
+
+test('chapter context stays local and the selected translation style gets neighboring lines, course terms and durations',async()=>{
+  const {send,calls}=reviewWorker(()=>reviewJson({s:'本章节介绍分级。inclusion=包裹体',t:{0:'第一部分'}}));
+  await send({type:'settings:set',patch:{translationStyle:'spoken'}});
+  await send({...reviewRequest('First part'),chapter:'开场',nextStart:2,terms:'clarity=净度',neighbors:'前文 and a / 下文 together'});
+  const prompt=calls[0].messages[0].content;
+  for(const term of ['口语解说','开场','clarity=净度','together','2.0','数字、单位','完整句子'])assert.ok(prompt.includes(term));
+  await send({...reviewRequest(),chapter:'新章节',cues:[reviewCue('Different subject',1)]});
+  assert.ok(!calls[1].messages[0].content.includes('本章节介绍分级'));
+});
+
+
+test('batch boundaries respect a finished sentence and withhold the next sentence from the model',()=>{
+  for(const file of ['content.js','demo.js']){
+    const ctx=vm.createContext({Set});
+    vm.runInContext(moduleSource(file,'playback translation scheduler v2'),ctx);
+    const lines=['Look here.','He asked, “Why?”','The last word is','blue.','Keep this separate.'].map(reviewCue);
+    const first=ctx.wlPickPriorityBatch(lines,0,new Set(),{maxCues:3});
+    assert.deepEqual(Array.from(first,c=>c.id),['c0','c1']);
+    const batch=ctx.wlBatchWindow(lines,first,0,0,Infinity);
+    assert.equal(batch.neighbors,'');
+    assert.equal(batch.rows[1].sentenceEnd,true);
+    const next=ctx.wlBatchWindow(lines,lines.slice(2,4),2,0,Infinity);
+    assert.equal(next.neighbors,'');
+    assert.equal(next.prevContext.length,0);
+    assert.equal(next.rows[0].sentenceEnd,false);
+    assert.equal(ctx.wlSentenceStop('Ask Dr.'),false);
+    assert.equal(ctx.wlSentenceStop('Price: 3.14'),false);
+    assert.equal(ctx.wlSentenceStop('完成。'),true);
+    const long=['This is','a long','example. Unrelated sentence.'].map(reviewCue);
+    const two=ctx.wlPickPriorityBatch(long,0,new Set(),{maxCues:2});
+    assert.equal(two.length,2);
+    assert.equal(ctx.wlBatchWindow(long,two,0,0,Infinity).neighbors,'下句续文 example.');
+    assert.equal(ctx.wlBatchWindow(long,two,0,0,4).neighbors,'');
+    long[2].start+=2;
+    assert.equal(ctx.wlBatchWindow(long,two,0,0,Infinity).neighbors,'');
+  }
+});
+
+test('a merged translation is held back from streaming and cache, then split by cue ID',async()=>{
+  const {worker,calls,send}=reviewWorker((body,n)=>n===1?
+    new Response('data: '+JSON.stringify({choices:[{delta:{content:'{"t":{"0":"第一句。第二句。","2":"第三句。"}}'}}]})+'\n\n',
+      {headers:{'content-type':'text/event-stream'}}):reviewJson({t:{0:'第一句。',1:'第二句。'}}));
+  const req=reviewRequest('First.','Second.','Third.');
+  req.cues.forEach(c=>c.sentenceEnd=true);
+  const progress=[];
+  const result=await send(req,p=>progress.push(...Object.values(p.translations)));
+  assert.deepEqual({...result.translations},{c0:'第一句。',c1:'第二句。',c2:'第三句。'});
+  assert.ok(!progress.includes('第一句。第二句。'));
+  assert.deepEqual(JSON.parse(calls[1].messages[1].content),{0:'First.',1:'Second.'});
+  assert.match(calls[0].messages[0].content,/必须断开.*0,1/);
+  assert.equal((await send({...req,type:'ai:translations:get'})).c0,'第一句。');
+  assert.equal(worker.wlTranslationOK('OpenAI.','OpenAI。'),true);
+  assert.equal(worker.wlTranslationOK('GPT-4.','GPT-4.'),true);
+  assert.equal(worker.wlTranslationOK('Hello.','Hello.'),false);
+  assert.equal(worker.wlTranslationOK('How are you?','How are you?'),false);
+});
+
+// Drive the shipped hook and service worker with an in-memory timeline and fake model.
+async function runTranslationSession({total,seed=0,holes=[],model,auto=false}){
+  const {send,calls}=reviewWorker(model);
+  const cues={current:Array.from({length:total},(_,i)=>reviewCue('Line '+i+'.',i))};
+  const cached=Object.fromEntries(cues.current.slice(0,seed).filter((_,i)=>!holes.includes(i)).map(c=>[c.id,'缓存']));
+  const events={},errors=[],toasts=[],requests=[],jobs=new Set(),timers=[];
+  const noop=()=>{};
+  const ctx=vm.createContext({
+    w:{useRef:current=>({current}),useState:v=>[v,noop],useEffect:fn=>fn(),useLayoutEffect:fn=>fn()},
+    window:{addEventListener:noop,confirm:()=>true},wlFindChapterAtTime:noop,
+    setTimeout:fn=>timers.push(fn),clearTimeout:noop,
+    wlPlayerRequest:(req,send,progress)=>{
+      requests.push(req);
+      const job=send(req,progress);
+      jobs.add(job);
+      job.then(()=>jobs.delete(job),()=>jobs.delete(job));
+      return job;
+    }
+  });
+  vm.runInContext(moduleSource('content.js','playback translation scheduler v2')+'\n'+
+    moduleSource('content.js','player translation session'),ctx);
+  const video={addEventListener:(key,fn)=>events[key]=fn,currentTime:0,paused:false,playbackRate:1};
+  const tr=ctx.wlUseTranslation({
+    source:{id:'movie',title:'test',channel:'fixture'},player:{video,index:0},cues,setCues:noop,ready:true,
+    settings:{translationSource:'ai',translationStyle:'natural',enabled:true,model:{enabled:true,configured:true,autoTranslate:auto}},
+    track:'main',modelKey:'model',dubber:{current:null},send:(req,progress)=>
+      req.type==='ai:translations:get'?Promise.resolve(cached):send(req,progress),
+    toast:t=>toasts.push(t),setBusy:noop,setProgress:noop,setError:t=>errors.push(t)
+  });
+  const drain=async()=>{
+    for(let i=0;i<100;i++){
+      await new Promise(resolve=>setImmediate(resolve));
+      if(jobs.size)await Promise.all([...jobs]);
+      if(timers.length)timers.shift()();
+      else if(!jobs.size)return;
+    }
+    assert.fail('translation scheduler did not become idle');
+  };
+  await drain();
+  return {cues,errors,toasts,requests,calls,events,video,run:tr.run,drain};
+}
+function translateLines(body,accept){
+  return reviewJson({t:Object.fromEntries(Object.entries(JSON.parse(body.messages[1].content))
+    .filter(([,text])=>accept(text)).map(([id,text])=>[id,'译文 '+text]))});
+}
+
+test('two dropped lines at 155/883 receive one isolated fallback each while the rest of the video continues',async()=>{
+  const seen=new Map();
+  const app=await runTranslationSession({total:883,seed:117,model:body=>translateLines(body,text=>{
+    seen.set(text,(seen.get(text)||0)+1);
+    return !['Line 141.','Line 148.'].includes(text)||seen.get(text)===3;
+  })});
+  app.run('whole');
+  await app.drain();
+  assert.equal(app.cues.current.filter(c=>c.aiTranslation).length,883);
+  assert.equal(app.errors.filter(Boolean).length,0);
+  assert.deepEqual(app.toasts,['整段视频已译完']);
+  assert.deepEqual(app.requests.filter(r=>r.singleRepair).map(r=>r.cues[0].id),['c141','c148']);
+  assert.equal(app.requests[1].cues[0].id,'c157');
+  assert.ok(!app.calls[0].messages[0].content.includes('Line 157.'));
+  assert.equal(seen.get('Line 142.'),1);
+  assert.equal(seen.get('Line 141.'),3);
+  assert.equal(seen.get('Line 148.'),3);
+  assert.equal(seen.size,883-117);
+});
+
+test('persistent gaps stop after three attempts, cannot claim completion and remain reachable far from playback',async()=>{
+  let allow=false;
+  const app=await runTranslationSession({total:173,seed:117,auto:true,
+    model:body=>translateLines(body,text=>allow || text!=='Line 141.')});
+  app.run('whole');
+  await app.drain();
+  const attempts=()=>app.calls.filter(call=>call.messages[1].content.includes('Line 141.')).length;
+  assert.equal(attempts(),3);
+  assert.equal(app.toasts.length,0);
+  assert.match(app.errors.at(-1),/1 句未译/);
+  assert.equal(app.cues.current.filter(c=>c.aiTranslation).length,172);
+  for(let i=0;i<15;i++)app.events.playing();
+  await app.drain();
+  assert.equal(attempts(),3);
+  allow=true;
+  app.run('repair');
+  await app.drain();
+  assert.equal(attempts(),4);
+  assert.equal(app.cues.current[141].aiTranslation,'译文 Line 141.');
+  assert.equal(app.errors.at(-1),'');
+});
+
+test('manual repair can find an internal gap in reloaded captions outside the lookahead window',async()=>{
+  const app=await runTranslationSession({total:245,seed:200,holes:[142],
+    model:body=>translateLines(body,()=>true)});
+  app.run('repair');
+  await app.drain();
+  assert.equal(app.cues.current[142].aiTranslation,'译文 Line 142.');
+  assert.equal(app.calls.length,1);
+  assert.equal(app.cues.current[200].aiTranslation,undefined);
+});
+
+test('real API failures stop the queue and never trigger per-line repairs',async()=>{
+  const app=await runTranslationSession({total:60,auto:true,model:()=>new Response('',{status:401})});
+  app.run('whole');
+  await app.drain();
+  for(let i=0;i<10;i++)app.events.playing();
+  await app.drain();
+  assert.equal(app.calls.length,1);
+  assert.match(app.errors.at(-1),/API Key/);
+  assert.equal(app.toasts.length,0);
+});
+
+
+test('only suspicious old folded pairs need a new translation, preserving valid cached sentences',()=>{
+  const {worker}=reviewWorker();
+  const cues=['Hello.','Next.','This is fine.','Stay curious. Keep growing.','More.'].map(reviewCue);
+  const cache={
+    c0:{...cues[0],translation:'你好。下一句。'},
+    c2:{...cues[2],translation:'保留这一句。'},
+    c3:{...cues[3],translation:'保持好奇。不断成长。'}
+  };
+  assert.deepEqual({...worker.wlReadCueCache(cues,cache)},{c2:'保留这一句。',c3:'保持好奇。不断成长。'});
+  cache.c1={...cues[1],translation:'下一句。'};
+  assert.equal(worker.wlReadCueCache(cues,cache).c0,undefined);
+  cache.c1.translation='新的内容。';
+  assert.equal(worker.wlReadCueCache(cues,cache).c0,'你好。下一句。');
+  cache.c0.segmented=true;
+  delete cache.c1;
+  assert.equal(worker.wlReadCueCache(cues,cache).c0,'你好。下一句。');
+});
+
+test('unexpected extra sentence at the end of a batch is rechecked in isolation',async()=>{
+  const {send,calls}=reviewWorker((body,n)=>reviewJson(n===1?
+    {t:{0:'开始。',1:'结束。下一段开始。'}}:{t:{0:'结束。'}}));
+  const req=reviewRequest('Start.','End.');
+  req.cues[1].sentenceEnd=true;
+  const result=await send(req);
+  assert.equal(result.translations.c1,'结束。');
+  assert.deepEqual(JSON.parse(calls[1].messages[1].content),{0:'End.'});
+});
+
+test('automatic playback fills gaps without escalating into full translation or spending on unrelated cues',async()=>{
+  let attempts=0;
+  const app=await runTranslationSession({total:883,seed:133,auto:true,model:body=>translateLines(body,
+    text=>text!=='Line 141.'||++attempts===3)});
+  app.video.currentTime=256;
+  app.events.playing();
+  await app.drain();
+  assert.equal(app.cues.current.filter(c=>c.aiTranslation).length,157);
+  assert.equal(app.cues.current[141].aiTranslation,'译文 Line 141.');
+  assert.equal(app.cues.current[157].aiTranslation,undefined);
+  assert.deepEqual(app.calls.map(c=>Object.keys(JSON.parse(c.messages[1].content)).length),[24,1,1]);
+  assert.equal(app.errors.filter(Boolean).length,0);
+});
+
+test('a malformed batch is bounded and no extra repairs launch after a manual stop',async()=>{
+  const ambiguous=await runTranslationSession({total:45,seed:5,model:body=>translateLines(body,text=>text==='Line 6.')});
+  ambiguous.run('whole');
+  await ambiguous.drain();
+  assert.equal(ambiguous.calls.length,2);
+  assert.equal(ambiguous.requests.filter(r=>r.singleRepair).length,0);
+  const app=await runTranslationSession({total:45,seed:5,model:body=>translateLines(body,text=>text==='Line 5.')});
+  app.run('whole');
+  await app.drain();
+  assert.equal(app.requests.filter(r=>r.singleRepair).length,4);
+  assert.equal(app.calls.length,6);
+  assert.match(app.errors.at(-1),/39 句未译/);
+  const stopped=await runTranslationSession({total:105,seed:5,model:body=>translateLines(body,text=>text!=='Line 6.')});
+  stopped.run('whole');
+  stopped.run('whole');
+  await stopped.drain();
+  assert.equal(stopped.requests.length,1);
+  assert.equal(stopped.cues.current[5].aiTranslation,'译文 Line 5.');
+  assert.ok(stopped.toasts.at(-1).includes('已停止'));
+});
+
+test('between-cue anchors, actual playback seconds and earlier missing lines across the full timeline',()=>{
+  const ctx=vm.createContext({Set});
+  vm.runInContext(moduleSource('content.js','playback translation scheduler v2'),ctx);
+  const list=Array.from({length:200},(_,i)=>({...reviewCue('Line '+i,i),end:i*2+1,aiTranslation:i===1||i>=165?'':'有译文'}));
+  assert.equal(ctx.wlPlaybackAnchor(list,-1,299.5),150);
+  assert.equal(ctx.wlPlaybackAnchor(list,-1,320.3),160);
+  const pending=new Set(['c165','c166']);
+  assert.equal(ctx.wlPlayableSeconds(list,150,300,1),29);
+  assert.equal(ctx.wlPlayableSeconds(list,150,300,2),14.5);
+  const opts={autoTranslate:true,time:300};
+  assert.equal(ctx.wlPlanNextTranslationBatch(list,150,pending,{...opts,speed:1}),null);
+  assert.equal(ctx.wlPlanNextTranslationBatch(list,150,pending,{...opts,speed:2}).batch[0].id,'c167');
+  assert.equal(ctx.wlEarlierGap(list,150,pending).batch[0].id,'c1');
+  const version=ctx.wlTrackVersion(list);
+  list[51].end+=0.1;assert.notEqual(ctx.wlTrackVersion(list),version);
+});
+
+test('native four-second phrase spanning two English cues keeps its actual timing and is spoken only once', async()=>{
+  const {ctx,dub,video,calls}=dubbingFixture({tts:{syncMode:'hold'}});
+  const rows=ctx.Fi(dubCues(['','']),[{text:'保持原来的完整四秒。',start:0,end:4}])
+    .map(c=>({...c,translation:c.nativeTranslation}));
+  const block=ctx.wlBuildDubBlock(rows,0);
+  assert.equal(block.end,4);assert.equal(block.cueOffsets[0].end,4);
+  assert.equal(ctx.wlBuildDubBlock(rows,0,{singleCue:true}).end,2);
+  dub.setEnabled(true,rows,0);await flushDub();
+  video.currentTime=2.1;dub.syncCue(rows,1);
+  assert.equal(video.paused,false);assert.equal(calls.length,1);
+  dub.dispose();
+});
+
+test('optional hold waits only on pending AI, releases on completion and has a bounded skip',async()=>{
+  for(const completes of [true,false]){
+    const {dub,video,fire,timers,calls}=dubbingFixture({tts:{syncMode:'hold',waitMs:2400}});
+    const rows=dubCues([undefined],'ai');
+    dub.awaitingAI=()=>true;
+    dub.setEnabled(true,rows,0);
+    assert.equal(video.paused,true);
+    assert.equal(timers.get(dub.translationTimer).ms,2400);
+    if(completes)dub.syncCue(dubCues(['及时到达。'],'ai'),0);
+    else {fire(dub.translationTimer);dub.syncCue(rows,0)}
+    await flushDub();
+    assert.equal(video.paused,false);assert.equal(calls.length,completes?1:0);
+    dub.dispose();assert.equal(timers.size,0);
+  }
+});
+
+test('zero-wait mode and a manual pause never cause an unsolicited video resume',()=>{
+  const {dub,video}=dubbingFixture({tts:{syncMode:'hold',waitMs:0}});
+  dub.awaitingAI=()=>true;
+  dub.setEnabled(true,dubCues([undefined],'ai'),0);
+  assert.equal(video.paused,false);assert.equal(dub.translationTimer,null);
+  video.pause();dub.dispose();assert.equal(video.paused,true);
+});
+
+test('uncertain partial one-based results never reach playback, each uncertain line is retried in isolation',async()=>{
+  const {send,calls}=reviewWorker((body,n)=>reviewJson({t:n===1?{1:'无法判断序号'}:{0:n===2?'第一句':'第二句'}}));
+  const progress=[];
+  const result=await send(reviewRequest('First line','Second line'),msg=>progress.push(...Object.values(msg.translations)));
+  assert.deepEqual(progress,['第一句','第二句']);
+  assert.deepEqual(calls.map(c=>Object.keys(JSON.parse(c.messages[1].content)).length),[2,1,1]);
+  assert.deepEqual({...result.translations},{c0:'第一句',c1:'第二句'});
+});
+
+test('the original track fades smoothly and disabling midway always restores the initial volume',()=>{
+  const {ctx,dub,video}=dubbingFixture();
+  const frames=new Map();let seq=0;
+  ctx.document={hidden:false};ctx.performance={now:()=>0};
+  ctx.requestAnimationFrame=fn=>{frames.set(++seq,fn);return seq};
+  ctx.cancelAnimationFrame=id=>frames.delete(id);
+  const step=time=>{const current=[...frames.values()];frames.clear();for(const cb of current)cb(time)};
+  dub.enabled=true;
+  dub.applyDuck();
+  step(50);
+  assert.ok(video.volume<.85&&video.volume>.14);
+  step(120);assert.equal(video.volume,.14);
+  dub.restoreVolume();step(60);
+  assert.ok(video.volume>.14&&video.volume<.85);
+  dub.dispose();assert.equal(video.volume,.85);assert.equal(frames.size,0);
+});
+
+test('the progressive speech path emits each packet and still builds a single reusable replay file',async()=>{
+  const parts=[],packets=[Buffer.alloc(128,1),Buffer.alloc(128,2)];
+  const context=vm.createContext({
+    atob,btoa,TextDecoder,TextEncoder,AbortController,setTimeout,clearTimeout,
+    fetch:async()=>new Response(packets.map(p=>JSON.stringify({event:"audio",audio:p.toString("base64")})).join("\n"))
+  });
+  vm.runInContext(moduleSource('background.js','online audio fetcher'),context);
+  const output=await context.wlFetchDoubao3Audio('模拟内容',{apiKey:'fixture',voiceId:'test'},{onAudio:part=>parts.push(part)});
+  assert.deepEqual(parts,packets.map(p=>p.toString("base64")));
+  assert.equal(output.dataUrl,'data:audio/mpeg;base64,'+Buffer.concat(packets).toString("base64"));
+});
+
+test('both light and dark modes share their colors and keep readable text on tinted backgrounds', () => {
+  const palettes = JSON.parse(fs.readFileSync(path.join(root,'src/shared/palettes.json'),'utf8'));
+  const surfaces = [['app.css','app'],['popup.css','pop'],['demo.css','dm'],['content.js','wl'],['demo.js','wl']]
+    .map(([file,prefix]) => ({file,prefix,source:fs.readFileSync(path.join(root,file),'utf8')}));
+  const luminance = hex => {
+    const [r,g,b] = hex.match(/../g).map(part => parseInt(part,16)/255)
+      .map(c => c <= .04045 ? c/12.92 : ((c+.055)/1.055)**2.4);
+    return .2126*r + .7152*g + .0722*b + .05;
+  };
+  const contrast = (a,b) => Math.max(luminance(a)/luminance(b),luminance(b)/luminance(a));
+  assert.deepEqual(Object.keys(palettes),['cobalt']);
+  for(const [id,scheme] of Object.entries(palettes)){
+    for(const mode of ['light','dark']){
+      const p=scheme[mode], min=4.5;
+      const fields={...p,'accent-ink':mode==='dark'?'101c25':'ffffff'};
+      for(const [a,b] of [['ink','surface'],['sub','wash'],['muted','bg'],['muted','subtle'],
+        ['accent','surface'],['accent','wash'],['accent','accent-ink']]){
+        assert.ok(contrast(fields[a],fields[b])>=min,[id,mode,a,b].join(' '));
+      }
+      for(const {file,prefix,source} of surfaces){
+        const attr=(key,value)=>['wl','dm'].includes(prefix)?"[data-"+key+"='"+value+"']":"[data-"+key+"="+value+"]";
+        const selector=(prefix==='wl'?'.wordlight-ui':'html')+(mode==='dark'?attr('theme','dark'):'')+attr('palette',id)+' {';
+        const start=source.indexOf(selector);
+        assert.ok(start>=0,file+' '+selector);
+        const block=source.slice(start,source.indexOf('}',start));
+        for(const [field,color] of Object.entries(fields)){
+          assert.ok(block.includes('--'+prefix+'-'+field+': #'+color+';'),[file,id,mode,field].join(' '));
+        }
+      }
+    }
+  }
+});
+
+test('rapid caption and brightness changes ignore late responses and never fetch the word list again', async () => {
+  const src=fs.readFileSync(path.join(root,'src/player/preferences.js'),'utf8');
+  const calls=[], reads=[], writes=[];
+  let listen, clean, current={}, wordUpdates=0;
+  const w={useRef:()=>({current:null}),useCallback:fn=>fn,useEffect:fn=>{clean=fn()}};
+  const ctx=vm.createContext({w,wlObservePreferences:fn=>{listen=fn;return ()=>{listen=null}}});
+  vm.runInContext(src,ctx);
+  const send=({type})=>{
+    calls.push(type);
+    if(type==='words:list')return Promise.resolve([]);
+    return new Promise(resolve => (type==='settings:get'?reads:writes).push(resolve));
+  };
+  const set=value=>{current=typeof value==='function'?value(current):value};
+  const flush=()=>new Promise(resolve=>setImmediate(resolve));
+  const patch=ctx.wlUsePlayerPreferences(send,set,()=>{wordUpdates++},()=>{},assert.fail);
+  reads.shift()({uiPalette:'cobalt',uiTheme:'light'});await flush();
+  assert.equal(wordUpdates,1);
+  listen(['settings']);
+  patch({originalSize:29});patch({originalSize:35});patch({uiTheme:'dark'});
+  assert.equal(current.originalSize,35);
+  reads.shift()({uiPalette:'cobalt',uiTheme:'light'});
+  listen(['settings']);
+  writes[1]();writes[0]();await flush();
+  assert.equal(current.originalSize,35);
+  assert.equal(current.uiTheme,'dark');
+  assert.equal(reads.length,0);
+  writes[2]();await flush();
+  assert.equal(reads.length,1);
+  reads.shift()({originalSize:35,uiTheme:'dark'});await flush();
+  assert.equal(calls.filter(k=>k==='words:list').length,1);
+  listen(['words']);await flush();
+  assert.equal(wordUpdates,2);
+  assert.equal(reads.length,0);
+  clean();assert.equal(listen,null);
+});
+
+test('word and preference notifications disclose only keys and are independently observed', () => {
+  const src=fs.readFileSync(path.join(root,'src/shared/preference-events.js'),'utf8').replaceAll('{{EXT}}','true');
+  let emit;
+  const received=[],changed={addListener:fn=>{emit=fn},removeListener:()=>{emit=null}};
+  const ctx=vm.createContext({location:{protocol:'chrome-extension:'},chrome:{
+    runtime:{id:'fixture',onMessage:changed},storage:{onChanged:changed}
+  }});
+  vm.runInContext(src,ctx);
+  const stop=ctx.wlObservePreferences(keys=>received.push([...keys]));
+  emit({settings:{newValue:{tts:{apiKey:'private'}}}},'local');
+  emit({words:{}},'local');emit({settings:{},words:{}},'local');
+  emit({settings:{}},'sync');emit({cache:{}},'local');
+  stop();assert.equal(emit,null);
+  ctx.location.protocol='https:';
+  const end=ctx.wlObservePreferences(keys=>received.push([...keys]));
+  const msg={type:'wordlight:changed',changed:['settings']};
+  emit(msg,{id:'other'});emit(msg,{id:'fixture'});
+  assert.deepEqual(received,[['settings'],['words'],['settings','words'],['settings']]);
+  end();assert.equal(emit,null);
+});
+
+test('reading and updating old caption settings keeps colors, sizes, playback and saved words',async()=>{
+  for(const captionBackground of ['glass','scrim','cinema','card',undefined]){
+    const {state,send,calls}=reviewWorker();
+    state.set('words',[{id:'existing'}]);
+    state.set('settings',{backgroundOpacity:41,captionBackground,cinemaTextColor:'#ffe066',
+      cinemaOutlineWidth:4,cinemaOutlineColor:'#102537',translatedSize:20,loop:true});
+    assert.equal((await send({type:'settings:get'})).captionBackground,'cinema');
+    await send({type:'settings:set',patch:{captionBackground:'glass',originalSize:33}});
+    const saved=await send({type:'settings:get'});
+    assert.equal(saved.captionBackground,'cinema');
+    assert.equal(saved.cinemaTextColor,'#ffe066');
+    assert.equal(saved.cinemaOutlineColor,'#102537');
+    assert.equal(saved.cinemaOutlineWidth,4);
+    assert.equal(saved.originalSize,33);
+    assert.equal(saved.translatedSize,20);
+    assert.equal(saved.loop,true);
+    assert.equal(state.get('words')[0].id,'existing');
+    assert.equal(calls.length,0);
+  }
+});
+
+test('the preview and both players share cinema variables and ignore obsolete slider values',()=>{
+  const source=fs.readFileSync(path.join(root,'src/shared/caption-appearance.js'),'utf8').replaceAll('{{REACT}}','React');
+  const ctx=vm.createContext({});
+  vm.runInContext(source,ctx);
+  const settings={captionBackground:'glass',backgroundOpacity:68,scrimOpacity:91,captionRadius:13,captionPadding:5,
+    originalSize:33,translatedSize:16,cinemaOutlineWidth:0,cinemaTextColor:'#ffe066'};
+  const props=ctx.wlCaptionVars(settings);
+  assert.equal(props['--original-size'],'33px');
+  assert.equal(props['--translated-size'],'16px');
+  for(const key of ['--caption-radius','--caption-padding','--glass-opacity','--scrim-opacity'])assert.ok(!(key in props));
+  assert.equal(props['--cinema-outline-width'],'0px');
+  assert.equal(props['--cinema-text'],'#ffe066');
+  for(const [file,binding] of [['content.js','w'],['demo.js','w'],['app.js','va']]){
+    const out=fs.readFileSync(path.join(root,file),'utf8');
+    assert.ok(out.includes(source.replaceAll('React',binding).trim()),file+' must use the same controls');
+  }
+});
+
+function quickSettingsFixture(){
+  const source=fs.readFileSync(path.join(root,'src/player/appearance-menu.js'),'utf8');
+  const saved=[],previews=[],rates=[],timers=new Set();
+  let cleanup,page='captions';
+  const w={
+    createElement:(tag,props,...children)=>({tag,props:props||{},children:children.flat()}),
+    useRef:()=>({current:null}),useState:()=>[page,next=>{page=next}],
+    useCallback:fn=>fn,useEffect:fn=>{cleanup=fn()}
+  };
+  const ctx=vm.createContext({w,WlCaptionRange:'range',
+    setTimeout:fn=>{timers.add(fn);return fn},clearTimeout:fn=>timers.delete(fn)});
+  vm.runInContext(source,ctx);
+  const settings={cinemaTextColor:'#ffffff',cinemaOutlineColor:'#000000',cinemaOutlineWidth:4.5,
+    showCaptions:true,showTranslation:true,speed:{baseSpeed:1,enabled:true},hoverPause:true,uiTheme:'light'};
+  const props={settings,update:patch=>saved.push({...patch}),preview:patch=>previews.push(patch&&{...patch}),
+    menuRef:{current:null},onRate:rate=>rates.push(rate)};
+  const flatten=node=>node?.tag?[node,...node.children.flatMap(flatten)]:[];
+  const find=(tree,label)=>flatten(tree).find(n=>n.props['aria-label']===label||n.children.includes(label))?.props;
+  return {source,menu:()=>ctx.WlQuickAppearance(props),color:()=>ctx.WlQuickCinema(props),find,settings,
+    saved,previews,rates,timers,close:()=>cleanup()};
+}
+
+test('both players expose cinema presets, individual colors, custom preview and a scoped reset',()=>{
+  const {source,color,find,saved,timers,close,previews}=quickSettingsFixture();
+  for(const file of ['content.js','demo.js']){
+    const bundle=fs.readFileSync(path.join(root,file),'utf8');
+    assert.ok(bundle.includes(source.trim())&&bundle.includes('label:"快速设置"'),file);
+  }
+  const panel=color();
+  find(panel,'黄字黑边').onClick();
+  find(panel,'文字颜色 · 浅蓝').onClick();
+  find(panel,'描边颜色 · 靛蓝').onClick();
+  assert.deepEqual(saved,[
+    {cinemaTextColor:'#ffe066',cinemaOutlineColor:'#000000'},
+    {cinemaTextColor:'#bae6fd'},{cinemaOutlineColor:'#1d4ed8'}]);
+  for(const value of ['#fffaff','#fbeaaa','#eeeef0'])find(panel,'自定义文字颜色').onChange({target:{value}});
+  assert.equal(timers.size,1);
+  assert.equal(saved.length,3);
+  assert.deepEqual(previews.at(-1),{cinemaTextColor:'#eeeef0'});
+  find(panel,'自定义文字颜色').onBlur();
+  assert.deepEqual(saved.at(-1),{cinemaTextColor:'#eeeef0'});
+  find(panel,'自定义描边颜色').onChange({target:{value:'#121831'}});
+  close();
+  assert.deepEqual(saved.at(-1),{cinemaOutlineColor:'#121831'});
+  assert.equal(previews.at(-1),null);
+  assert.equal(timers.size,0);
+  find(panel,'恢复默认').onClick();
+  assert.deepEqual(saved.at(-1),{cinemaTextColor:'#ffffff',cinemaOutlineColor:'#000000',cinemaOutlineWidth:3.2});
+});
+
+test('player shortcuts apply distinct caption modes, speed actions and study preferences',()=>{
+  const {find,menu,saved,settings,rates}=quickSettingsFixture();
+  find(menu(),'仅原文').onClick();
+  assert.deepEqual(saved.at(-1),{showCaptions:true,showTranslation:false});
+  find(menu(),'关闭').onClick();
+  assert.deepEqual(saved.at(-1),{showCaptions:false});
+  settings.showCaptions=false;
+  find(menu(),'双语').onClick();
+  assert.deepEqual(saved.at(-1),{showCaptions:true,showTranslation:true});
+  settings.cinemaOutlineWidth=0;
+  find(menu(),'开启描边').onClick();
+  assert.deepEqual(saved.at(-1),{cinemaOutlineWidth:3.2});
+  find(menu(),'播放与显示').onClick();
+  find(menu(),'1.25×').onClick();
+  assert.deepEqual(rates,[1.25]);
+  for(const label of ['句末暂停','单句循环','悬停查词时句末暂停'])find(menu(),label).onClick();
+  assert.deepEqual(saved.slice(-3),[{autoPause:true},{loop:true},{hoverPause:false}]);
+  find(menu(),'页面原生').onClick();
+  assert.deepEqual(saved.at(-1),{bottomControls:false});
+  settings.bottomControls=false;
+  find(menu(),'底置独立').onClick();
+  assert.deepEqual(saved.at(-1),{bottomControls:true});
+  settings.speed.enabled=false;
+  find(menu(),'启用倍速控制').onClick();
+  assert.equal(saved.at(-1).speed.enabled,true);
+  assert.equal(saved.at(-1).speed.baseSpeed,1);
+});
+
+test('caption sliders update the live view during a drag and persist once on release',()=>{
+  const src=fs.readFileSync(path.join(root,'src/shared/caption-appearance.js'),'utf8').replaceAll('{{REACT}}','React');
+  const React={createElement:(tag,props,...children)=>({tag,props,children}),useRef:()=>({current:null}),useEffect:()=>{}};
+  const ctx=vm.createContext({React});
+  vm.runInContext(src,ctx);
+  const saved=[],drafts=[];
+  const view=ctx.WlCaptionRange({value:24,field:'originalSize',label:'原文字号',min:16,max:44,
+    update:p=>saved.push(p.originalSize),preview:p=>drafts.push(p?.originalSize??null)});
+  const handlers=view.children[1].props;
+  handlers.onPointerDown({button:0,isPrimary:true,pointerId:1,currentTarget:{setPointerCapture(){}}});
+  for(const value of [25,27,35])handlers.onChange({target:{value:String(value)}});
+  assert.deepEqual(drafts,[25,27,35]);
+  assert.equal(saved.length,0);
+  handlers.onPointerUp();handlers.onLostPointerCapture();handlers.onBlur();
+  assert.deepEqual(saved,[35]);
+  assert.equal(drafts.at(-1),null);
+  handlers.onChange({target:{value:'36'}});
+  assert.deepEqual(saved,[35,36]);
+});
+
+test('normalizing legacy interface designs keeps the user’s caption and playback settings', async () => {
+  const {state,send,calls}=reviewWorker();
+  state.set('settings',{uiPalette:'hero',uiTheme:'dark',captionBackground:'scrim',scrimOpacity:49,
+    originalSize:32,subtitleBottom:90,speed:{baseSpeed:1.25}});
+  for(const uiPalette of ['hero','vibrant','skeuo','inclusive','cobalt']){
+    if(uiPalette!=='hero')await send({type:'settings:set',patch:{uiPalette}});
+    const saved=await send({type:'settings:get'});
+    assert.equal(saved.uiPalette,'cobalt');
+    assert.equal(saved.uiTheme,'dark');
+    assert.equal(saved.captionBackground,'cinema');
+    assert.equal(saved.originalSize,32);
+    assert.equal(saved.subtitleBottom,90);
+    assert.equal(saved.speed.baseSpeed,1.25);
+  }
+  assert.equal(calls.length,0);
+});
+
+test('sidebar resize preserves the first complete cue without measuring on ordinary playback updates', () => {
+  const source=fs.readFileSync(path.join(root,'src/player/transcript-panel.js'),'utf8');
+  const code=source.slice(source.indexOf('class WlReadingPosition'),source.indexOf('function {{FN}}')).replaceAll('{{REACT_NS}}','React');
+  const Reading=vm.runInNewContext(code+'\nWlReadingPosition',{React:{Component:class {}}});
+  const view=new Reading();
+  let height=60,reads=0;
+  const box={scrollTop:6012,getBoundingClientRect:()=>({top:200})};
+  const children=Array.from({length:600},(_,i)=>({getBoundingClientRect:()=>{
+    reads++;return {top:200+i*height-box.scrollTop};
+  }}));
+  box.querySelector=()=>({children});
+  box.contains=row=>children.includes(row);
+  view.props={scroll:{current:box},sidebarWidth:390,first:'a',guard:{current:0},last:{current:0}};
+  const previous={sidebarWidth:330,first:'a'};
+  assert.equal(view.getSnapshotBeforeUpdate(view.props),null);
+  assert.equal(view.getSnapshotBeforeUpdate({...previous,first:'other'}),null);
+  assert.equal(reads,0);
+  const anchor=view.getSnapshotBeforeUpdate(previous);
+  assert.equal(anchor.row,children[101]);
+  assert.ok(reads<=12);
+  height=83;
+  view.componentDidUpdate(previous,null,anchor);
+  assert.equal(children[101].getBoundingClientRect().top,248);
+  assert.equal(view.props.last.current,box.scrollTop);
+  box.scrollTop=0;
+  assert.equal(view.getSnapshotBeforeUpdate(previous),null);
+});
+
+test('settings search matches labels, multiple terms and the font shortcut', () => {
+  const context=vm.createContext({});
+  vm.runInContext(fs.readFileSync(path.join(root,'src/app/settings-tools.js'),'utf8'),context);
+  const matches=text=>Array.from(context.wlSettingsMatches(text));
+  assert.deepEqual(matches('  '),[]);
+  assert.deepEqual(matches('字幕'),['subtitles','fonts']);
+  assert.deepEqual(matches('字幕 配色'),['fonts']);
+  assert.deepEqual(matches(' 快捷键 '),['playback']);
+  assert.deepEqual(matches('API key 翻译'),['model']);
+  assert.deepEqual(matches('原视频音量'),['dubbing']);
+  assert.deepEqual(matches('没有这项设置'),[]);
+});
+
+test('settings home sends independent caption, speed and original audio patches', () => {
+  const patches=[];
+  const context=vm.createContext({
+    va:{createElement:(tag,props,...children)=>({tag,props,children}),useState:()=>[null,()=>{}]},
+    WlCaptionRange:'range',WlCaptionPreview:'preview',WlNavIcon:'icon'
+  });
+  vm.runInContext(fs.readFileSync(path.join(root,'src/app/settings-tools.js'),'utf8'),context);
+  const settings={speed:{baseSpeed:1.25,autoSpeed:true},tts:{duckVolume:17,voice:'test'},originalSize:25,translatedSize:17};
+  const home=context.WlSettingsHome({settings,pages:[],update:p=>patches.push(JSON.parse(JSON.stringify(p)))});
+  const ranges=home.children.flatMap(function collect(el){
+    return el?.tag==='range'?[el.props]:(el?.children||[]).flatMap(collect);
+  });
+  assert.deepEqual(ranges.map(({value})=>value),[25,17,1.25,17]);
+  for(const {field,value,update,step} of ranges)update({[field]:value+step});
+  assert.deepEqual(patches,[{originalSize:26},{translatedSize:18},{speed:{baseSpeed:1.3}},{tts:{duckVolume:18}}]);
+});
+
+for(const config of configs){
+  test(config.file+' reveals AI replies on one clock and preserves graphemes, cached text and reduced motion',()=>{
+    const {context:ctx}=detailModuleFor(config);
+    let now=1000,id=0,reduce=false;
+    const frames=new Map();
+    Object.assign(ctx,{
+      document:{hidden:false},window:{matchMedia:()=>({matches:reduce})},
+      performance:{now:()=>now},
+      requestAnimationFrame:fn=>{frames.set(++id,fn);return id},
+      cancelAnimationFrame:key=>frames.delete(key)
+    });
+    const tick=ms=>{
+      now+=ms;
+      const pending=Array.from(frames.values());
+      frames.clear();
+      pending.forEach(fn=>fn(now));
+    };
+    const reply={};
+    const mount=(text,revision=1,delay=0)=>{
+      let cleanup;
+      const result={slice:null,close:()=>cleanup?.()};
+      ctx.w={
+        useState:()=>[null,slice=>{result.slice=slice?[...slice]:null}],
+        useLayoutEffect:fn=>{cleanup=fn()}
+      };
+      ctx.WlAnswerText({children:text,reply,revision,delay});
+      return result;
+    };
+    const word='好👩‍💻é。';
+    assert.deepEqual(Array.from(ctx.wlAnswerBreaks(word)),[0,1,6,8,9]);
+    const meaning=mount(word);
+    const role=mount('每一行文字使用同一条时间轴。',1,100);
+    assert.deepEqual(meaning.slice,[0,1]);
+    assert.deepEqual(role.slice,[0,0]);
+    assert.equal(frames.size,1);
+    tick(20);
+    assert.deepEqual(meaning.slice,[1,6]);
+    tick(110);
+    assert.equal(meaning.slice,null);
+    assert.ok(role.slice[1]>0);
+    tick(800);
+    assert.equal(role.slice,null);
+    assert.equal(frames.size,0);
+    assert.equal(mount(word).slice,null,'reopening the same detail must not replay');
+    const next=mount(word,2);
+    assert.deepEqual(next.slice,[0,1]);
+    next.close();
+    assert.equal(frames.size,0,'unmount cancels the last pending frame');
+    reduce=true;
+    assert.equal(mount(word,3).slice,null);
+    reduce=false;
+    ctx.document.hidden=true;
+    assert.equal(mount(word,4).slice,null);
+    assert.equal(frames.size,0);
+  });
+}

@@ -1,0 +1,13 @@
+/* Match the practice page without touching the video or its subtitles. */
+html[data-palette=cobalt] {
+  body,.brand {font-family:-apple-system,system-ui,"PingFang SC",sans-serif}
+  .wordlight-demo-page {
+    background:radial-gradient(ellipse at 0 5%,var(--dm-wash),transparent 51%),
+      linear-gradient(160deg,var(--dm-bg),var(--dm-surface) 45%,var(--dm-wash));
+  }
+  .demo-header {background:transparent;border:none;padding-top:12px}
+  .demo-header>a {border-radius:14px;border:0;box-shadow:0 3px 9px var(--dm-shadow)}
+  .demo-header>span:not(.brand) {background:none}
+  .demo-video-wrap {border-radius:14px;box-shadow:0 10px 34px var(--dm-shadow),0 2px 4px var(--dm-shadow)}
+  .demo-guide>div {border-radius:17px}
+}

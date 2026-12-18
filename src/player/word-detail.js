@@ -361,6 +361,85 @@ function wlParseExchange(entry) {
   return items;
 }
 
+/* One short timeline per reply, independent of player rerenders and dictionary lookups.
+ * Each fragment reserves its full line breaks. No moving caret, letter spacing or color cycle. */
+const wlAnswerTimelines=new WeakMap();
+function wlJoinAnswer(reply,revision,paint){
+  let line=wlAnswerTimelines.get(reply);
+  if(!line||line.revision!==revision){
+    line={revision,started:performance.now(),listeners:new Set(),frame:0};
+    wlAnswerTimelines.set(reply,line);
+  }
+  const draw=now=>{
+    line.frame=0;
+    for(const listener of line.listeners){
+      if(!listener(now-line.started))line.listeners.delete(listener);
+    }
+    if(line.listeners.size)line.frame=requestAnimationFrame(draw);
+  };
+  if(paint(performance.now()-line.started)){
+    line.listeners.add(paint);
+    if(!line.frame)line.frame=requestAnimationFrame(draw);
+  }
+  return ()=>{
+    line.listeners.delete(paint);
+    if(!line.listeners.size&&line.frame){cancelAnimationFrame(line.frame);line.frame=0}
+  };
+}
+let wlGraphemes;
+function wlAnswerBreaks(text){
+  // Index by grapheme, not UTF-16 code unit, including combining marks and emoji.
+  if(typeof Intl.Segmenter!=="function")return [text.length];
+  const boundaries=[0];
+  wlGraphemes??=new Intl.Segmenter(undefined,{granularity:"grapheme"});
+  for(const part of wlGraphemes.segment(text)){
+    boundaries.push(part.index+part.segment.length);
+  }
+  return boundaries;
+}
+function WlAnswerText({children:text,reply,revision,delay=0,marks}){
+  const [slice,show]=w.useState(null);
+  w.useLayoutEffect(()=>{
+    const motion=window.matchMedia("(prefers-reduced-motion: reduce)");
+    if(motion.matches||document.hidden||text.length>1500){show(null);return}
+    const offsets=wlAnswerBreaks(text);
+    const length=offsets.length-1;
+    const duration=Math.min(560,length*19);
+    let last=-1;
+    const stop=wlJoinAnswer(reply,revision,elapsed=>{
+      const time=elapsed-delay;
+      if(time>=duration||!length||motion.matches||document.hidden){
+        show(null);return false;
+      }
+      const n=time<0?0:Math.min(length,1+Math.floor(length*time/duration));
+      if(n!==last){
+        last=n;
+        show([offsets[Math.max(0,n-1)],offsets[n]]);
+      }
+      return true;
+    });
+    return stop;
+  },[text,reply,revision,delay]);
+  // Keep the full string in the accessibility tree and reserve its final line breaks.
+  const run=(part,start)=>{
+    if(!slice||start+part.length<=slice[0])return part;
+    const a=Math.max(0,slice[0]-start),b=Math.max(0,slice[1]-start);
+    return T.jsxs("span",{className:"wl-answer-run",children:[
+      part.slice(0,a),
+      T.jsx("span",{style:{opacity:.55},children:part.slice(a,b)}),
+      T.jsx("span",{style:{opacity:0},children:part.slice(b)})
+    ]},"run-"+start);
+  };
+  if(!marks)return run(text,0);
+  let offset=0;
+  return marks.map((part,i)=>{
+    const start=offset;
+    offset+=part.length;
+    const children=run(part,start);
+    return i%2?T.jsx("mark",{style:slice&&start>=slice[1]?{opacity:0}:undefined,children},i):children;
+  });
+}
+
 function {{FN}}({
   selected,
   cues,
@@ -388,6 +467,9 @@ function {{FN}}({
   const { entry, cue, lemma } = selected;
   const word = selected.word || lemma;
   const lowerWord = word.toLowerCase();
+  const reveal=(text,delay=0,marks)=>analysis&&text
+    ? jsx(WlAnswerText,{reply:analysis,revision:selected.detailRevision,delay,marks,children:text})
+    : text;
   const isPhrase = /\s/.test(word);
 
   const speak = (text) => {
@@ -567,8 +649,9 @@ function {{FN}}({
     );
   };
 
-  const highlightWords = (text, targets) => {
+  const highlightWords = (text, targets, delay) => {
     const pattern = buildWordPattern(targets);
+    if (delay !== undefined) return reveal(text, delay, pattern ? text.split(pattern) : null);
     if (!pattern) return text;
     return text
       .split(pattern)
@@ -710,7 +793,7 @@ function {{FN}}({
             children: [
               label &&
                 jsx("span", { className: "wl-def-pos", children: label }),
-              jsx("span", { className: "wl-def-text", children: def }),
+              jsx("span", { className: "wl-def-text", children: rows===aiDefinitions?reveal(def):def }),
             ],
           },
           idx,
@@ -1048,7 +1131,7 @@ function {{FN}}({
                     displayTranslation &&
                       jsx("p", {
                         className: "wl-sentence-zh",
-                        children: displayTranslation,
+                        children: aiSentenceTranslation ? reveal(displayTranslation) : displayTranslation,
                       }),
                   ],
                 }),
@@ -1065,7 +1148,7 @@ function {{FN}}({
                             }),
                             jsx("strong", {
                               className: "wl-focal-text",
-                              children: meaning,
+                              children: reveal(meaning),
                             }),
                             partOfSpeech &&
                               jsx("span", {
@@ -1085,7 +1168,7 @@ function {{FN}}({
                               jsx("span", {
                                 className: "wl-phrase-chip",
                                 lang: "en",
-                                children: phrase,
+                                children: reveal(phrase,95),
                               }),
                             ],
                           }),
@@ -1097,7 +1180,7 @@ function {{FN}}({
                                 className: "wl-sub-label",
                                 children: "句中作用",
                               }),
-                              jsx("p", { children: roleText }),
+                              jsx("p", { children: reveal(roleText,155) }),
                             ],
                           }),
                         structureText &&
@@ -1108,7 +1191,7 @@ function {{FN}}({
                                 className: "wl-sub-label",
                                 children: "句子结构",
                               }),
-                              jsx("p", { children: structureText }),
+                              jsx("p", { children: reveal(structureText,325) }),
                             ],
                           }),
                       ],
@@ -1123,7 +1206,7 @@ function {{FN}}({
                           jsx("div", { className: "wl-skel wl-skel-sm" }),
                           jsx("p", {
                             className: "wl-muted",
-                            children: "正在解析本句作用、多义例句与写作拓展…",
+                            children: "正在分析语境…",
                           }),
                         ],
                       })
@@ -1200,7 +1283,7 @@ function {{FN}}({
                                     }),
                                   jsx("strong", {
                                     className: "wl-example-sense",
-                                    children: plain(example.meaning),
+                                    children: reveal(plain(example.meaning),160),
                                   }),
                                   isCurrent &&
                                     jsx("span", {
@@ -1223,12 +1306,12 @@ function {{FN}}({
                                 lang: "en",
                                 children: highlightWords(
                                   plain(example.english),
-                                  exampleTargets,
+                                  exampleTargets, 175,
                                 ),
                               }),
                               jsx("p", {
                                 className: "wl-example-zh",
-                                children: plain(example.chinese),
+                                children: reveal(plain(example.chinese),240),
                               }),
                             ],
                           }),
@@ -1331,7 +1414,7 @@ function {{FN}}({
                                   item.meaning &&
                                     jsx("span", {
                                       className: "wl-colloc-meaning",
-                                      children: item.meaning,
+                                      children: reveal(item.meaning,230),
                                     }),
                                 ],
                               },
@@ -1423,17 +1506,17 @@ function {{FN}}({
                           lang: "en",
                           children: highlightWords(
                             writing.english,
-                            exampleTargets,
+                            exampleTargets, 235,
                           ),
                         }),
                         jsx("p", {
                           className: "wl-writing-zh",
-                          children: writing.chinese,
+                          children: reveal(writing.chinese,280),
                         }),
                         writing.note &&
                           jsx("p", {
                             className: "wl-writing-note",
-                            children: writing.note,
+                            children: reveal(writing.note,340),
                           }),
                       ],
                     }),
@@ -1451,7 +1534,7 @@ function {{FN}}({
                         jsx("ul", {
                           className: "wl-exam-list",
                           children: examNotes.map((note, idx) =>
-                            jsx("li", { children: note }, idx),
+                            jsx("li", { children: reveal(note,300) }, idx),
                           ),
                         }),
                       ],

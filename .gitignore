@@ -3,6 +3,7 @@ Thumbs.db
 dist/
 *.zip
 node_modules/
+docs/brand/
 
 # Never commit local secrets or API keys
 .env

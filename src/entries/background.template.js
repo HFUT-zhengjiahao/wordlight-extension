@@ -7,8 +7,32 @@ var g=class extends Error{constructor(r,n=!1){super(r);this.retryable=n}retryabl
 /* @include shared/ai-client.js {"SSE_FN":"J","CALL_FN":"x","URL_FN":"F","ERR_CLS":"g","PARSE_FN":"K","SALVAGE_FN":"U"} */
 /* @include shared/ai-translation.js {"O_FN":"O","X_FN":"x","G_FN":"g"} */
 /* @include shared/ai-context-analysis.js {"FN":"j","X_FN":"x","G_FN":"g"} */
-function C(t,e){let r=new Map,rn=new Map;for(let o of Object.values(e))if(o.translation){r.set(o.text,o.translation);let nt=wlNormTrText(o.text);nt&&!rn.has(nt)&&rn.set(nt,o.translation)}let n={};for(let o of t){let s=e[o.id],i=s?.text===o.text?s.translation:r.get(o.text)||rn.get(wlNormTrText(o.text));i&&(n[o.id]=i)}return n}var T=new Map,v=new Map;function H(t,e){let n=(v.get(t)??Promise.resolve()).catch(()=>{}).then(e);v.set(t,n);let o=()=>{v.get(t)===n&&v.delete(t)};return n.then(o,o),n}function z(t){return Array.isArray(t)&&t.length<=5e4&&t.every(e=>typeof e=="string"&&e.length>0&&e.length<100)}async function R(t){return[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)))].map(e=>e.toString(16).padStart(2,"0")).join("")}async function I(t){return R(JSON.stringify([t.provider,t.baseUrl,t.model,t.temperature,t.reasoningEffort||"none",t.jsonMode]))}
+function C(t,e){return wlReadCueCache(t,e)}var T=new Map,v=new Map;function H(t,e){let n=(v.get(t)??Promise.resolve()).catch(()=>{}).then(e);v.set(t,n);let o=()=>{v.get(t)===n&&v.delete(t)};return n.then(o,o),n}function z(t){return Array.isArray(t)&&t.length<=5e4&&t.every(e=>typeof e=="string"&&e.length>0&&e.length<100)}async function R(t){return[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)))].map(e=>e.toString(16).padStart(2,"0")).join("")}async function I(t){return R(JSON.stringify([t.provider,t.baseUrl,t.model,t.temperature,t.reasoningEffort||"none",t.jsonMode]))}
 /* @include shared/zh-tts-chunks.js */
 /* @include shared/online-audio-fetcher.js */
+/* @include shared/page-translator.js {"AI_CALL_FN":"x"} */
 /* @include shared/broker.js {"FN":"L","SAN_FN":"P","VALID_IDS_FN":"z","AI_CALL_FN":"x","MODEL_HASH_FN":"I","TEXT_HASH_FN":"R","LOOKUP_FN":"C","TR_FN":"O","POOL_VAR":"T","ANALYZE_FN":"j"} */
-var B=new b(new S);chrome.storage.local.setAccessLevel({accessLevel:"TRUSTED_CONTEXTS"});chrome.storage.onChanged.addListener((t,e)=>{e!=="local"||!("settings"in t)&&!("words"in t)||chrome.tabs.query({url:["https://www.youtube.com/*"]}).then(r=>Promise.allSettled(r.filter(n=>n.id!=null).map(n=>chrome.tabs.sendMessage(n.id,{type:"wordlight:changed"})))).catch(()=>{})});chrome.runtime.onMessage.addListener((t,e,r)=>{if(e.id!==chrome.runtime.id)return;let n=!!e.url?.startsWith(chrome.runtime.getURL("")),o=e.url?.startsWith("https://www.youtube.com/");if(!n&&!o){r({ok:!1,error:"\u4E0D\u53D7\u652F\u6301\u7684\u9875\u9762"});return}if(t.type==="app:open"){let s=["library","appearance","model","dubbing","about"].includes(t.page)?t.page:"library";return chrome.tabs.create({url:chrome.runtime.getURL(`app.html#${s}`)}).then(()=>r({ok:!0})),!0}return L(t,B,n).then(s=>r({ok:!0,data:s})).catch(s=>r({ok:!1,error:s instanceof Error?s.message:"\u8BF7\u6C42\u5931\u8D25"})),!0});
+var B=new b(new S);
+/* @include shared/extension-routing.js */
+/* @include shared/update-checker.js */
+const WL_CUR_VERSION = chrome.runtime.getManifest?.().version || "1.0.0";
+const WL_RAW_STORE = new S;
+function wlSilentUpdateCheck(force = false) {
+  return wlCheckForUpdates({ currentVersion: WL_CUR_VERSION, store: WL_RAW_STORE, force }).catch(() => wlGetUpdateState(WL_RAW_STORE, WL_CUR_VERSION));
+}
+chrome.runtime.onInstalled?.addListener(() => { wlSilentUpdateCheck(false); });
+chrome.runtime.onStartup?.addListener(() => { wlSilentUpdateCheck(false); });
+chrome.storage.local.setAccessLevel({accessLevel:"TRUSTED_CONTEXTS"});chrome.storage.onChanged.addListener((t,e)=>{if(e!=="local"||!("settings"in t)&&!("words"in t))return;chrome.tabs.query({url:["https://www.youtube.com/*"]}).then(r=>Promise.allSettled(r.filter(n=>n.id!=null).map(n=>chrome.tabs.sendMessage(n.id,{type:"wordlight:changed",changed:["settings","words"].filter(key=>key in t)})))).catch(()=>{});if("settings"in t){chrome.tabs.query({}).then(r=>Promise.allSettled(r.filter(n=>n.id!=null).map(n=>chrome.tabs.sendMessage(n.id,{type:"wordlight:page-prefs-changed"})))).catch(()=>{})}});chrome.runtime.onMessage.addListener((t,e,r)=>{if(e.id!==chrome.runtime.id)return;let n=!!e.url?.startsWith(chrome.runtime.getURL("")),o=e.url?.startsWith("https://www.youtube.com/"),wOk=n||/^https?:\/\//i.test(e.url||"");if(wOk&&(t.type==="page:prefs:get"||t.type==="page:prefs:set"||t.type==="page:translate")){(async()=>{if(t.type==="page:prefs:get"){let s=await B.settings(),san=P(s);return{pageTranslate:san.pageTranslate,uiTheme:san.uiTheme,uiPalette:san.uiPalette,aiConfigured:!!san.model?.configured&&san.model?.enabled!==!1}}if(t.type==="page:prefs:set"){if(!t.patch||typeof t.patch!=="object")throw new Error("无效的网页翻译设置");let cur=await B.settings(),next=await B.setSettings({pageTranslate:{...cur.pageTranslate,...t.patch}}),san=P(next);return{pageTranslate:san.pageTranslate,uiTheme:san.uiTheme,uiPalette:san.uiPalette,aiConfigured:!!san.model?.configured&&san.model?.enabled!==!1}}let s=await B.settings();const page=new URL(e.url);
+return wlTranslateWebPageBatch(s,{...t,pageScope:page.origin+page.pathname})})().then(s=>r({ok:!0,data:s})).catch(s=>r({ok:!1,error:s instanceof Error?s.message:"网页翻译失败"}));return!0}if(n&&t.type==="page:toggle-active"){chrome.tabs.query({active:!0,currentWindow:!0}).then(async tabs=>{let tab=tabs?.[0];if(!tab?.id||(tab.url&&!/^https?:\/\//i.test(tab.url)))throw new Error("当前页面不支持网页沉浸式翻译");await chrome.tabs.sendMessage(tab.id,{type:"wordlight:page-toggle"});return{ok:!0}}).then(s=>r({ok:!0,data:s})).catch(s=>r({ok:!1,error:s instanceof Error&&/不支持/.test(s.message)?s.message:"请先刷新当前网页后再试"}));return!0}if(!n&&!o){r({ok:!1,error:"\u4E0D\u53D7\u652F\u6301\u7684\u9875\u9762"});return}if(t.type==="app:open"){
+  wlOpenSettingsTab(t.page).then(()=>r({ok:true}),err=>r({ok:false,error:err.message}));
+  return true;
+}if(n&&t.type==="update:status"){
+  wlSilentUpdateCheck(false).then(data=>r({ok:true,data}),err=>r({ok:false,error:err.message}));
+  return true;
+}if(n&&t.type==="update:check"){
+  wlSilentUpdateCheck(true).then(data=>r({ok:true,data}),err=>r({ok:false,error:err.message}));
+  return true;
+}if(n&&t.type==="update:dismiss"){
+  wlDismissUpdate({currentVersion:WL_CUR_VERSION,store:WL_RAW_STORE,version:t.version}).then(data=>r({ok:true,data}),err=>r({ok:false,error:err.message}));
+  return true;
+}return L(t,B,n).then(s=>r({ok:!0,data:s})).catch(s=>r({ok:!1,error:s instanceof Error?s.message:"\u8BF7\u6C42\u5931\u8D25"})),!0});

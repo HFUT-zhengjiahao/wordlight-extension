@@ -24,6 +24,7 @@ const RUNTIME_FILES = [
   "background.js",
   "bridge.js",
   "content.js",
+  "page-translate.js",
   "demo.html",
   "demo.css",
   "demo.js",

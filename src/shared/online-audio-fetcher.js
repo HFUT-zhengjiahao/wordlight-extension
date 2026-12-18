@@ -123,7 +123,9 @@ async function wlFetchDoubao3Audio(cleanText, tts, opts = null) {
 
     if (!res.ok) {
       const errBody = await res.text().catch(() => "");
-      throw new Error(wlExtractDoubao3Error(errBody, res.status));
+      const error = new Error(wlExtractDoubao3Error(errBody, res.status));
+      error.status = res.status;
+      throw error;
     }
 
     const audioChunks = [];
@@ -140,6 +142,7 @@ async function wlFetchDoubao3Audio(cleanText, tts, opts = null) {
       }
       if (pkt?.event === "audio" && typeof pkt.audio === "string" && pkt.audio.length > 0) {
         audioChunks.push(wlBase64ToBytes(pkt.audio));
+        opts?.onAudio?.(pkt.audio);
       } else if (payload.enable_subtitle && pkt?.event === "alignment" && Array.isArray(pkt.words)) {
         for (const word of pkt.words) wordTimes.push(word);
       } else if (pkt?.event === "error") {
@@ -193,6 +196,10 @@ async function wlFetchDoubao3Audio(cleanText, tts, opts = null) {
   }
 }
 
+// Service-worker memory only. Keep Doubao failures independent of successful Google playback.
+// A settings preview always tests the supplied credentials, even during a cooldown.
+let wlDoubaoBackoff = null;
+
 async function wlFetchOnlineAudio(rawText, accent = "us", ttsConfig = null, opts = null) {
   const isZh = accent === "zh";
   const clean = typeof rawText === "string"
@@ -202,12 +209,32 @@ async function wlFetchOnlineAudio(rawText, accent = "us", ttsConfig = null, opts
 
   let fallbackError = "";
   if (isZh && wlIsDoubao3Configured(ttsConfig)) {
-    try {
-      return await wlFetchDoubao3Audio(clean, ttsConfig, opts);
-    } catch (err) {
-      if (opts?.strict) throw err;
-      fallbackError = err instanceof Error ? err.message : "豆包 3.0 暂时不可用";
-      // Fall back cleanly to free Google Mandarin TTS during live video playback
+    const previous = wlDoubaoBackoff;
+    const live = opts?.sessionId && !opts.strict;
+    // A new key must take effect immediately, without retaining a copy in the cooldown state.
+    const fingerprint = (live || previous) && typeof crypto !== "undefined" && crypto.subtle
+      ? wlBytesToBase64(new Uint8Array(await crypto.subtle.digest("SHA-256",
+          new TextEncoder().encode(JSON.stringify([ttsConfig.endpoint, ttsConfig.voiceId, ttsConfig.apiKey])))))
+      : null;
+    const sameConfig = previous && fingerprint && previous.fingerprint === fingerprint;
+    if (live && sameConfig && Date.now() < previous.until) {
+      fallbackError = previous.message;
+    } else {
+      try {
+        const audio = await wlFetchDoubao3Audio(clean, ttsConfig, opts);
+        if (sameConfig) wlDoubaoBackoff = null;
+        return audio;
+      } catch (err) {
+        if (opts?.strict) throw err;
+        fallbackError = err instanceof Error ? err.message : "豆包 3.0 暂时不可用";
+        if (live && fingerprint) {
+          const failures = sameConfig ? previous.failures + 1 : 1;
+          const auth = err.status === 401 || err.status === 403 || /UNAUTHORIZED|INVALID_API_KEY/i.test(fallbackError);
+          const baseMs = err.status === 429 ? 30000 : 10000;
+          const delay = auth ? 300000 : Math.min(120000, baseMs * 2 ** Math.min(4, failures - 1));
+          wlDoubaoBackoff = { fingerprint, message: fallbackError, failures, until: Date.now() + delay };
+        }
+      }
     }
   } else if (isZh && opts?.strict && ttsConfig?.provider === "volcengine") {
     throw new Error("请先填写火山引擎豆包 3.0 的 X-Api-Key");

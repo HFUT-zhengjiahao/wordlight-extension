@@ -585,14 +585,12 @@ function WlVideoControlBar({
 
   if (!box || box.width < 180 || box.height < 80) return null;
 
-  const edgeInset = isYouTube && !isFullscreen && box.pageLeft <= 4 ? 8 : 0;
+  const inset = isYouTube && box.edge ? 8 : 0;
   const barStyle = isFullscreen
-    ? { left: box.left + 12, width: Math.max(240, box.width - 24), bottom: nativePeek ? 72 : 10 }
-    : {
-        left: box.pageLeft + edgeInset,
-        top: box.pageTop + box.height + (isYouTube ? 8 : 12),
-        width: Math.max(200, box.width - edgeInset * 2),
-      };
+    ? { left: box.left + 12, width: box.width - 24, bottom: nativePeek ? 72 : 10 }
+    : box.inline
+      ? { left: box.left + inset, width: Math.max(0, box.width - inset * 2) }
+      : { left: box.left, top: box.top + box.height + 8, width: box.width };
 
   const clockText = wlFormatMediaClock(curSec);
   const curPct = duration > 0 && video ? Math.round(((video.currentTime || 0) / duration) * 100) : 0;

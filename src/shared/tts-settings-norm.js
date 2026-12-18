@@ -8,6 +8,7 @@ const WL_DEFAULT_TTS = {
   duckVolume: 14,
   instructions: "",
   syncMode: "smart",
+  waitMs: 1300,
 };
 
 const WL_DOUBAO3_VOICES = [
@@ -62,6 +63,7 @@ function wlNormalizeTts(raw) {
   t.duckVolume = wlNormalizeDuckVolume(src.duckVolume);
 
   t.instructions = typeof src.instructions === "string" ? src.instructions.trim().slice(0, 80) : "";
+  t.waitMs = Number.isFinite(src.waitMs) ? Math.min(8000,Math.max(0,src.waitMs)) : WL_DEFAULT_TTS.waitMs;
   t.syncMode = ["smart", "hold", "fit"].includes(src.syncMode) ? src.syncMode : "smart";
   return t;
 }

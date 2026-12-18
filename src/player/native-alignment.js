@@ -2,7 +2,7 @@
 function Fi(e, a) {
   if (!Array.isArray(e) || !e.length) return e || [];
   if (!Array.isArray(a) || !a.length) {
-    return e.map((l) => ({ ...l, nativeTranslation: void 0 }));
+    return e.map((l) => ({ ...l, nativeTranslation: void 0, nativeStart: void 0, nativeEnd: void 0 }));
   }
 
   const CJK = /[\u3400-\u9fff]/;
@@ -89,6 +89,7 @@ function Fi(e, a) {
   // Step 3: Exclusive maximum-overlap ownership — each translation piece belongs
   // to at most ONE English cue, eliminating neighbor-subtitle bleed.
   const buckets = e.map(() => []);
+  const spans = e.map(() => ({}));
   let enIdx = 0;
   for (const piece of pieces) {
     while (enIdx < e.length && e[enIdx].end <= piece.start) enIdx++;
@@ -115,6 +116,9 @@ function Fi(e, a) {
       const bucket = buckets[bestIdx];
       if (bucket[bucket.length - 1] !== piece.text) {
         bucket.push(piece.text);
+        const span=spans[bestIdx];
+        span.start=Math.min(span.start??Infinity,piece.start);
+        span.end=Math.max(span.end??-Infinity,piece.end);
       }
     }
   }
@@ -147,6 +151,8 @@ function Fi(e, a) {
   return e.map((l, idx) => ({
     ...l,
     nativeTranslation: joinTranslation(buckets[idx]) || void 0,
+    nativeStart: spans[idx].start,
+    nativeEnd: spans[idx].end,
   }));
 }
 /* Wordlight native translation alignment end */

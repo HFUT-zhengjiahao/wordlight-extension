@@ -1,5 +1,118 @@
 /* Wordlight playback translation scheduler v2 */
 var WL_TR_MAX_CONCURRENT=2,WL_TR_FAST_CUES=5,WL_TR_FAST_CHARS=700,WL_TR_BATCH_CUES=40,WL_TR_BATCH_CHARS=3200,WL_TR_LOOKAHEAD_TRIGGER=20,WL_TR_LOOKAHEAD_CAP=80,WL_TR_MERGE_SCAN=120,WL_TR_SEEK_DEBOUNCE=320,WL_TR_PREV_CONTEXT_CUES=2;
+function wlPlaybackAnchor(cues, index, time) {
+  if (!cues?.length) return 0;
+  if (index>=0 && index<cues.length && (!Number.isFinite(time) || (cues[index].start<=time && time<cues[index].end))) return index;
+  if (!Number.isFinite(time)) return 0;
+  let lo=0,hi=cues.length;
+  while(lo<hi){
+    const mid=(lo+hi)>>>1;
+    if(cues[mid].start<=time)lo=mid+1;
+    else hi=mid;
+  }
+  if(lo && cues[lo-1].end>time)return lo-1;
+  return Math.min(cues.length-1,lo);
+}
+// A cue is a time slot, not necessarily a sentence. Keep the original IDs and timings.
+function wlSentenceStop(text) {
+  const line=String(text||"").trimEnd().replace(/["'’”»）)\]】]+$/u,"").trimEnd();
+  if(!/[.!?。！？…]$/u.test(line))return false;
+  // Titles, initials and common abbreviations often occur right at a subtitle wrap.
+  return !/(?:^|\s)(?:Mr|Mrs|Ms|Dr|Prof|Rev|Sr|Jr|St|vs|e\.g|i\.e)\.$/i.test(line)
+    && !/(?:^|\s)(?:[A-Z]\.){2,}$/.test(line);
+}
+function wlBreakAfter(row,next) {
+  return !next || wlSentenceStop(row.text) || next.start-row.end>=1.5;
+}
+function wlBatchWindow(list,batch,first,chapterStart,boundary) {
+  let cursor=first;
+  const rows=[];
+  for(const cue of batch){
+    if(cue.start>=boundary)break;
+    while(cursor<list.length && list[cursor].id!==cue.id)cursor++;
+    const next=list[cursor+1];
+    const requested=batch[rows.length+1];
+    const split=wlBreakAfter(cue,next)||next.start>=boundary||!!(requested && requested.id!==next.id);
+    rows.push({...wlCuePayload(cue),sentenceEnd:split});
+    cursor++;
+  }
+  const prev=list[first-1],next=list[cursor];
+  const continues=prev && prev.start>=chapterStart && !wlBreakAfter(prev,list[first]);
+  // Do not leak the first sentence of the next batch into a completed sentence.
+  // If a long sentence exceeded the batch limit, include only its immediate continuation.
+  const context=[];
+  if(continues)context.push("上句未完 "+prev.text);
+  if(next && !rows.at(-1).sentenceEnd){
+    const continuation=next.text.split(/(?<=[.!?。！？])\s+/u,1)[0];
+    context.push("下句续文 "+continuation);
+  }
+  return {rows,last:cursor-1,neighbors:context.join(" / "),
+    prevContext:continues && prev.aiTranslation?wlCollectPrevContext(list,rows,1):[]};
+}
+function wlPlayableSeconds(list, anchor, time, speed, gaps) {
+  let until = Math.max(time || 0, list[anchor]?.start || 0);
+  const start=until;
+  for (let i=anchor;i<Math.min(list.length,anchor+WL_TR_LOOKAHEAD_CAP);i++) {
+    if (!list[i]?.aiTranslation && !gaps?.has(list[i]?.id)) break;
+    until=Math.max(until,list[i].end);
+  }
+  return (until-start)/Math.max(0.25,speed||1);
+}
+function wlCuePayload({id,text,start,end}) {return {id,text,start,end}}
+const wlCueFingerprints=new WeakMap();
+function wlTrackVersion(cues) {
+  // The complete timeline contributes to the identity, including changes to middle rows.
+  let a=2166136261,b=5381;
+  for(const cue of cues){
+    let hash=wlCueFingerprints.get(cue);
+    if(!wlSameLine(hash,cue)){
+      const key=JSON.stringify(wlCuePayload(cue));
+      let x=2166136261,y=5381;
+      for(let i=0;i<key.length;i++){
+        x=Math.imul(x^key.charCodeAt(i),16777619);
+        y=Math.imul(y,33)^key.charCodeAt(i);
+      }
+      hash={...wlCuePayload(cue),x,y};
+      wlCueFingerprints.set(cue,hash);
+    }
+    a=Math.imul(a^hash.x,16777619);
+    b=Math.imul(b,33)^hash.y;
+  }
+  return [cues.length,a,b].join(".");
+}
+function wlSameLine(a,b){
+  return !!a && !!b && a.id===b.id && a.start===b.start && a.end===b.end && a.text===b.text;
+}
+function wlNextGap(list,anchor,ids){
+  let closest=null,distance=Infinity;
+  for(let i=0;i<list.length;i++){
+    const cue=list[i];
+    if(cue.aiTranslation || !ids.has(cue.id))continue;
+    const priority=i>=anchor?i-anchor:anchor-i+1;
+    if(priority<distance){closest=cue;distance=priority}
+  }
+  return closest;
+}
+// A far-away cached gap can be a missed line or a whole section the viewer skipped.
+// Only short bounded holes should be repaired beyond the normal playback range.
+function wlCachedGap(list,anchor,blocked){
+  let lastHit=-1;
+  for(let i=anchor;i<list.length;i++){
+    if(!list[i].aiTranslation)continue;
+    if(lastHit>=0 && i-lastHit>1 && i-lastHit<=5){
+      const batch=wlPickPriorityBatch(list.slice(lastHit+1,i),0,blocked);
+      if(batch.length)return {mode:"repair",batch};
+    }
+    lastHit=i;
+  }
+  return null;
+}
+function wlEarlierGap(cues,end,blocked){
+  const first=cues.findIndex((cue,i)=>i<end && !cue.aiTranslation && !blocked.has(cue.id));
+  if(first<0)return null;
+  const batch=wlPickPriorityBatch(cues.slice(0,end),first,blocked);
+  return batch.length?{mode:"repair",batch}:null;
+}
 function wlPickPriorityBatch(cues,anchorIndex,inFlightIds,opts){
   let list=Array.isArray(cues)?cues:[],len=list.length;
   if(!len)return[];
@@ -16,16 +129,21 @@ function wlPickPriorityBatch(cues,anchorIndex,inFlightIds,opts){
     if(c&&!c.aiTranslation&&!infl.has(c.id)){hasUrgent=!0;break}
   }
   if(!hasUrgent)return[];
-  let batch=[],chars=0,scanEnd=Math.min(len,start+mergeScan);
+  let batch=[],chars=0,lastStop=0,lastIndex=-1,scanEnd=Math.min(len,start+mergeScan);
   for(let i=start;i<scanEnd&&batch.length<maxCues;i++){
     let c=list[i];
     if(!c||c.aiTranslation||infl.has(c.id))continue;
     let cLen=(c.text||"").length;
     if(batch.length>0&&chars+cLen>maxChars)break;
+    if(batch.length && i!==lastIndex+1)lastStop=batch.length;
     batch.push(c);
     chars+=cLen;
+    lastIndex=i;
+    if(wlBreakAfter(c,list[i+1]))lastStop=batch.length;
   }
-  return batch;
+  // Back up to a sentence boundary without enlarging fast or rolling requests.
+  // Long unpunctuated captions still make progress at the normal size limit.
+  return lastStop && lastStop<batch.length ? batch.slice(0,lastStop) : batch;
 }
 function wlCountCoveredAhead(cues,anchorIndex,inFlightIds,limit=WL_TR_LOOKAHEAD_CAP){
   let list=Array.isArray(cues)?cues:[],len=list.length;
@@ -104,7 +222,10 @@ function wlPlanNextTranslationBatch(cues,anchorIndex,inFlightIds,opts={}){
   if(!manual&&!chainFromFast&&(!autoTranslate||videoPaused))return null;
 
   let covered=wlCountCoveredAhead(list,anchorIndex,inFlightIds,WL_TR_LOOKAHEAD_CAP);
-  if(covered>=WL_TR_LOOKAHEAD_TRIGGER&&!manual)return null;
+  const enough=Number.isFinite(opts.time)
+    ? wlPlayableSeconds(list,anchorIndex,opts.time,opts.speed,opts.gaps)>=(opts.dubbing?40:28)
+    : covered>=WL_TR_LOOKAHEAD_TRIGGER;
+  if(enough&&!manual&&!opts.whole)return null;
   let rollingBatch=wlPickPriorityBatch(list,anchorIndex,inFlightIds,{
     maxCues:opts.batchCues??WL_TR_BATCH_CUES,
     maxChars:opts.batchChars??WL_TR_BATCH_CHARS,

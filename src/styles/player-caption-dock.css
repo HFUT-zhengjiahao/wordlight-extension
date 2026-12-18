@@ -92,8 +92,8 @@
   color: #ffffff !important;
 }
 .wordlight-ui .caption-stage .caption-toolbar .subtitle-drag-handle:active {
-  background: rgba(217, 239, 151, 0.22) !important;
-  color: #d9ef97 !important;
+  background: color-mix(in srgb,var(--wl-cap-hover-accent) 22%,transparent) !important;
+  color: var(--wl-cap-hover-text) !important;
   cursor: grabbing !important;
 }
 .caption-toolbar-sep {

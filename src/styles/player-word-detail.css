@@ -1,25 +1,6 @@
 /* Wordlight expanded lookup */
 .word-detail-scroll.wl-learning-detail {
-  --wl-ed-canvas: #fff5e6;
-  --wl-ed-card: #ffffff;
-  --wl-ed-card-head: #ffe66d;
-  --wl-ed-well: #fff9ef;
-  --wl-ed-well-hover: #fff0cc;
-  --wl-ed-border: #000000;
-  --wl-ed-rule: rgba(0, 0, 0, 0.16);
-  --wl-ed-ink: #000000;
-  --wl-ed-body: #2c2c34;
-  --wl-ed-muted: #555560;
-  --wl-ed-faint: #6c6c78;
-  --wl-ed-accent: #ff6b6b;
-  --wl-ed-accent-soft: #ffe66d;
-  --wl-ed-mark-bg: #ffe66d;
-  --wl-ed-mark-ink: #000000;
-  --wl-ed-phrase: #ff6b6b;
-  --wl-ed-shadow: 3px 3px 0 0 #000000;
-  background-color: var(--wl-ed-canvas);
-  background-image: radial-gradient(rgba(0, 0, 0, 0.085) 1px, transparent 1px);
-  background-size: 16px 16px;
+  background: var(--wl-ed-canvas);
   color: var(--wl-ed-ink);
   padding: 12px 12px 24px;
   display: block;
@@ -29,26 +10,6 @@
 .wl-learning-detail > * + * {
   margin-top: 11px;
 }
-.wordlight-ui[data-theme='dark'] .wl-learning-detail {
-  --wl-ed-canvas: #13131a;
-  --wl-ed-card: #1d1d26;
-  --wl-ed-card-head: #282419;
-  --wl-ed-well: #252531;
-  --wl-ed-well-hover: #302f40;
-  --wl-ed-border: #f5efe4;
-  --wl-ed-rule: rgba(245, 239, 228, 0.16);
-  --wl-ed-ink: #fff8ee;
-  --wl-ed-body: #d4cfc4;
-  --wl-ed-muted: #9e998e;
-  --wl-ed-faint: #8b867b;
-  --wl-ed-accent: #ff6b6b;
-  --wl-ed-accent-soft: #3a2429;
-  --wl-ed-mark-bg: #ffe66d;
-  --wl-ed-mark-ink: #000000;
-  --wl-ed-phrase: #ff6b6b;
-  --wl-ed-shadow: 3px 3px 0 0 #000000;
-  background-image: radial-gradient(rgba(255, 230, 109, 0.09) 1px, transparent 1px);
-}
 .wl-learning-detail > .empty-state {
   flex: 1;
 }
@@ -57,10 +18,10 @@
 .wl-hero-card {
   display: grid;
   gap: 7px;
-  padding: 12px 13px 11px;
+  padding: 15px 15px 13px;
   background: var(--wl-ed-card);
-  border: 2px solid var(--wl-ed-border);
-  border-radius: 10px;
+  border: 1px solid var(--wl-ed-border);
+  border-radius: 14px;
   box-shadow: var(--wl-ed-shadow);
 }
 .wl-hero-top {
@@ -81,9 +42,9 @@
   min-width: 0;
   margin: 0;
   padding: 0;
-  font-family: 'Archivo Black', 'Avenir Next', 'PingFang SC', 'Hiragino Sans GB', system-ui, sans-serif;
+  font-family: var(--face, system-ui, sans-serif);
   font-size: 24px;
-  font-weight: 900;
+  font-weight: 710;
   line-height: 1.15;
   letter-spacing: -0.025em;
   color: var(--wl-ed-ink);
@@ -101,14 +62,14 @@
   min-height: 26px;
   margin-top: 1px;
   padding: 2px 11px !important;
-  border: 2px solid var(--wl-ed-border) !important;
+  border: 1px solid var(--wl-ed-border) !important;
   border-radius: 7px;
   background: var(--wl-ed-mark-bg) !important;
   color: var(--wl-ed-mark-ink) !important;
   font-size: 11px !important;
   font-weight: 800;
   letter-spacing: 0.02em;
-  box-shadow: 2px 2px 0 0 var(--wl-shadow-ink, #000000);
+  box-shadow: none;
   transition:
     transform 0.12s ease,
     box-shadow 0.12s ease,
@@ -116,7 +77,7 @@
 }
 .wordlight-ui .wl-learning-detail .save-word:hover {
   transform: translate(1px, 1px);
-  box-shadow: 1px 1px 0 0 var(--wl-shadow-ink, #000000);
+  box-shadow: none;
   background: var(--wl-teal, #4ecdc4) !important;
   color: #000000 !important;
 }
@@ -153,7 +114,7 @@
   align-items: center;
   height: 20px;
   padding: 0 7px;
-  border: 1.5px solid var(--wl-ed-border);
+  border: 1px solid var(--wl-ed-border);
   background: var(--wl-ed-well);
   border-radius: 5px;
   font-size: 10px;
@@ -189,7 +150,7 @@
   gap: 6px;
   padding-top: 8px;
   margin-top: 2px;
-  border-top: 2px solid var(--wl-ed-rule);
+  border-top: 1px solid var(--wl-ed-rule);
 }
 .wl-dict-inline-meta {
   display: flex;
@@ -210,8 +171,8 @@
 /* Memphis Module Cards — bold color-blocked headers & crisp outlines */
 .wl-section {
   background: var(--wl-ed-card);
-  border: 2px solid var(--wl-ed-border);
-  border-radius: 10px;
+  border: 1px solid var(--wl-ed-border);
+  border-radius: 14px;
   box-shadow: var(--wl-ed-shadow);
   overflow: hidden;
 }
@@ -223,7 +184,7 @@
   padding: 8px 13px 7px;
   background: var(--wl-ed-card-head);
   color: var(--wl-band-ink, var(--wl-ed-ink));
-  border-bottom: 2px solid var(--wl-ed-border);
+  border-bottom: 1px solid var(--wl-ed-border);
 }
 .wl-title-group {
   display: inline-flex;
@@ -269,7 +230,7 @@ a.wl-section-meta:hover {
 }
 .wl-has-divider {
   padding-top: 12px;
-  border-top: 2px dashed var(--wl-ed-rule);
+  border-top: 1px solid var(--wl-ed-rule);
 }
 .wl-sub-label {
   margin: 0;
@@ -295,7 +256,7 @@ a.wl-section-meta:hover {
   gap: 4px;
   height: 24px;
   padding: 0 8px;
-  border: 1.5px solid transparent;
+  border: 1px solid transparent;
   border-radius: 6px;
   font-size: 11px;
   font-weight: 750;
@@ -317,7 +278,7 @@ a.wl-section-meta:hover {
 .wl-learning-detail .wl-mini-btn[data-copied='1'] {
   background: var(--wl-mint, #a8e6cf);
   border-color: var(--wl-ed-border);
-  color: #000000;
+  color: var(--wl-ed-ink);
 }
 .wl-learning-detail .wl-replay::before {
   content: '';
@@ -423,9 +384,9 @@ a.wl-section-meta:hover {
   height: 19px;
   padding: 0 7px;
   border-radius: 5px;
-  border: 1.5px solid var(--wl-ed-border);
+  border: 1px solid var(--wl-ed-border);
   background: var(--wl-mint, #a8e6cf);
-  color: #000000;
+  color: var(--wl-ed-ink);
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 0.02em;
@@ -490,8 +451,8 @@ a.wl-section-meta:hover {
   padding: 10px 12px;
   border-radius: 8px;
   background: var(--wl-ed-well);
-  border: 1.5px solid var(--wl-ed-border);
-  box-shadow: 2px 2px 0 0 var(--wl-shadow-ink, #000000);
+  border: 1px solid var(--wl-ed-border);
+  box-shadow: none;
 }
 .wl-merged-note {
   font-size: 10px;
@@ -552,10 +513,10 @@ a.wl-section-meta:hover {
   padding: 1px 7px;
   border-radius: 5px;
   background: var(--wl-teal, #4ecdc4);
-  border: 1.5px solid var(--wl-ed-border);
+  border: 1px solid var(--wl-ed-border);
   font-size: 10.5px;
   font-weight: 800;
-  color: #000000;
+  color: var(--wl-ed-ink);
 }
 .wl-phrase-row {
   display: flex;
@@ -573,8 +534,8 @@ a.wl-section-meta:hover {
   gap: 3px;
 }
 .wl-analysis-block p {
-  font-size: 12.5px;
-  line-height: 1.58;
+  font-size: 13px;
+  line-height: 1.68;
   color: var(--wl-ed-body);
 }
 .wl-loading-block {
@@ -609,19 +570,19 @@ a.wl-section-meta:hover {
   padding: 11px 13px;
   border-radius: 8px;
   background: var(--wl-ed-well);
-  border: 1.5px solid var(--wl-ed-border);
+  border: 1px solid var(--wl-ed-border);
 }
 .wl-learning-detail .wl-ghost-btn {
   flex-shrink: 0;
   height: 28px;
   padding: 0 11px;
-  border: 2px solid var(--wl-ed-border);
+  border: 1px solid var(--wl-ed-border);
   border-radius: 7px;
   font-size: 11.5px;
   font-weight: 800;
   color: var(--wl-ed-ink);
   background: var(--wl-ed-card);
-  box-shadow: 2px 2px 0 0 var(--wl-shadow-ink, #000000);
+  box-shadow: none;
   transition:
     transform 0.12s ease,
     box-shadow 0.12s ease,
@@ -629,7 +590,7 @@ a.wl-section-meta:hover {
 }
 .wl-learning-detail .wl-ghost-btn:hover {
   transform: translate(1px, 1px);
-  box-shadow: 1px 1px 0 0 var(--wl-shadow-ink, #000000);
+  box-shadow: none;
   background: var(--wl-ed-mark-bg);
   color: var(--wl-ed-mark-ink);
 }
@@ -659,7 +620,7 @@ a.wl-section-meta:hover {
   height: 22px;
   margin-top: 1px;
   border-radius: 6px;
-  border: 1.5px solid var(--wl-ed-border);
+  border: 1px solid var(--wl-ed-border);
   background: var(--wl-ed-well);
   font-size: 11px;
   font-weight: 800;
@@ -669,9 +630,9 @@ a.wl-section-meta:hover {
 .wl-example-num.is-current {
   border-color: var(--wl-ed-border);
   background: var(--wl-teal, #4ecdc4);
-  color: #000000;
-  font-weight: 900;
-  box-shadow: 1.5px 1.5px 0 0 var(--wl-shadow-ink, #000000);
+  color: var(--wl-ed-ink);
+  font-weight: 710;
+  box-shadow: none;
 }
 .wl-example-content {
   display: grid;
@@ -696,7 +657,7 @@ a.wl-section-meta:hover {
   justify-content: center;
   width: 24px;
   height: 24px;
-  border: 1.5px solid transparent;
+  border: 1px solid transparent;
   border-radius: 6px;
   color: var(--wl-ed-muted);
   transition:
@@ -732,9 +693,9 @@ a.wl-section-meta:hover {
   gap: 6px;
   padding: 6px 10px;
   border-radius: 7px;
-  border: 1.5px solid var(--wl-ed-border);
+  border: 1px solid var(--wl-ed-border);
   background: var(--wl-ed-well);
-  box-shadow: 2px 2px 0 0 var(--wl-shadow-ink, #000000);
+  box-shadow: none;
   text-align: left;
   transition:
     transform 0.12s ease,
@@ -743,7 +704,7 @@ a.wl-section-meta:hover {
 }
 .wl-learning-detail .wl-form-chip:hover {
   transform: translate(1px, 1px);
-  box-shadow: 1px 1px 0 0 var(--wl-shadow-ink, #000000);
+  box-shadow: none;
   background: var(--wl-ed-mark-bg);
   color: var(--wl-ed-mark-ink);
 }
@@ -822,8 +783,8 @@ a.wl-section-meta:hover {
   padding: 13px 14px 13px 18px;
   border-radius: 8px;
   background: var(--wl-ed-well);
-  border: 1.5px solid var(--wl-ed-border);
-  box-shadow: 2px 2px 0 0 var(--wl-shadow-ink, #000000);
+  border: 1px solid var(--wl-ed-border);
+  box-shadow: none;
 }
 .wl-writing-card::before {
   content: '';
@@ -896,8 +857,8 @@ a.wl-section-meta:hover {
   width: 100%;
   min-height: 40px;
   padding: 8px 14px;
-  border: 2px solid var(--wl-ed-border);
-  border-radius: 10px;
+  border: 1px solid var(--wl-ed-border);
+  border-radius: 14px;
   font-size: 12px;
   font-weight: 800;
   color: var(--wl-ed-ink);
@@ -910,13 +871,13 @@ a.wl-section-meta:hover {
 }
 .wl-learning-detail .wl-known-btn:hover {
   transform: translate(1.5px, 1.5px);
-  box-shadow: 1.5px 1.5px 0 0 var(--wl-shadow-ink, #000000);
+  box-shadow: none;
   background: var(--wl-ed-mark-bg);
   color: var(--wl-ed-mark-ink);
 }
 .wl-learning-detail .wl-known-btn.is-known {
   background: var(--wl-mint, #a8e6cf);
   border-color: var(--wl-ed-border);
-  color: #000000;
+  color: var(--wl-ed-ink);
 }
 /* Wordlight expanded lookup end */

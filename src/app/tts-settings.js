@@ -6,34 +6,7 @@ const WL_TTS_SYNC_MODES = [
   { id: "fit", title: "视频连续播放", desc: "保持视频进度，适度调整配音语速，读完当前句再接下一句。" },
 ];
 
-function WlDubbingSettingsPage({ settings, setSettings, notify }) {
-  const [wlVolume, wlChangeVolume] = wlUseDubVolume(settings.tts?.duckVolume, _e, setSettings, notify);
-  return (0, w.jsxs)(w.Fragment, {
-    children: [
-      (0, w.jsx)("div", {
-        className: "page-heading",
-        children: (0, w.jsx)("h1", { children: "听中文" }),
-      }),
-      (0, w.jsxs)("div", {
-        className: "wl-tts-page",
-        children: [
-          (0, w.jsxs)("section", {
-            className: "settings-card wl-tts-volume-card",
-            "aria-label": "原视频音量",
-            children: [
-              (0, w.jsx)(WlDubVolumeSlider, { value: wlVolume, onChange: wlChangeVolume }),
-              (0, w.jsx)("p", { children: "调节后自动保存。看视频时，也可以点击「听中文」旁的百分比。" }),
-            ],
-          }),
-          (0, w.jsx)(WlTtsSettingsCard, { settings, setSettings }),
-        ],
-      }),
-    ],
-  });
-}
-
-function WlTtsSettingsCard({ settings, setSettings }) {
-  const [wlEdits, wlSetEdits] = (0, tl.useState)({});
+function WlTtsSettingsCard({ settings, setSettings, edits: wlEdits, setEdits: wlSetEdits }) {
   const [showKey, setShowKey] = (0, tl.useState)(false);
   const [testing, setTesting] = (0, tl.useState)(false);
   const [saving, setSaving] = (0, tl.useState)(false);
@@ -61,7 +34,7 @@ function WlTtsSettingsCard({ settings, setSettings }) {
   const isCustomVoice = !WL_DOUBAO3_VOICES.some((v) => v.id === draft.voiceId);
 
   const patch = (p) => {
-    wlSetEdits((wlPrevious) => ({ ...wlPrevious, ...p }));
+    wlSetEdits(prev => Object.fromEntries(Object.entries({...prev,...p}).filter(([k,v])=>v!==savedTts[k])));
     setResult(null);
   };
 
@@ -132,7 +105,7 @@ function WlTtsSettingsCard({ settings, setSettings }) {
         },
         { once: true },
       );
-      await audio.play().catch(() => {});
+      await audio.play();
       const label = res.provider === "volcengine" ? "豆包语音 3.0" : "免费在线中文语音";
       setResult({
         ok: true,
@@ -152,11 +125,10 @@ function WlTtsSettingsCard({ settings, setSettings }) {
       (0, w.jsxs)("div", {
         className: "settings-title",
         children: [
-          (0, w.jsx)("span", { className: "model-logo", children: (0, w.jsx)(Ko, { size: 18 }) }),
-          (0, w.jsx)("h2", { children: "配音与同步" }),
+          (0, w.jsx)("h2", { children: "语音服务" }),
           (0, w.jsx)("span", {
             className: `connection-dot ${isDoubaoReady || savedTts.provider === "auto" ? "connected" : ""}`,
-            children: isDoubaoReady ? "豆包已就绪" : savedTts.provider === "volcengine" ? "待填写 API Key" : "免费语音",
+            children: wlFields.length ? "未保存" : isDoubaoReady ? "豆包已就绪" : savedTts.provider === "volcengine" ? "待填写 API Key" : "免费语音",
           }),
         ],
       }),
@@ -172,7 +144,7 @@ function WlTtsSettingsCard({ settings, setSettings }) {
             "aria-pressed": !isVolc,
             onClick: () => patch({ provider: "auto" }),
             children: (0, w.jsxs)("div", {
-              children: ["免费内置语音", (0, w.jsx)("small", { children: "自动选用可用的中文语音" })],
+              children: ["免费中文语音", (0, w.jsx)("small", { children: "优先微软自然语音，也会使用 Google 在线语音或系统朗读" })],
             }),
           }),
           (0, w.jsx)("button", {
@@ -196,7 +168,7 @@ function WlTtsSettingsCard({ settings, setSettings }) {
               (0, w.jsxs)("label", {
                 className: "field",
                 children: [
-                  "X-Api-Key",
+                  "API Key",
                   (0, w.jsxs)("div", {
                     className: "key-input",
                     children: [
@@ -240,7 +212,7 @@ function WlTtsSettingsCard({ settings, setSettings }) {
           (0, w.jsxs)("details", {
             className: "wl-tts-advanced",
             children: [
-              (0, w.jsx)("summary", { children: "高级选项" }),
+              (0, w.jsx)("summary", { children: "高级设置" }),
               (0, w.jsxs)("div", {
                 className: "wl-tts-row",
                 children: [
@@ -283,61 +255,37 @@ function WlTtsSettingsCard({ settings, setSettings }) {
           }),
         ],
       }),
-      (0, w.jsxs)("div", {
-        className: "wl-tts-row wl-tts-playback",
-        children: [
-          (0, w.jsxs)("label", {
-            className: "field",
-            children: [
-              "配音同步方式",
-              (0, w.jsx)("select", {
-                value: draft.syncMode,
-                onChange: (ev) => patch({ syncMode: ev.target.value }),
-                children: WL_TTS_SYNC_MODES.map((wlMode) =>
-                  (0, w.jsx)("option", { value: wlMode.id, children: wlMode.title }, wlMode.id)),
-              }),
-              (0, w.jsx)("small", { children: WL_TTS_SYNC_MODES.find((wlMode) => wlMode.id === draft.syncMode)?.desc }),
-            ],
-          }),
-          (0, w.jsx)(at, {
-            label: "配音基准语速",
-            value: draft.speed,
-            min: 0.8,
-            max: 1.6,
-            step: 0.05,
-            unit: "x",
-            onChange: (val) => patch({ speed: val }),
-          }),
-        ],
-      }),
+      (0, w.jsx)("small", { className:"wc-hint", children:wlFields.length?"配置尚未保存。试听使用当前参数，可能产生费用。":"服务配置已保存。试听会调用所选服务，可能产生费用。" }),
       result && (0, w.jsx)("div", {
         className: `model-result ${result.ok ? "success" : ""}`,
         role: "status",
         children: result.text,
       }),
       (0, w.jsxs)("div", {
-        className: "model-buttons",
+        className: "wc-actions",
         children: [
+          !!wlFields.length && (0,w.jsx)("button",{
+            type:"button",className:"wc-secondary",disabled:testing||saving,
+            onClick:()=>{wlSetEdits({});setResult(null);setShowKey(false)},children:"撤销更改"
+          }),
           (0, w.jsxs)("button", {
             type: "button",
-            className: "button-secondary",
+            className: "wc-secondary",
             "data-testid": "wl-tts-test-btn",
             onClick: handleTest,
             disabled: testing || saving,
             children: [
-              testing ? (0, w.jsx)(Oa, { size: 15, className: "spin" }) : (0, w.jsx)(Pe, { size: 15 }),
-              "试听配音",
+              testing ? "正在试听…" : "试听配音",
             ],
           }),
           (0, w.jsxs)("button", {
             type: "button",
-            className: "button-primary",
+            className: "wc-primary",
             "data-testid": "wl-tts-save-btn",
             onClick: handleSave,
             disabled: !wlFields.length || testing || saving,
             children: [
-              saving ? (0, w.jsx)(Oa, { size: 15, className: "spin" }) : (0, w.jsx)(Qe, { size: 16 }),
-              "保存配音设置",
+              saving ? "保存中…" : "保存配置",
             ],
           }),
         ],

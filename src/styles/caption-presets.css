@@ -1,0 +1,46 @@
+/* Cinema typography is shared by the video, practice page and settings preview. */
+.caption-stage .caption-line {
+  max-width:100%;
+  text-align:center;
+  overflow-wrap:anywhere;
+}
+.caption-stage .caption-line.original-line {
+  font-family:var(--original-font),sans-serif;
+  font-size:var(--original-size);
+  font-weight:var(--original-weight);
+}
+.caption-stage .caption-line.translated-line:not(.muted) {
+  font-family:var(--translated-font),sans-serif;
+  font-size:var(--translated-size);
+  font-weight:var(--translated-weight);
+}
+.caption-stage .caption-line .word-token {
+  text-shadow:inherit !important;
+  overflow-wrap:anywhere;
+}
+.caption-stage[data-background='cinema'] .caption-line {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  color: var(--cinema-text, #ffffff);
+  -webkit-text-stroke: var(--cinema-outline-width, 3.2px) var(--cinema-outline, #000000);
+  paint-order: stroke fill;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.42);
+}
+.caption-stage[data-background='cinema'] .translated-line {
+  color: var(--cinema-text, #f2f4ea);
+  -webkit-text-stroke: calc(var(--cinema-outline-width, 3.2px) * 0.78) var(--cinema-outline, #000000);
+  paint-order: stroke fill;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.42);
+}
+.caption-stage[data-background='cinema'] .caption-line .word-token {
+  -webkit-text-stroke: inherit;
+  paint-order: inherit;
+  text-shadow: inherit !important;
+  text-decoration: none;
+}
+.caption-stage[data-background='cinema'] .caption-line .word-token.saved {
+  background: color-mix(in srgb, var(--highlight-saved) 20%, #00000066) !important;
+}

@@ -1,0 +1,40 @@
+/* Keep UI type separate from the user's on-video caption fonts. */
+.wordlight-ui[data-palette] {
+  .learning-panel .panel-header {position:relative;min-height:51px}
+  .learning-panel .cue-original {text-wrap:pretty;overflow-wrap:anywhere}
+  .learning-panel .panel-header .brand {font-size:17px;white-space:nowrap;gap:5px}
+  .learning-panel :is(.wl-quick,.wl-speed-popover,.wl-shortcuts-popover,.wl-dub-volume-popover),
+  .hover-card.wl-hover-card-v2,.wl-video-bar {border-radius:var(--curve)}
+  .learning-panel :is(.panel-tabs,.panel-tabs>button,.icon-button,.wl-dock-pill,.wl-speed-trigger,.translation-source-control,.theme-picker>div,.theme-picker button,.wl-stream-time,.wl-tr-tools button),
+  .wl-video-bar :is(button,.wl-vb-rail),.learning-panel .wl-stream-row {border-radius:var(--button)!important}
+  .learning-panel .panel-footer,.learning-panel .header-actions,.wl-video-bar {font-family:-apple-system,"PingFang SC",system-ui,sans-serif}
+  .learning-panel button:focus-visible {outline-color:var(--wl-accent)}
+  .wl-stream-list .wl-stream-row .wl-stream-time {font-family:var(--label);font-variant-numeric:tabular-nums}
+  .learning-panel .brand-mark {border-radius:0}
+  .learning-panel .wl-tabs-row {padding-block:10px}
+  .learning-panel .wl-stream-row {padding-block:10px}
+  .learning-panel .wl-stream-row.current {background:color-mix(in srgb,var(--wl-wash) 76%,var(--wl-surface))}
+  .learning-panel .wl-stream-row.current .wl-stream-time {background:transparent;color:var(--wl-accent);font-weight:700}
+  .learning-panel .wl-stream-row .cue-translation {margin-top:4px;line-height:1.58}
+  .learning-panel .wl-stream-row .cue-original {font-weight:550}
+  .learning-panel .wl-stream-row.current .cue-original {font-weight:650}
+  .learning-panel .wl-section-head {padding:12px 14px}
+  .learning-panel .wl-section-head .wl-mod-icon {color:var(--wl-accent)}
+  .learning-panel .wl-section-body {padding:14px}
+  .learning-panel .wl-learning-detail .save-word:not(.saved) {background:var(--wl-wash)!important;color:var(--wl-accent)!important;border-color:transparent!important}
+  .learning-panel .wl-learning-detail .save-word.saved {color:var(--wl-ink)!important}
+  .learning-panel .wl-learning-detail .save-word:hover {border-color:var(--wl-accent)!important}
+  .learning-panel .wl-learning-detail .wl-sentence-card {background:var(--wl-bg);border:0;border-radius:10px}
+  .learning-panel .wl-learning-detail .wl-context-analysis {gap:11px}
+  .learning-panel .wl-learning-detail .wl-focal-text {font-weight:650}
+  .learning-panel .wl-learning-detail .wl-analysis-block {gap:5px}
+  .learning-panel .wl-learning-detail .wl-analysis-block p {color:var(--wl-sub)}
+  @container (max-width:364px) {
+    .learning-panel .panel-header {padding-inline:8px}
+    .learning-panel .panel-header .brand {font-size:15px;gap:3px}
+    .learning-panel .panel-header .brand-mark {width:20px;height:20px}
+    .learning-panel .header-actions {gap:1px}
+    .learning-panel .header-actions .icon-button {min-width:25px}
+    .learning-panel .wl-quick {padding-inline:11px}
+  }
+}

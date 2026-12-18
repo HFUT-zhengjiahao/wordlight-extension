@@ -1,8 +1,7 @@
 .wl-dub-volume-slider {
   --wl-volume-accent: var(--wl-accent, var(--app-accent, #ff6b6b));
   --wl-volume-accent-soft: var(--wl-teal, var(--app-teal, #4ecdc4));
-  --wl-volume-border: var(--wl-outline, var(--app-outline, #000000));
-  --wl-volume-shadow: var(--wl-shadow-ink, var(--app-shadow-ink, #000000));
+  --wl-volume-border: var(--wl-outline, var(--app-border, #cfdbe2));
   --wl-volume-surface: var(--wl-surface, var(--app-surface, #ffffff));
   --wl-volume-ink: var(--wl-ink, var(--app-ink, #000000));
   --wl-volume-sub: var(--wl-sub, var(--app-sub, #333338));
@@ -18,15 +17,15 @@
   justify-content: space-between;
   gap: 12px;
   font-size: 13px;
-  font-weight: 800;
+  font-weight: 600;
 }
 .wl-dub-volume-label b {
   padding: 1px 7px;
   border-radius: 5px;
-  border: 1.5px solid var(--wl-volume-border);
-  background: #ffe66d;
-  color: #000000;
-  font-weight: 800;
+  border: 1px solid var(--wl-volume-border);
+  background: var(--wl-volume-accent-soft);
+  color: var(--wl-volume-ink);
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 .wl-dub-volume-slider input[type="range"] {
@@ -45,28 +44,23 @@
 }
 .wl-dub-volume-presets button {
   padding: 5px 9px;
-  border: 2px solid var(--wl-volume-border);
+  border: 1px solid var(--wl-volume-border);
   border-radius: 6px;
   background: var(--wl-volume-surface);
   color: var(--wl-volume-ink);
   font-size: 11px;
-  font-weight: 750;
+  font-weight: 550;
   line-height: 1.35;
   white-space: nowrap;
-  box-shadow: 2px 2px 0 0 var(--wl-volume-shadow);
-  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.12s ease;
 }
 .wl-dub-volume-presets button:hover {
-  background: #ffe66d;
-  color: #000000;
-  transform: translate(1px, 1px);
-  box-shadow: 1px 1px 0 0 var(--wl-volume-shadow);
+  background: var(--wl-volume-accent-soft);
+  color: var(--wl-volume-ink);
 }
 .wl-dub-volume-presets button[aria-pressed="true"] {
-  border-color: var(--wl-volume-border);
+  border-color: var(--wl-volume-accent);
   background: var(--wl-volume-accent-soft);
-  color: #000000;
-  box-shadow: 2px 2px 0 0 var(--wl-volume-shadow);
+  color: var(--wl-volume-ink);
 }
 .wl-dub-volume-slider :focus-visible {
   outline: 2px solid var(--wl-volume-accent);

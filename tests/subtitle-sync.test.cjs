@@ -387,6 +387,23 @@ for (const bundle of bundles) {
     player.dispose();
   });
 
+  test(`${bundle.file}: opening a detail after hover pause keeps playback stopped on leave`, async () => {
+    const video = new Video();
+    const player = new api.Player(video);
+    player.setCues(api.parse(fixture('late').raw));
+    await video.play();
+    player.hover(true);
+    const timer = api.timers.get(player.timer);
+    video.currentTime = 1.505;
+    timer.fn();
+    assert.equal(player.hoverPaused, true);
+    player.pause();
+    player.hover(false);
+    assert.equal(video.paused, true);
+    assert.equal(player.index, 0);
+    player.dispose();
+  });
+
   test(`${bundle.file}: native translation alignment prevents cross-subtitle bleed and stray leading punctuation`, () => {
     const en = [
       { id: 'c0', start: 0, end: 4, text: 'Expand your vocabulary with our core 2000 words ebook.' },

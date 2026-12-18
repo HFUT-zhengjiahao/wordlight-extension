@@ -1,0 +1,7 @@
+{
+  "cobalt": {
+    "name":"语光",
+    "light":{"bg":"f6f7fb","surface":"ffffff","subtle":"eef0f6","line":"e2e5ef","ink":"1c2134","sub":"4b526b","muted":"656d85","accent":"484bc1","wash":"eaeaff"},
+    "dark":{"bg":"12141d","surface":"1b1e2b","subtle":"262a3c","line":"33384c","ink":"f1f2fb","sub":"c9cce1","muted":"a6aec8","accent":"b3baff","wash":"30355b"}
+  }
+}
